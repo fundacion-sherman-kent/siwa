@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-11-30T18:08:30+00:00",
+  "corrida": "2026-12-01T01:00:26+00:00",
   "medidas_con_suficientes_casos": 199,
   "pares_probados": 19701,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
     "por_que": "Con 19.701 pares y el umbral de siempre, alrededor de 985 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3736,
+    "sobreviven": 3739,
     "de_ellos_son_parentescos": 412
   },
   "minimos": {
@@ -17,7 +17,7 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3324,
+  "pistas_totales": 3327,
   "anomalias_totales": 396,
   "pistas": [
     {
@@ -164,6 +164,19 @@
       "misma_categoria": false
     },
     {
+      "a": "financiero_gfi:brecha_usd_millones",
+      "b": "reservas_internacionales",
+      "rotulo_a": "financiero_gfi · brecha_usd_millones",
+      "rotulo_b": "Reservas internacionales",
+      "coeficiente": 0.949,
+      "estados": 27,
+      "tipo": "rangos (Spearman)",
+      "p": 3.8800006815901494e-19,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
       "a": "corrupcion",
       "b": "percepcion_corrupcion:intervalo_alto",
       "rotulo_a": "Control de la corrupción",
@@ -177,14 +190,14 @@
       "misma_categoria": false
     },
     {
-      "a": "financiero_gfi:brecha_usd_millones",
-      "b": "reservas_internacionales",
-      "rotulo_a": "financiero_gfi · brecha_usd_millones",
-      "rotulo_b": "Reservas internacionales",
-      "coeficiente": 0.946,
-      "estados": 28,
+      "a": "copernicus:escenas",
+      "b": "superficie",
+      "rotulo_a": "copernicus · escenas",
+      "rotulo_b": "Superficie del territorio",
+      "coeficiente": 0.943,
+      "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 3.4759574997597266e-19,
+      "p": 4.776972805045346e-22,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -198,19 +211,6 @@
       "estados": 28,
       "tipo": "rangos (Spearman)",
       "p": 9.405686241679113e-19,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "copernicus:escenas",
-      "b": "superficie",
-      "rotulo_a": "copernicus · escenas",
-      "rotulo_b": "Superficie del territorio",
-      "coeficiente": 0.941,
-      "estados": 33,
-      "tipo": "rangos (Spearman)",
-      "p": 9.854465595101914e-22,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -359,6 +359,19 @@
       "misma_categoria": false
     },
     {
+      "a": "generacion_electrica",
+      "b": "reservas_internacionales",
+      "rotulo_a": "Generación eléctrica",
+      "rotulo_b": "Reservas internacionales",
+      "coeficiente": 0.925,
+      "estados": 30,
+      "tipo": "rangos (Spearman)",
+      "p": 3.765771836031054e-17,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
       "a": "democracia_electoral",
       "b": "estado_derecho_wjp",
       "rotulo_a": "Nivel democrático — democracia electoral",
@@ -385,14 +398,14 @@
       "misma_categoria": false
     },
     {
-      "a": "poblacion",
-      "b": "subnacional_acled:cuantas",
-      "rotulo_a": "Población total",
-      "rotulo_b": "subnacional_acled · cuantas",
+      "a": "armas_incautadas",
+      "b": "reservas_internacionales",
+      "rotulo_a": "Armas de fuego incautadas",
+      "rotulo_b": "Reservas internacionales",
       "coeficiente": 0.923,
-      "estados": 27,
+      "estados": 25,
       "tipo": "rangos (Spearman)",
-      "p": 3.2145504794451086e-15,
+      "p": 4.3883871279420725e-14,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -406,19 +419,6 @@
       "estados": 31,
       "tipo": "rangos (Spearman)",
       "p": 2.6429000927686768e-17,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "generacion_electrica",
-      "b": "reservas_internacionales",
-      "rotulo_a": "Generación eléctrica",
-      "rotulo_b": "Reservas internacionales",
-      "coeficiente": 0.921,
-      "estados": 31,
-      "tipo": "rangos (Spearman)",
-      "p": 3.2258016852583e-17,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -457,7 +457,7 @@
       "coeficiente": 0.915,
       "estados": 31,
       "tipo": "rangos (Spearman)",
-      "p": 1.517735461561392e-16,
+      "p": 1.7377612398570848e-16,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -649,10 +649,23 @@
       "b": "ransomware:victimas",
       "rotulo_a": "financiero_gfi · brecha_usd_millones",
       "rotulo_b": "ransomware · victimas",
-      "coeficiente": 0.897,
+      "coeficiente": 0.898,
       "estados": 28,
       "tipo": "rangos (Spearman)",
-      "p": 3.006152329629218e-13,
+      "p": 2.6290837658667414e-13,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "poblacion",
+      "b": "subnacional_acled:cuantas",
+      "rotulo_a": "Población total",
+      "rotulo_b": "subnacional_acled · cuantas",
+      "coeficiente": 0.897,
+      "estados": 30,
+      "tipo": "rangos (Spearman)",
+      "p": 4.051241903115462e-14,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -671,19 +684,6 @@
       "misma_categoria": false
     },
     {
-      "a": "ransomware:grupos_distintos",
-      "b": "reservas_internacionales",
-      "rotulo_a": "ransomware · grupos_distintos",
-      "rotulo_b": "Reservas internacionales",
-      "coeficiente": 0.896,
-      "estados": 29,
-      "tipo": "rangos (Spearman)",
-      "p": 1.2392475807558931e-13,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
       "a": "corrupcion_politica",
       "b": "percepcion_corrupcion:intervalo_alto",
       "rotulo_a": "Corrupción política",
@@ -692,6 +692,19 @@
       "estados": 25,
       "tipo": "rangos (Spearman)",
       "p": 9.621070309355055e-12,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "poblacion",
+      "b": "reservas_internacionales",
+      "rotulo_a": "Población total",
+      "rotulo_b": "Reservas internacionales",
+      "coeficiente": 0.895,
+      "estados": 30,
+      "tipo": "rangos (Spearman)",
+      "p": 6.164968427787752e-14,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -749,6 +762,19 @@
       "misma_categoria": false
     },
     {
+      "a": "ransomware:grupos_distintos",
+      "b": "reservas_internacionales",
+      "rotulo_a": "ransomware · grupos_distintos",
+      "rotulo_b": "Reservas internacionales",
+      "coeficiente": 0.894,
+      "estados": 28,
+      "tipo": "rangos (Spearman)",
+      "p": 5.756308949730554e-13,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
       "a": "riesgo_inform_amenaza",
       "b": "unidades:homicidios_del_pais",
       "rotulo_a": "Exposición a amenazas (INFORM)",
@@ -762,40 +788,14 @@
       "misma_categoria": false
     },
     {
-      "a": "poblacion",
-      "b": "reservas_internacionales",
-      "rotulo_a": "Población total",
-      "rotulo_b": "Reservas internacionales",
-      "coeficiente": 0.889,
-      "estados": 31,
+      "a": "copernicus:escenas",
+      "b": "perdida_bosque",
+      "rotulo_a": "copernicus · escenas",
+      "rotulo_b": "Bosque perdido",
+      "coeficiente": 0.891,
+      "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 6.811009394007264e-14,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "armas_incautadas",
-      "b": "reservas_internacionales",
-      "rotulo_a": "Armas de fuego incautadas",
-      "rotulo_b": "Reservas internacionales",
-      "coeficiente": 0.889,
-      "estados": 26,
-      "tipo": "rangos (Spearman)",
-      "p": 1.034416467561965e-11,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "corrupcion_politica",
-      "b": "percepcion_corrupcion",
-      "rotulo_a": "Corrupción política",
-      "rotulo_b": "Percepción de corrupción",
-      "coeficiente": -0.889,
-      "estados": 25,
-      "tipo": "rangos (Spearman)",
-      "p": 3.003697736400933e-11,
+      "p": 5.940635749371582e-15,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
