@@ -1,6 +1,6 @@
 {
   "que_es": "Termómetro de frescura de SIWA: el año más reciente que tiene cada indicador publicado, calculado de lo que el propio registro ya escribió (sin salir a ninguna fuente). No mide si el dato es correcto ni si está atrasado respecto de su fuente: eso lo hacen `reloj-actualidad.py` (en vivo) y `propuestas-frescura.py` (con esta misma medición).",
-  "corrida": "2026-12-02T10:14:08+00:00",
+  "corrida": "2026-12-02T15:17:06+00:00",
   "cortes_del_termometro": {
     "al_dia": "≤1 año",
     "tibio": "2 a 3 años",
@@ -10,8 +10,8 @@
     "indicadores_medidos": 197,
     "mediana_antiguedad_anios": 1,
     "al_dia_1_anio_o_menos": 132,
-    "tibio_2_a_3_anios": 51,
-    "atrasado_4_anios_o_mas": 14,
+    "tibio_2_a_3_anios": 52,
+    "atrasado_4_anios_o_mas": 13,
     "series_detenidas_declaradas": 3,
     "archivos_leidos": 99,
     "archivos_sin_json_valido": [],
@@ -268,23 +268,6 @@
       "serie_detenida": true
     },
     {
-      "clave": "reservas_petroleo",
-      "rotulo": "Reservas probadas de petróleo",
-      "eje": "Defensa",
-      "seccion": "recursos-estrategicos",
-      "fuente": "U.S. Energy Information Administration (EIA) — International Energy Data, base mundial de reservas, vía Our World in Data",
-      "unidad": "barriles",
-      "colector": "recursos",
-      "archivo": "recursos.json",
-      "anio_mas_reciente": 2021,
-      "antiguedad_anios": 5,
-      "cobertura": {
-        "con_dato_en_el_anio_mas_reciente": 33,
-        "de_filas_con_iso": 33
-      },
-      "serie_detenida": false
-    },
-    {
       "clave": "agua_renovable",
       "rotulo": "Agua dulce renovable por habitante",
       "eje": "Defensa",
@@ -467,7 +450,7 @@
       "antiguedad_anios": 3,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 10,
-        "de_filas_con_iso": 21
+        "de_filas_con_iso": 22
       },
       "serie_detenida": false
     },
@@ -484,7 +467,24 @@
       "antiguedad_anios": 3,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 10,
-        "de_filas_con_iso": 21
+        "de_filas_con_iso": 22
+      },
+      "serie_detenida": false
+    },
+    {
+      "clave": "gasto_seguridad_publico",
+      "rotulo": "Seguridad sobre el gasto del Estado",
+      "eje": "Seguridad",
+      "seccion": "presupuesto-seguridad",
+      "fuente": "Estadísticas de Finanzas Públicas del Fondo Monetario Internacional, clasificación del gasto por función (COFOG), vía DBnomics",
+      "unidad": "% del gasto público",
+      "colector": "gasto_publico",
+      "archivo": "gasto_publico.json",
+      "anio_mas_reciente": 2023,
+      "antiguedad_anios": 3,
+      "cobertura": {
+        "con_dato_en_el_anio_mas_reciente": 10,
+        "de_filas_con_iso": 22
       },
       "serie_detenida": false
     },
@@ -780,23 +780,6 @@
       "serie_detenida": true
     },
     {
-      "clave": "reservas_petroleo",
-      "rotulo": "Reservas probadas de petróleo",
-      "eje": "Defensa",
-      "seccion": "recursos-estrategicos",
-      "fuente": "U.S. Energy Information Administration (EIA) — International Energy Data, base mundial de reservas, vía Our World in Data",
-      "unidad": "barriles",
-      "colector": "recursos",
-      "archivo": "recursos.json",
-      "anio_mas_reciente": 2021,
-      "antiguedad_anios": 5,
-      "cobertura": {
-        "con_dato_en_el_anio_mas_reciente": 33,
-        "de_filas_con_iso": 33
-      },
-      "serie_detenida": false
-    },
-    {
       "clave": "agua_renovable",
       "rotulo": "Agua dulce renovable por habitante",
       "eje": "Defensa",
@@ -979,7 +962,7 @@
       "antiguedad_anios": 3,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 10,
-        "de_filas_con_iso": 21
+        "de_filas_con_iso": 22
       },
       "serie_detenida": false
     },
@@ -996,7 +979,24 @@
       "antiguedad_anios": 3,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 10,
-        "de_filas_con_iso": 21
+        "de_filas_con_iso": 22
+      },
+      "serie_detenida": false
+    },
+    {
+      "clave": "gasto_seguridad_publico",
+      "rotulo": "Seguridad sobre el gasto del Estado",
+      "eje": "Seguridad",
+      "seccion": "presupuesto-seguridad",
+      "fuente": "Estadísticas de Finanzas Públicas del Fondo Monetario Internacional, clasificación del gasto por función (COFOG), vía DBnomics",
+      "unidad": "% del gasto público",
+      "colector": "gasto_publico",
+      "archivo": "gasto_publico.json",
+      "anio_mas_reciente": 2023,
+      "antiguedad_anios": 3,
+      "cobertura": {
+        "con_dato_en_el_anio_mas_reciente": 10,
+        "de_filas_con_iso": 22
       },
       "serie_detenida": false
     },
@@ -1914,7 +1914,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 11,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2628,7 +2628,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 11,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2781,7 +2781,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 4,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2798,7 +2798,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 1,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2815,7 +2815,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 3,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2832,7 +2832,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 8,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2866,7 +2866,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 3,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2883,7 +2883,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 1,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2900,7 +2900,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 9,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2934,7 +2934,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 1,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -2985,7 +2985,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 1,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -3002,7 +3002,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 3,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -3019,7 +3019,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 1,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },
@@ -3036,7 +3036,7 @@
       "antiguedad_anios": 1,
       "cobertura": {
         "con_dato_en_el_anio_mas_reciente": 1,
-        "de_filas_con_iso": 33
+        "de_filas_con_iso": 14
       },
       "serie_detenida": false
     },

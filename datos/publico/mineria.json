@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-02T10:14:01+00:00",
+  "corrida": "2026-12-02T15:16:59+00:00",
   "medidas_con_suficientes_casos": 200,
   "pares_probados": 19900,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
     "por_que": "Con 19.900 pares y el umbral de siempre, alrededor de 995 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3748,
+    "sobreviven": 3708,
     "de_ellos_son_parentescos": 414
   },
   "minimos": {
@@ -17,8 +17,8 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3334,
-  "anomalias_totales": 396,
+  "pistas_totales": 3294,
+  "anomalias_totales": 398,
   "pistas": [
     {
       "a": "gasto_militar_dolares",
@@ -94,19 +94,6 @@
       "estados": 30,
       "tipo": "rangos (Spearman)",
       "p": 2.6389443391848515e-25,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "renta_gas",
-      "b": "reservas_petroleo",
-      "rotulo_a": "Renta del gas natural",
-      "rotulo_b": "Reservas probadas de petróleo",
-      "coeficiente": 0.956,
-      "estados": 32,
-      "tipo": "rangos (Spearman)",
-      "p": 1.8081019561050884e-24,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -476,19 +463,6 @@
       "misma_categoria": false
     },
     {
-      "a": "produccion_petroleo_eia",
-      "b": "reservas_petroleo",
-      "rotulo_a": "Producción de petróleo · segunda fuente",
-      "rotulo_b": "Reservas probadas de petróleo",
-      "coeficiente": 0.914,
-      "estados": 33,
-      "tipo": "rangos (Spearman)",
-      "p": 2.0733036532958168e-17,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
       "a": "gini",
       "b": "gini_cepal",
       "rotulo_a": "Desigualdad — índice de Gini",
@@ -796,6 +770,32 @@
       "estados": 25,
       "tipo": "rangos (Spearman)",
       "p": 3.003697736400933e-11,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "corrupcion_politica",
+      "b": "percepcion_corrupcion:puntaje",
+      "rotulo_a": "Corrupción política",
+      "rotulo_b": "percepcion_corrupcion · puntaje",
+      "coeficiente": -0.889,
+      "estados": 25,
+      "tipo": "rangos (Spearman)",
+      "p": 3.003697736400933e-11,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "administracion_basica",
+      "b": "democracia_electoral",
+      "rotulo_a": "Administración básica del Estado",
+      "rotulo_b": "Nivel democrático — democracia electoral",
+      "coeficiente": 0.889,
+      "estados": 22,
+      "tipo": "rangos (Spearman)",
+      "p": 6.409505276196099e-10,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false

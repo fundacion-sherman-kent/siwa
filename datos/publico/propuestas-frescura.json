@@ -1,6 +1,6 @@
 {
   "que_es": "Clasifica cada indicador atrasado de SIWA (frescura.json) en cinco caminos posibles. PROPONE: ninguna fila de este archivo se aplicó sola. Incorporar una fuente, promover una sobre otra o tocar comparabilidad es juicio, y el juicio no se automatiza.",
-  "corrida": "2026-12-02T10:14:08+00:00",
+  "corrida": "2026-12-02T15:17:06+00:00",
   "reloj_disponible_esta_corrida": true,
   "orden_de_exhibicion_disponible_esta_corrida": true,
   "resumen": {
@@ -8,8 +8,8 @@
     "promover_hermana_fresca": 0,
     "hermana_fresca_ya_exhibida": 2,
     "re_pull_misma_fuente": 0,
-    "rezago_de_fuente_ya_investigado": 13,
-    "derivar_a_buscador_externo": 50
+    "rezago_de_fuente_ya_investigado": 12,
+    "derivar_a_buscador_externo": 51
   },
   "propuestas": [
     {
@@ -197,36 +197,6 @@
       "que_falta": "Nada pendiente de esta herramienta: es un vacío ya declarado. Reabrir sólo si cambia la licencia o aparece una fuente nueva."
     },
     {
-      "clave": "reservas_petroleo",
-      "rotulo": "Reservas probadas de petróleo",
-      "eje": "Defensa",
-      "fuente_actual": "U.S. Energy Information Administration (EIA) — International Energy Data, base mundial de reservas, vía Our World in Data",
-      "anio_actual": 2021,
-      "antiguedad_anios": 5,
-      "aplicable_automaticamente": false,
-      "camino": "rezago_de_fuente_ya_investigado",
-      "serie_detenida": null,
-      "fuentes_intentadas": [
-        {
-          "nombre": "SIACAM + Secretaría de Energía (Argentina) — recursos estratégicos: litio, minerales, petróleo y gas",
-          "claves_relacionadas": [
-            "minerales",
-            "produccion_litio",
-            "exporta_combustibles",
-            "produccion_petroleo",
-            "reservas_petroleo"
-          ],
-          "resultado": "propuesta-calificada-vale",
-          "fecha": "2026-09-25",
-          "detalle": "Del buscador Llama (17-22/9), CALIFICADA por la Oficina el 25/9 como la más valiosa de la tanda: recursos estratégicos, prioridad regional (el litio es el triángulo ARG-CHL-BOL). Portales oficiales datos.gob.ar (Secretaría de Minería, sistema SIACAM) y Secretaría de Energía, en CSV, enlaces que responden (206/200). Es dato de ARGENTINA (alimenta su celda), no una serie comparable de los 33. Pendiente: construir colector y CONFIRMAR LICENCIA en la incorporación (datos.gob.ar suele ser CC-BY).",
-          "evidencia": "rama propuestas-llama, 2026-09-21/22; datos.gob.ar/dataset/exportaciones-argentinas-de-litio-siacam; comprobación del robot: responde 206 text/csv",
-          "reintentar": true
-        }
-      ],
-      "motivo": "1 intento(s) ya registrados en fuentes-intentadas.json.",
-      "que_falta": "Nada pendiente de esta herramienta: es un vacío ya declarado. Reabrir sólo si cambia la licencia o aparece una fuente nueva."
-    },
-    {
       "clave": "agua_renovable",
       "rotulo": "Agua dulce renovable por habitante",
       "eje": "Defensa",
@@ -394,6 +364,18 @@
     {
       "clave": "gasto_seguridad",
       "rotulo": "Gasto en orden público y seguridad",
+      "eje": "Seguridad",
+      "fuente_actual": "Estadísticas de Finanzas Públicas del Fondo Monetario Internacional, clasificación del gasto por función (COFOG), vía DBnomics",
+      "anio_actual": 2023,
+      "antiguedad_anios": 3,
+      "aplicable_automaticamente": false,
+      "camino": "derivar_a_buscador_externo",
+      "motivo": "No hay hermana fresca en SIWA, el reloj no lo marcó esta corrida (o no corrió) y no hay investigación previa registrada.",
+      "que_falta": "Candidata para que el buscador de fuentes (Llama) o una investigación manual busquen un reemplazo o una segunda fuente. No se dispara ninguna búsqueda automáticamente desde acá."
+    },
+    {
+      "clave": "gasto_seguridad_publico",
+      "rotulo": "Seguridad sobre el gasto del Estado",
       "eje": "Seguridad",
       "fuente_actual": "Estadísticas de Finanzas Públicas del Fondo Monetario Internacional, clasificación del gasto por función (COFOG), vía DBnomics",
       "anio_actual": 2023,
