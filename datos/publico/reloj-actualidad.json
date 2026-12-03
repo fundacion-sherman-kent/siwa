@@ -1,41 +1,37 @@
 {
   "que_es": "Compara el período más nuevo que tiene SIWA con el que publica cada fuente hoy.",
   "controlado": {
-    "utc": "2026-12-02T15:16:38+00:00",
-    "buenos_aires": "02/12/2026 12:16:38"
+    "utc": "2026-12-03T06:17:49+00:00",
+    "buenos_aires": "03/12/2026 03:17:49"
   },
   "reloj": {
     "estado": "sincronizado",
-    "desfase_mediano_segundos": 0.4,
+    "desfase_mediano_segundos": 0.5,
     "tolerancia_segundos": 120,
     "lecturas": [
       {
-        "servidor": "https://api.worldbank.org",
-        "desfase_segundos": -0.1
-      },
-      {
         "servidor": "https://ghoapi.azureedge.net",
-        "desfase_segundos": 0.4
+        "desfase_segundos": -0.3
       },
       {
         "servidor": "https://www.google.com",
-        "desfase_segundos": 0.9
+        "desfase_segundos": 0.2
       },
       {
         "servidor": "https://github.com",
-        "desfase_segundos": 10.0
+        "desfase_segundos": 8.3
       },
       {
         "servidor": "https://www.cloudflare.com",
-        "desfase_segundos": 0.1
+        "desfase_segundos": 0.5
       }
     ]
   },
   "resumen": {
-    "comprobados": 56,
-    "al_dia": 56,
+    "comprobados": 40,
+    "al_dia": 40,
     "siwa_atrasado": 0,
-    "no_comprobado": 0
+    "no_comprobado": 16
   },
   "comprobaciones": [
     {
@@ -252,25 +248,13 @@
       "rotulo": "Solicitudes de patente de residentes",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/IP.PAT.RESD?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2024,
-      "anio_fuente": 2024,
-      "paises_al_dia": 25,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": [
-        {
-          "iso": "BLZ",
-          "fuente": 2006
-        },
-        {
-          "iso": "HTI",
-          "fuente": 2014
-        },
-        {
-          "iso": "NIC",
-          "fuente": 2014
-        }
-      ]
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "agua_renovable",
@@ -381,12 +365,13 @@
       "rotulo": "Tierra arable",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/AG.LND.ARBL.ZS?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2024,
-      "anio_fuente": 2024,
-      "paises_al_dia": 33,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "energia_importada",
@@ -559,74 +544,39 @@
       "rotulo": "Desempleo juvenil",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/SL.UEM.1524.ZS?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 29,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "gini",
       "rotulo": "Desigualdad — índice de Gini",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/SI.POV.GINI?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 21,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": [
-        {
-          "iso": "GUY",
-          "fuente": 1998
-        },
-        {
-          "iso": "HTI",
-          "fuente": 2012
-        },
-        {
-          "iso": "LCA",
-          "fuente": 2015
-        },
-        {
-          "iso": "NIC",
-          "fuente": 2014
-        },
-        {
-          "iso": "TTO",
-          "fuente": 1992
-        },
-        {
-          "iso": "VEN",
-          "fuente": 2006
-        }
-      ]
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "pobreza",
       "rotulo": "Pobreza según línea nacional",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/SI.POV.NAHC?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 21,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": [
-        {
-          "iso": "HTI",
-          "fuente": 2012
-        },
-        {
-          "iso": "LCA",
-          "fuente": 2015
-        },
-        {
-          "iso": "VEN",
-          "fuente": 2015
-        }
-      ]
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "internet",
@@ -690,198 +640,143 @@
       "rotulo": "Servidores de internet cifrados",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/IT.NET.SECR.P6?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2024,
-      "anio_fuente": 2024,
-      "paises_al_dia": 33,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "banda_ancha",
       "rotulo": "Suscripciones a banda ancha fija",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/IT.NET.BBND.P2?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2024,
-      "anio_fuente": 2024,
-      "paises_al_dia": 33,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "migrantes",
       "rotulo": "Población migrante que el país aloja",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/SM.POP.TOTL?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2024,
-      "anio_fuente": 2024,
-      "paises_al_dia": 33,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "migrantes_pct",
       "rotulo": "Peso de la población migrante",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/SM.POP.TOTL.ZS?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2024,
-      "anio_fuente": 2024,
-      "paises_al_dia": 33,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "migracion_neta",
       "rotulo": "Migración neta",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/SM.POP.NETM?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 33,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "remesas",
       "rotulo": "Remesas recibidas",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 32,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "gasto_militar_publico",
       "rotulo": "Gasto militar sobre el gasto del Estado",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/MS.MIL.XPND.ZS?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 22,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "gasto_militar_dolares",
       "rotulo": "Gasto militar en dólares",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/MS.MIL.XPND.CD?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 24,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "militares_fuerza_laboral",
       "rotulo": "Efectivos sobre la fuerza laboral",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/MS.MIL.TOTL.TF.ZS?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2020,
-      "anio_fuente": 2020,
-      "paises_al_dia": 27,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "armas_importadas",
       "rotulo": "Importación de armamento mayor",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/MS.MIL.MPRT.KD?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 25,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": [
-        {
-          "iso": "BRB",
-          "fuente": 2009
-        },
-        {
-          "iso": "CUB",
-          "fuente": 2004
-        },
-        {
-          "iso": "GRD",
-          "fuente": 1982
-        },
-        {
-          "iso": "KNA",
-          "fuente": 1985
-        },
-        {
-          "iso": "PAN",
-          "fuente": 1989
-        },
-        {
-          "iso": "VCT",
-          "fuente": 1987
-        }
-      ]
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "armas_exportadas",
       "rotulo": "Exportación de armamento mayor",
       "fuente": "Banco Mundial",
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/MS.MIL.XPRT.KD?format=json&mrnev=1&per_page=200",
-      "estado": "al_dia",
+      "estado": "no_comprobado",
       "anio_siwa": 2025,
-      "anio_fuente": 2025,
-      "paises_al_dia": 7,
+      "anio_fuente": null,
+      "paises_al_dia": 0,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": [
-        {
-          "iso": "ARG",
-          "fuente": 2011
-        },
-        {
-          "iso": "BHS",
-          "fuente": 2015
-        },
-        {
-          "iso": "CRI",
-          "fuente": 2009
-        },
-        {
-          "iso": "CUB",
-          "fuente": 1980
-        },
-        {
-          "iso": "GUY",
-          "fuente": 1976
-        },
-        {
-          "iso": "NIC",
-          "fuente": 1993
-        },
-        {
-          "iso": "PER",
-          "fuente": 2004
-        },
-        {
-          "iso": "SLV",
-          "fuente": 1991
-        },
-        {
-          "iso": "URY",
-          "fuente": 2000
-        },
-        {
-          "iso": "VEN",
-          "fuente": 2009
-        }
-      ]
+      "paises_con_dato_en_fuente_y_no_en_siwa": [],
+      "motivo": "respuesta None"
     },
     {
       "clave": "suicidio",
@@ -1108,12 +1003,12 @@
     {
       "colector": "archivo",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "armas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "banco-mundial",
@@ -1123,27 +1018,27 @@
     {
       "colector": "bce_ecuador",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 1846.2
+      "horas_desde_la_ultima_corrida": 1861.2
     },
     {
       "colector": "bienes_culturales",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "brecha",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "bti",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "censo_subnacional",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "cepal",
@@ -1153,42 +1048,42 @@
     {
       "colector": "chile_ine_seguridad",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 1846.5
+      "horas_desde_la_ultima_corrida": 1861.5
     },
     {
       "colector": "ciber",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "cites",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "cobertura",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "comercio",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "conflictos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "consulta",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "contratacion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "contrataciones_abiertas",
@@ -1198,22 +1093,22 @@
     {
       "colector": "copernicus",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.2
     },
     {
       "colector": "crimen_organizado",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "desastres",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "designados",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "desplazamiento",
@@ -1228,47 +1123,47 @@
     {
       "colector": "eia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "especies_cites",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "estado_reciente",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "explorador",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "financiero_gfi",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "fmi_mensual",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "focos",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "fundacion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "gasto_publico",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "gti",
@@ -1283,7 +1178,7 @@
     {
       "colector": "ia_apps",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "indice_opacidad",
@@ -1293,22 +1188,22 @@
     {
       "colector": "inflacion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "influencia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "inform",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "infraestructura",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "memoria",
@@ -1318,17 +1213,17 @@
     {
       "colector": "migrantes_r4v",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "migrantes_undesa",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "minerales_comercio",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "oficiales",
@@ -1338,12 +1233,12 @@
     {
       "colector": "oit",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "oms",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "oms_homicidios",
@@ -1358,7 +1253,7 @@
     {
       "colector": "opacidad",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "owd",
@@ -1368,27 +1263,27 @@
     {
       "colector": "pdh_guatemala_subnacional",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "percepcion_corrupcion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "pesca_gfw",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "pobreza",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "prensa_libre",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "radar",
@@ -1398,42 +1293,42 @@
     {
       "colector": "ransomware",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "reciente_oficial",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "recursos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "redes",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "regimen_politico",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "reliefweb",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "sanciones",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "sanciones_primarias",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "secop_colombia",
@@ -1443,17 +1338,17 @@
     {
       "colector": "sipri",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 43.0
+      "horas_desde_la_ultima_corrida": 58.1
     },
     {
       "colector": "sipri_transferencias",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 165.2
+      "horas_desde_la_ultima_corrida": 180.2
     },
     {
       "colector": "sismos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "sondeo",
@@ -1463,52 +1358,52 @@
     {
       "colector": "subnacional",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "subnacional_acled",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_extorsion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_incautacion_base_coca",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_incautacion_basuco",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_incautacion_cocaina",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_incautacion_insumos_liquidos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_incautacion_marihuana",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_secuestro",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_colombia_terrorismo",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_datos",
@@ -1518,73 +1413,73 @@
     {
       "colector": "subnacional_focos",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_homicidios",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 12.0
+      "horas_desde_la_ultima_corrida": 27.1
     },
     {
       "colector": "subnacional_robos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.8
+      "horas_desde_la_ultima_corrida": 26.8
     },
     {
       "colector": "subnacional_santafe",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 11.7
+      "horas_desde_la_ultima_corrida": 26.7
     },
     {
       "colector": "subnacional_viales",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "subnacional_vigia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "telegram",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "trata_personas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "trata_unodc",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "ucdp",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "unesco",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "unidades",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.6
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "unodc_armas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 11.6
+      "horas_desde_la_ultima_corrida": 26.6
     },
     {
       "colector": "wjp",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 141.5
+      "horas_desde_la_ultima_corrida": 156.6
     }
   ],
-  "duracion_segundos": 20
+  "duracion_segundos": 965
 }

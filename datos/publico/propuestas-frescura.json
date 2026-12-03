@@ -1,14 +1,14 @@
 {
   "que_es": "Clasifica cada indicador atrasado de SIWA (frescura.json) en cinco caminos posibles. PROPONE: ninguna fila de este archivo se aplicó sola. Incorporar una fuente, promover una sobre otra o tocar comparabilidad es juicio, y el juicio no se automatiza.",
-  "corrida": "2026-12-03T05:00:18+00:00",
+  "corrida": "2026-12-03T06:34:00+00:00",
   "reloj_disponible_esta_corrida": true,
   "orden_de_exhibicion_disponible_esta_corrida": true,
   "resumen": {
     "clasificados": 65,
     "promover_hermana_fresca": 0,
-    "hermana_fresca_ya_exhibida": 2,
+    "hermana_fresca_ya_exhibida": 1,
     "re_pull_misma_fuente": 0,
-    "rezago_de_fuente_ya_investigado": 12,
+    "rezago_de_fuente_ya_investigado": 13,
     "derivar_a_buscador_externo": 51
   },
   "propuestas": [
@@ -194,6 +194,36 @@
         }
       ],
       "motivo": "Se consultó a la fuente el 2026-09-03 y su dato más nuevo es 2021.",
+      "que_falta": "Nada pendiente de esta herramienta: es un vacío ya declarado. Reabrir sólo si cambia la licencia o aparece una fuente nueva."
+    },
+    {
+      "clave": "reservas_petroleo",
+      "rotulo": "Reservas probadas de petróleo",
+      "eje": "Defensa",
+      "fuente_actual": "U.S. Energy Information Administration (EIA) — International Energy Data, base mundial de reservas, vía Our World in Data",
+      "anio_actual": 2021,
+      "antiguedad_anios": 5,
+      "aplicable_automaticamente": false,
+      "camino": "rezago_de_fuente_ya_investigado",
+      "serie_detenida": null,
+      "fuentes_intentadas": [
+        {
+          "nombre": "SIACAM + Secretaría de Energía (Argentina) — recursos estratégicos: litio, minerales, petróleo y gas",
+          "claves_relacionadas": [
+            "minerales",
+            "produccion_litio",
+            "exporta_combustibles",
+            "produccion_petroleo",
+            "reservas_petroleo"
+          ],
+          "resultado": "propuesta-calificada-vale",
+          "fecha": "2026-09-25",
+          "detalle": "Del buscador Llama (17-22/9), CALIFICADA por la Oficina el 25/9 como la más valiosa de la tanda: recursos estratégicos, prioridad regional (el litio es el triángulo ARG-CHL-BOL). Portales oficiales datos.gob.ar (Secretaría de Minería, sistema SIACAM) y Secretaría de Energía, en CSV, enlaces que responden (206/200). Es dato de ARGENTINA (alimenta su celda), no una serie comparable de los 33. Pendiente: construir colector y CONFIRMAR LICENCIA en la incorporación (datos.gob.ar suele ser CC-BY).",
+          "evidencia": "rama propuestas-llama, 2026-09-21/22; datos.gob.ar/dataset/exportaciones-argentinas-de-litio-siacam; comprobación del robot: responde 206 text/csv",
+          "reintentar": true
+        }
+      ],
+      "motivo": "1 intento(s) ya registrados en fuentes-intentadas.json.",
       "que_falta": "Nada pendiente de esta herramienta: es un vacío ya declarado. Reabrir sólo si cambia la licencia o aparece una fuente nueva."
     },
     {
@@ -688,24 +718,6 @@
       ],
       "motivo": "1 intento(s) ya registrados en fuentes-intentadas.json.",
       "que_falta": "Nada pendiente de esta herramienta: es un vacío ya declarado. Reabrir sólo si cambia la licencia o aparece una fuente nueva."
-    },
-    {
-      "clave": "desempleo_cepal",
-      "rotulo": "Desempleo · segunda fuente",
-      "eje": "Desarrollo",
-      "fuente_actual": "CEPAL, CEPALSTAT",
-      "anio_actual": 2024,
-      "antiguedad_anios": 2,
-      "aplicable_automaticamente": false,
-      "camino": "hermana_fresca_ya_exhibida",
-      "candidata": {
-        "clave": "desempleo_oit",
-        "rotulo": "Desempleo",
-        "fuente": "Organización Internacional del Trabajo — ILOSTAT, armonización de las encuestas de hogares de cada Estado",
-        "anio": 2025
-      },
-      "motivo": "«Desempleo · segunda fuente» es una segunda fuente declarada: «Desempleo» (Organización Internacional del Trabajo — ILOSTAT, armonización de las encuestas de hogares de cada Estado, 2025) ya se exhibe ANTES en su tarjeta como el dato fresco. El atraso de esta clave es esperado: corrobora el dato principal, no lo reemplaza.",
-      "que_falta": "Nada: la tarjeta ya está resuelta (dato fresco primero, esta segunda fuente después). No va a la cola del buscador."
     },
     {
       "clave": "energia_importada",

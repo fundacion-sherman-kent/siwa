@@ -1,14 +1,14 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-03T05:00:09+00:00",
-  "medidas_con_suficientes_casos": 200,
-  "pares_probados": 19900,
+  "corrida": "2026-12-03T06:33:54+00:00",
+  "medidas_con_suficientes_casos": 201,
+  "pares_probados": 20100,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
-    "por_que": "Con 19.900 pares y el umbral de siempre, alrededor de 995 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3695,
-    "de_ellos_son_parentescos": 417
+    "por_que": "Con 20.100 pares y el umbral de siempre, alrededor de 1.005 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
+    "sobreviven": 3711,
+    "de_ellos_son_parentescos": 413
   },
   "minimos": {
     "casos_por_par": 15,
@@ -17,8 +17,8 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3278,
-  "anomalias_totales": 398,
+  "pistas_totales": 3298,
+  "anomalias_totales": 397,
   "pistas": [
     {
       "a": "gasto_militar_dolares",
@@ -94,6 +94,19 @@
       "estados": 30,
       "tipo": "rangos (Spearman)",
       "p": 2.6389443391848515e-25,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "renta_gas",
+      "b": "reservas_petroleo",
+      "rotulo_a": "Renta del gas natural",
+      "rotulo_b": "Reservas probadas de petróleo",
+      "coeficiente": 0.956,
+      "estados": 32,
+      "tipo": "rangos (Spearman)",
+      "p": 1.8081019561050884e-24,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -181,10 +194,10 @@
       "b": "superficie",
       "rotulo_a": "copernicus · escenas",
       "rotulo_b": "Superficie del territorio",
-      "coeficiente": 0.944,
+      "coeficiente": 0.946,
       "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 2.1028935585975162e-22,
+      "p": 7.5331826660293e-23,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -385,6 +398,19 @@
       "misma_categoria": false
     },
     {
+      "a": "desempleo_cepal",
+      "b": "desempleo_oit",
+      "rotulo_a": "Desempleo · segunda fuente",
+      "rotulo_b": "Desempleo",
+      "coeficiente": 0.923,
+      "estados": 26,
+      "tipo": "rangos (Spearman)",
+      "p": 1.2827319319229012e-14,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
       "a": "armas_incautadas",
       "b": "reservas_internacionales",
       "rotulo_a": "Armas de fuego incautadas",
@@ -458,6 +484,19 @@
       "estados": 33,
       "tipo": "rangos (Spearman)",
       "p": 1.76312976471187e-17,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "produccion_petroleo_eia",
+      "b": "reservas_petroleo",
+      "rotulo_a": "Producción de petróleo · segunda fuente",
+      "rotulo_b": "Reservas probadas de petróleo",
+      "coeficiente": 0.914,
+      "estados": 33,
+      "tipo": "rangos (Spearman)",
+      "p": 2.0733036532958168e-17,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -575,19 +614,6 @@
       "estados": 22,
       "tipo": "rangos (Spearman)",
       "p": 8.223482471956663e-11,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "desempleo_cepal",
-      "b": "desempleo_oit",
-      "rotulo_a": "Desempleo · segunda fuente",
-      "rotulo_b": "Desempleo",
-      "coeficiente": 0.902,
-      "estados": 26,
-      "tipo": "rangos (Spearman)",
-      "p": 1.2508660869411333e-12,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -770,32 +796,6 @@
       "estados": 25,
       "tipo": "rangos (Spearman)",
       "p": 3.003697736400933e-11,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "corrupcion_politica",
-      "b": "percepcion_corrupcion:puntaje",
-      "rotulo_a": "Corrupción política",
-      "rotulo_b": "percepcion_corrupcion · puntaje",
-      "coeficiente": -0.889,
-      "estados": 25,
-      "tipo": "rangos (Spearman)",
-      "p": 3.003697736400933e-11,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "administracion_basica",
-      "b": "democracia_electoral",
-      "rotulo_a": "Administración básica del Estado",
-      "rotulo_b": "Nivel democrático — democracia electoral",
-      "coeficiente": 0.889,
-      "estados": 22,
-      "tipo": "rangos (Spearman)",
-      "p": 6.409505276196099e-10,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
