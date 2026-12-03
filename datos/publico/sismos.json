@@ -2,7 +2,7 @@
   "procedencia": {
     "colector": "sismos",
     "capa": "publico",
-    "obtenido_en": "2026-12-02T15:08:22+00:00",
+    "obtenido_en": "2026-12-03T05:00:05+00:00",
     "fuente": {
       "nombre": "Servicio Geológico de los Estados Unidos (USGS) — catálogo de sismos, servicio FDSN",
       "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
@@ -15,7 +15,7 @@
     },
     "vacios_declarados": [
       "**Esto no mide riesgo ni daño: mide energía liberada.** Un sismo de magnitud 6 a diez kilómetros bajo una ciudad hace más daño que uno de 7 a doscientos kilómetros mar adentro. **Contar sismos no ordena Estados por peligro**, y esta capa no entra a ningún índice compuesto.",
-      "**172 de los 373 sismos de la ventana ocurrieron en el mar** y no se asignan a ningún Estado. No se descartan: en esta región la fosa está mar adentro y **ahí ocurren los más grandes**, que son además los que pueden generar tsunami. Descartarlos habría borrado lo más importante.",
+      "**172 de los 370 sismos de la ventana ocurrieron en el mar** y no se asignan a ningún Estado. No se descartan: en esta región la fosa está mar adentro y **ahí ocurren los más grandes**, que son además los que pueden generar tsunami. Descartarlos habría borrado lo más importante.",
       "La ventana es de 90 días y el umbral, magnitud 4.5. Por debajo de ese umbral hay muchísimos más sismos, casi todos sin consecuencia; por encima, el catálogo es prácticamente completo. **Cambiar el umbral cambia todos los recuentos**, de modo que no se los compare con los de otra fuente sin verificar qué umbral usa.",
       "**La asignación a un Estado es por el epicentro**, no por dónde se sintió. Un sismo con epicentro en un país se siente en los vecinos y aparece solo en la ficha del primero.",
       "**El catálogo se revisa.** Las magnitudes de las primeras horas se corrigen después: lo que se publica es la lectura del momento de la consulta, con su fecha, y no la versión definitiva del catálogo.",
@@ -38,7 +38,7 @@
       "iso": "PAN",
       "pais": "Panamá",
       "bloque": "México y Centroamérica",
-      "sismos": 86,
+      "sismos": 87,
       "mayor_magnitud": 7.7,
       "mayor": {
         "magnitud": 7.7,
@@ -49,14 +49,22 @@
         "tsunami": false
       },
       "ultimo": {
-        "magnitud": 4.6,
-        "lugar": "5 km SSW of Bayano, Panama",
-        "cuando": "2026-11-29T19:32:42+00:00",
+        "magnitud": 5,
+        "lugar": "30 km S of Mulatupo, Panama",
+        "cuando": "2026-12-02T17:45:12+00:00",
         "profundidad_km": 10.0,
-        "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ueci",
+        "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf4v",
         "tsunami": false
       },
       "recientes": [
+        {
+          "magnitud": 5,
+          "lugar": "30 km S of Mulatupo, Panama",
+          "cuando": "2026-12-02T17:45:12+00:00",
+          "profundidad_km": 10.0,
+          "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf4v",
+          "tsunami": false
+        },
         {
           "magnitud": 4.6,
           "lugar": "5 km SSW of Bayano, Panama",
@@ -88,14 +96,6 @@
           "profundidad_km": 10.0,
           "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txyr",
           "tsunami": false
-        },
-        {
-          "magnitud": 5.2,
-          "lugar": "5 km W of Oria Arriba, Panama",
-          "cuando": "2026-10-31T15:50:18+00:00",
-          "profundidad_km": 10.0,
-          "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tujf",
-          "tsunami": false
         }
       ]
     },
@@ -103,7 +103,7 @@
       "iso": "MEX",
       "pais": "México",
       "bloque": "México y Centroamérica",
-      "sismos": 5,
+      "sismos": 4,
       "mayor_magnitud": 6.8,
       "mayor": {
         "magnitud": 6.8,
@@ -152,14 +152,6 @@
           "cuando": "2026-10-16T11:39:46+00:00",
           "profundidad_km": 116.937,
           "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2ph",
-          "tsunami": false
-        },
-        {
-          "magnitud": 4.8,
-          "lugar": "14 km SE of Hidalgotitlán, Mexico",
-          "cuando": "2026-09-03T11:33:51+00:00",
-          "profundidad_km": 144.259,
-          "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tdw2",
           "tsunami": false
         }
       ]
@@ -233,7 +225,7 @@
       "iso": "COL",
       "pais": "Colombia",
       "bloque": "Andina",
-      "sismos": 30,
+      "sismos": 28,
       "mayor_magnitud": 5.4,
       "mayor": {
         "magnitud": 5.4,
@@ -363,7 +355,7 @@
       "iso": "CHL",
       "pais": "Chile",
       "bloque": "Cono Sur",
-      "sismos": 24,
+      "sismos": 23,
       "mayor_magnitud": 5.1,
       "mayor": {
         "magnitud": 5.1,
@@ -915,19 +907,19 @@
   ],
   "resumen": {
     "ventana_dias": 90,
-    "desde": "2026-09-03",
+    "desde": "2026-09-04",
     "magnitud_minima": 4.5,
-    "sismos": 373,
-    "en_tierra": 201,
+    "sismos": 370,
+    "en_tierra": 198,
     "mar_adentro": 172,
     "estados_con_sismo": 12,
     "estados_del_padron": 33,
     "por_magnitud": {
-      "4,5 a 4,9": 293,
-      "5 a 5,9": 73,
+      "5 a 5,9": 75,
+      "4,5 a 4,9": 288,
       "6 o mayor": 7
     },
-    "consultado": "2026-12-02T15:08:22+00:00"
+    "consultado": "2026-12-03T05:00:05+00:00"
   },
   "mar": {
     "cantidad": 172,
@@ -990,18 +982,18 @@
       },
       {
         "magnitud": 5.6,
-        "lugar": "91 km SW of Tamarindo, Costa Rica",
-        "cuando": "2026-09-30T21:55:26+00:00",
-        "profundidad_km": 8.0,
-        "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tymj",
+        "lugar": "southeast of Easter Island",
+        "cuando": "2026-12-03T02:57:05+00:00",
+        "profundidad_km": 10.0,
+        "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf91",
         "tsunami": false
       }
     ],
     "dice": "Sismos cuyo epicentro cae fuera de tierra firme. No se descartan: en esta región la fosa está mar adentro y ahí ocurren los más grandes."
   },
   "recuadro_comprobado": {
-    "mundo": 2047,
-    "recuadro": 373,
+    "mundo": 2023,
+    "recuadro": 370,
     "dice": "El recuadro se comprueba en cada corrida contra el recuento mundial: tiene que recortar y tiene que dar más que cero."
   }
 }
