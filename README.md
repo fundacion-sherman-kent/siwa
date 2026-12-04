@@ -138,7 +138,7 @@ python colectores/focos.py
 | `cobertura` | Padrón de medios de la Fundación Sherman Kent | `F-3` | — | 11 |
 | `coca_ondcp` | ONDCP — Oficina de Política Nacional de Control de Drogas de la Casa Blanca (EE.UU.), estimación de cultivo de coca y producción potencial de cocaína en la región andina | `B-2` | 3 | 4 |
 | `comercio` | Comtrade de Naciones Unidas — vista pública | `A-2` | 19 | 8 |
-| `conflictos` | Instituto de Estudios Interculturales, Pontificia Universidad Javeriana Cali — visor de conflictos de América Latina | `B-3` | 11 | 7 |
+| `conflictos` | Instituto de Estudios Interculturales, Pontificia Universidad Javeriana Cali — visor de conflictos de América Latina | `B-3` | 11 | 8 |
 | `consulta` | Fundación Sherman Kent — consulta dirigida a la fuente primaria | `A-2` | 33 | 6 |
 | `contratacion` | Registro de publicadores de contrataciones abiertas | `B-2` | 33 | 5 |
 | `contrataciones_abiertas` | Registro de publicadores del Estándar de Datos de Contrataciones Abiertas — Open Contracting Partnership | `A-2` | 33 | 4 |
