@@ -1,14 +1,14 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-06T13:26:50+00:00",
+  "corrida": "2026-12-06T15:34:40+00:00",
   "medidas_con_suficientes_casos": 200,
   "pares_probados": 19900,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
     "por_que": "Con 19.900 pares y el umbral de siempre, alrededor de 995 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3680,
-    "de_ellos_son_parentescos": 408
+    "sobreviven": 3718,
+    "de_ellos_son_parentescos": 411
   },
   "minimos": {
     "casos_por_par": 15,
@@ -17,8 +17,8 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3272,
-  "anomalias_totales": 396,
+  "pistas_totales": 3307,
+  "anomalias_totales": 398,
   "pistas": [
     {
       "a": "gasto_militar_dolares",
@@ -151,14 +151,14 @@
       "misma_categoria": false
     },
     {
-      "a": "copernicus:escenas",
-      "b": "superficie",
-      "rotulo_a": "copernicus · escenas",
-      "rotulo_b": "Superficie del territorio",
-      "coeficiente": 0.949,
-      "estados": 33,
+      "a": "desempleo_joven",
+      "b": "desempleo_joven_oit",
+      "rotulo_a": "Desempleo juvenil",
+      "rotulo_b": "Desempleo juvenil · estimación modelada de la OIT",
+      "coeficiente": 0.951,
+      "estados": 29,
       "tipo": "rangos (Spearman)",
-      "p": 2.043555919942819e-23,
+      "p": 6.646841164668238e-21,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -211,6 +211,19 @@
       "estados": 28,
       "tipo": "rangos (Spearman)",
       "p": 9.405686241679113e-19,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "copernicus:escenas",
+      "b": "superficie",
+      "rotulo_a": "copernicus · escenas",
+      "rotulo_b": "Superficie del territorio",
+      "coeficiente": 0.942,
+      "estados": 33,
+      "tipo": "rangos (Spearman)",
+      "p": 8.431302002534356e-22,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -770,19 +783,6 @@
       "estados": 28,
       "tipo": "rangos (Spearman)",
       "p": 5.756308949730554e-13,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "copernicus:escenas",
-      "b": "perdida_bosque",
-      "rotulo_a": "copernicus · escenas",
-      "rotulo_b": "Bosque perdido",
-      "coeficiente": 0.892,
-      "estados": 33,
-      "tipo": "rangos (Spearman)",
-      "p": 4.898803307959155e-15,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
