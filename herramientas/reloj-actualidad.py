@@ -56,6 +56,24 @@ RELOJES = ["https://api.worldbank.org", "https://ghoapi.azureedge.net", "https:/
            "https://github.com", "https://www.cloudflare.com"]
 TOLERANCIA_RELOJ = 120  # segundos
 
+# Las secciones del reloj se corren envueltas en seguro(): si una lanza una
+# excepción, se anota acá y se sigue, en vez de tumbar toda la corrida y dejar
+# el archivo congelado sin aviso (lo que pasó 23 días en octubre de 2026). El
+# archivo SIEMPRE se reescribe —con fecha fresca y este listado de errores— y un
+# crash SIEMPRE enrojece la corrida del robot. Ver doctrina de la falla muda.
+ERRORES: list = []
+
+
+def seguro(nombre: str, fn, *args, defecto=None):
+    try:
+        return fn(*args)
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        ERRORES.append({"seccion": nombre, "error": f"{type(e).__name__}: {e}"})
+        print(f"[reloj] ERROR en {nombre}: {type(e).__name__}: {e}", file=sys.stderr)
+        traceback.print_exc()
+        return [] if defecto is None else defecto
+
 
 def pedir(url: str, metodo: str = "GET", agente: str = NAVEGADOR, tope: int | None = None):
     for intento in range(3):
@@ -295,9 +313,15 @@ def main() -> None:
     destino = Path(argumentos[0]) if argumentos else RAIZ / "reloj-actualidad.json"
     inicio = datetime.now(timezone.utc)
     isos = [p["iso"] for p in geo.padron()]
-    r = reloj()
-    comprobaciones = banco_mundial(isos) + oms(isos) + ediciones()
-    publicado_bm = siwa("banco-mundial.json")
+    r = seguro("reloj", reloj, defecto={"estado": "sin_referencia", "lecturas": []})
+    comprobaciones = (seguro("banco_mundial", banco_mundial, isos)
+                      + seguro("oms", oms, isos)
+                      + seguro("ediciones", ediciones))
+    publicado_bm = seguro("siwa/banco-mundial", siwa, "banco-mundial.json", defecto={})
+    # Todas las secciones se corren ANTES de armar el resultado, para que
+    # "secciones_con_error" cuente también las que fallan al final (nacionales, corridas).
+    nac = seguro("nacionales", nacionales, publicado_bm)
+    corr = seguro("corridas", corridas, inicio)
     resultado = {
         "que_es": "Compara el período más nuevo que tiene SIWA con el que publica cada fuente hoy.",
         "controlado": ahora_txt(inicio),
@@ -307,13 +331,21 @@ def main() -> None:
             "al_dia": sum(1 for c in comprobaciones if c["estado"] == "al_dia"),
             "siwa_atrasado": sum(1 for c in comprobaciones if c["estado"] == "siwa_atrasado"),
             "no_comprobado": sum(1 for c in comprobaciones if c["estado"] == "no_comprobado"),
+            "secciones_con_error": len(ERRORES),
         },
         "comprobaciones": comprobaciones,
-        "fuentes_nacionales_mas_nuevas_fuera_de_siwa": nacionales(publicado_bm),
-        "corridas_de_los_colectores": corridas(inicio),
+        "fuentes_nacionales_mas_nuevas_fuera_de_siwa": nac,
+        "corridas_de_los_colectores": corr,
+        "errores": ERRORES,
         "duracion_segundos": round((datetime.now(timezone.utc) - inicio).total_seconds()),
     }
-    destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
+    # El archivo se escribe SIEMPRE, aun con secciones caídas: una fecha fresca con
+    # el campo "errores" lleno es un aviso visible; un archivo congelado, no.
+    try:
+        destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"[reloj] ERROR al escribir {destino}: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(1)
     s = resultado["resumen"]
     print(f"[reloj] {resultado['controlado']['buenos_aires']} (Buenos Aires) · reloj {r['estado']}"
           f" (desfase {r.get('desfase_mediano_segundos')} s)")
@@ -331,8 +363,13 @@ def main() -> None:
               f" {n.get('ultimo_periodo') or n.get('ultima_actualizacion')}")
 
 
-    if avisar and (s["siwa_atrasado"] or r.get("estado") == "desfasado"):
-        print("[reloj] AVISO: SIWA quedó atrás de su fuente o el reloj del robot está desfasado.")
+    if ERRORES:
+        print(f"[reloj] AVISO: {len(ERRORES)} sección(es) del reloj fallaron y se omitieron:"
+              f" {', '.join(e['seccion'] for e in ERRORES)}. El archivo se escribió sin ellas.")
+
+    # Un crash de una sección SIEMPRE enrojece la corrida, haya o no --avisar: es un
+    # fallo real, no el aviso normal de atraso. El atraso/desfase enrojece solo con --avisar.
+    if ERRORES or (avisar and (s["siwa_atrasado"] or r.get("estado") == "desfasado")):
         sys.exit(1)
 
 

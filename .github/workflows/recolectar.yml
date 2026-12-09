@@ -918,7 +918,7 @@ jobs:
           [ "${{ steps.ia.outcome }}" = "failure" ] && { echo "Falló el uso de IA y las regiones de nube."; fallo=1; }
           [ "${{ steps.ia_apps.outcome }}" = "failure" ] && { echo "Fallaron los asistentes de IA por origen."; fallo=1; }
           [ "${{ steps.estado_reciente.outcome }}" = "failure" ] && { echo "Fallaron los homicidios segun el propio Estado."; fallo=1; }
-          [ "${{ steps.reloj.outcome }}" = "failure" ] && { echo "El reloj de actualidad avisa: SIWA quedo atras de una fuente (ver datos/publico/reloj-actualidad.json)."; fallo=1; }
+          [ "${{ steps.reloj.outcome }}" = "failure" ] && { echo "El reloj de actualidad enrojecio: o SIWA quedo atras de una fuente, o una seccion del reloj fallo. Ver el campo 'errores' de datos/publico/reloj-actualidad.json y el log del paso 'Reloj de actualidad'."; fallo=1; }
           [ "${{ steps.inflacion.outcome }}" = "failure" ] && { echo "Fallo la inflacion mensual."; fallo=1; }
           [ "${{ steps.fmi_mensual.outcome }}" = "failure" ] && { echo "Fallaron las reservas e inflacion del FMI."; fallo=1; }
           [ "${{ steps.influencia.outcome }}" = "failure" ] && { echo "Fallaron las redes de influencia dadas de baja."; fallo=1; }
