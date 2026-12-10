@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-09T19:55:30+00:00",
+  "corrida": "2026-12-10T02:32:42+00:00",
   "medidas_con_suficientes_casos": 200,
   "pares_probados": 19900,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
     "por_que": "Con 19.900 pares y el umbral de siempre, alrededor de 995 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3720,
+    "sobreviven": 3708,
     "de_ellos_son_parentescos": 410
   },
   "minimos": {
@@ -17,7 +17,7 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3310,
+  "pistas_totales": 3298,
   "anomalias_totales": 398,
   "pistas": [
     {
@@ -197,7 +197,7 @@
       "coeficiente": 0.945,
       "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 1.3243135996324395e-22,
+      "p": 1.5698481968747666e-22,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -788,14 +788,14 @@
       "misma_categoria": false
     },
     {
-      "a": "riesgo_inform_amenaza",
-      "b": "unidades:homicidios_del_pais",
-      "rotulo_a": "Exposición a amenazas (INFORM)",
-      "rotulo_b": "unidades · homicidios_del_pais",
+      "a": "copernicus:escenas",
+      "b": "perdida_bosque",
+      "rotulo_a": "copernicus · escenas",
+      "rotulo_b": "Bosque perdido",
       "coeficiente": 0.892,
-      "estados": 31,
+      "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 3.387911113834888e-14,
+      "p": 4.7273216711127145e-15,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
