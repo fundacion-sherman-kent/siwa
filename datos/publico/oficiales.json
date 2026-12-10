@@ -2,7 +2,7 @@
   "procedencia": {
     "colector": "oficiales",
     "capa": "publico",
-    "obtenido_en": "2026-12-10T02:30:31+00:00",
+    "obtenido_en": "2026-12-10T07:52:06+00:00",
     "fuente": {
       "nombre": "Catálogos oficiales de datos abiertos de los Estados del padrón",
       "url": "https://siwa.fundacionkent.org/colectores/oficiales.json"
@@ -24,7 +24,7 @@
       "Que un Estado no figure no prueba que carezca de portal. De los que no figuran: Brasil exige clave gratuita con registro; Guatemala, Costa Rica, Bolivia y Ecuador interponen protección contra acceso automatizado, que no se esquiva por decisión de doctrina (límites.md) y se gestiona por vía oficial; Perú y Jamaica tienen portal cuya plataforma no se identificó. El resto no expuso dirección alguna.",
       "La búsqueda es por palabra en el título y la descripción del conjunto. Un conjunto rotulado con otro vocabulario no aparece, y uno que menciona la palabra al pasar aparece sin corresponder.",
       "El recuento es de conjuntos publicados, no de calidad ni de vigencia: un catálogo puede listar un conjunto abandonado hace años.",
-      "11 consultas fallaron en esta corrida: ARG/Violencia organizada: TimeoutError; ARG/Contratación pública: TimeoutError; ARG/Integridad: TimeoutError; ARG/Presupuesto: HTTPError; ARG/Migración y desplazamiento: TimeoutError; PRY/Violencia organizada: no se pudo leer la lista de conjuntos; PRY/Delito registrado: no se pudo leer la lista de conjuntos; PRY/Contratación pública: no se pudo leer la lista de conjuntos; PRY/Integridad: no se pudo leer la lista de conjuntos; PRY/Presupuesto: no se pudo leer la lista de conjuntos; PRY/Migración y desplazamiento: no se pudo leer la lista de conjuntos."
+      "11 consultas fallaron en esta corrida: ARG/Delito registrado: HTTPError; ARG/Contratación pública: HTTPError; ARG/Integridad: HTTPError; ARG/Presupuesto: HTTPError; ARG/Migración y desplazamiento: HTTPError; PRY/Violencia organizada: no se pudo leer la lista de conjuntos; PRY/Delito registrado: no se pudo leer la lista de conjuntos; PRY/Contratación pública: no se pudo leer la lista de conjuntos; PRY/Integridad: no se pudo leer la lista de conjuntos; PRY/Presupuesto: no se pudo leer la lista de conjuntos; PRY/Migración y desplazamiento: no se pudo leer la lista de conjuntos."
     ],
     "restriccion_de_uso": null,
     "cantidad": 9,
@@ -54,24 +54,24 @@
           "cantidad": 1077,
           "ejemplos": [
             {
+              "titulo": "PROCESOS CONTRATACION TAURAMENA",
+              "organismo": "TAURAMENA",
+              "enlace": "https://www.datos.gov.co/d/tp96-8dnw"
+            },
+            {
               "titulo": "Contratacion Emserchia E.S.P.",
               "organismo": "Emserchia",
               "enlace": "https://www.datos.gov.co/d/37hf-6yc2"
             },
             {
-              "titulo": "SECOP II CONTRATACION ABIERTA",
-              "organismo": "Alcaldía Mayor de Cartagena",
-              "enlace": "https://www.datos.gov.co/d/432e-zwh4"
+              "titulo": "Contratacion Alcaldía Chitaraque",
+              "organismo": "Alcaldía de Chitaraque",
+              "enlace": "https://www.datos.gov.co/d/sdd6-imf2"
             },
             {
               "titulo": "CONTRATACION CEPITA",
               "organismo": "ALCALDIA MUNICIPAL DE CEPITA",
               "enlace": "https://www.datos.gov.co/d/pxqi-b2jh"
-            },
-            {
-              "titulo": "PROCESOS CONTRATACION TAURAMENA",
-              "organismo": "TAURAMENA",
-              "enlace": "https://www.datos.gov.co/d/tp96-8dnw"
             }
           ]
         },
@@ -110,14 +110,14 @@
           "cantidad": 141,
           "ejemplos": [
             {
-              "titulo": "DELITOS SEXUALES",
-              "organismo": "Observatorio MDN",
-              "enlace": "https://www.datos.gov.co/d/bz43-8ahq"
-            },
-            {
               "titulo": "DELITOS INFORMÁTICOS",
               "organismo": "Observatorio MDN",
               "enlace": "https://www.datos.gov.co/d/4v6r-wu98"
+            },
+            {
+              "titulo": "DELITOS SEXUALES",
+              "organismo": "Observatorio MDN",
+              "enlace": "https://www.datos.gov.co/d/bz43-8ahq"
             },
             {
               "titulo": "Delitos Informaticos V1",
@@ -1126,35 +1126,35 @@
       "portal": "https://datos.gob.ar",
       "materias": [
         {
-          "materia": "Delito registrado",
+          "materia": "Violencia organizada",
           "eje": "Seguridad",
-          "consulta": "delito",
-          "cantidad": 19,
+          "consulta": "homicidio",
+          "cantidad": 8,
           "ejemplos": [
+            {
+              "titulo": "Homicidios dolosos. Sistema de Alerta Temprana. Estadísticas criminales en la República Argentina.",
+              "organismo": " Ministerio de Seguridad",
+              "enlace": "https://datos.gob.ar/dataset/seguridad-homicidios-dolosos-sistema-alerta-temprana-estadisticas-criminales-republica-argentina"
+            },
+            {
+              "titulo": "Registro, sistematización y seguimiento de femicidios y homicidios agravados por el género",
+              "organismo": " Ministerio de Justicia",
+              "enlace": "https://datos.gob.ar/dataset/justicia-registro-sistematizacion-seguimiento-femicidios-homicidios-agravados-por-genero"
+            },
+            {
+              "titulo": "Estadísticas criminales en la República Argentina. Muertes violentas de mujeres",
+              "organismo": " Ministerio de Seguridad",
+              "enlace": "https://datos.gob.ar/dataset/seguridad-estadisticas-criminales-republica-argentina-muertes-violentas-mujeres"
+            },
             {
               "titulo": "Codificación de delitos del Código Penal Argentino",
               "organismo": " Ministerio de Justicia",
               "enlace": "https://datos.gob.ar/dataset/justicia-codificacion-delitos-codigo-penal-argentino"
-            },
-            {
-              "titulo": "Delitos contra la propiedad. Sistema de Alerta Temprana. Estadísticas criminales",
-              "organismo": " Ministerio de Seguridad",
-              "enlace": "https://datos.gob.ar/dataset/seguridad-delitos-contra-propiedad-sistema-alerta-temprana-estadisticas-criminales"
-            },
-            {
-              "titulo": "Lucha contra la trata de personas - Llamados línea 145 - Orientaciones",
-              "organismo": " Ministerio de Justicia",
-              "enlace": "https://datos.gob.ar/dataset/justicia-lucha-contra-trata-personas---llamados-linea-145---orientaciones"
-            },
-            {
-              "titulo": "Lucha contra la trata de personas - Llamados línea 145 - Denuncias",
-              "organismo": " Ministerio de Justicia",
-              "enlace": "https://datos.gob.ar/dataset/justicia-lucha-contra-trata-personas---llamados-linea-145---denuncias"
             }
           ]
         }
       ],
-      "conjuntos_hallados": 19
+      "conjuntos_hallados": 8
     },
     {
       "iso": "PRY",
@@ -1170,7 +1170,7 @@
   "resumen": {
     "estados_con_portal": 9,
     "estados_del_padron": 33,
-    "conjuntos_hallados": 4559,
+    "conjuntos_hallados": 4548,
     "materias_consultadas": 6,
     "oficinas_que_responden": 24,
     "estados_con_alguna_fuente_oficial": 26
@@ -1446,7 +1446,7 @@
       "organismo": "Central Statistical Office",
       "url": "https://cso.gov.tt/",
       "estado": "responde",
-      "codigo": 202
+      "codigo": 200
     }
   ],
   "oficinas_por_estado": {
