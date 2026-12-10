@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-10T07:55:14+00:00",
+  "corrida": "2026-12-10T21:53:49+00:00",
   "medidas_con_suficientes_casos": 200,
   "pares_probados": 19900,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
     "por_que": "Con 19.900 pares y el umbral de siempre, alrededor de 995 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3711,
+    "sobreviven": 3721,
     "de_ellos_son_parentescos": 410
   },
   "minimos": {
@@ -17,7 +17,7 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3301,
+  "pistas_totales": 3311,
   "anomalias_totales": 398,
   "pistas": [
     {
@@ -190,19 +190,6 @@
       "misma_categoria": false
     },
     {
-      "a": "copernicus:escenas",
-      "b": "superficie",
-      "rotulo_a": "copernicus · escenas",
-      "rotulo_b": "Superficie del territorio",
-      "coeficiente": 0.945,
-      "estados": 33,
-      "tipo": "rangos (Spearman)",
-      "p": 1.5698481968747666e-22,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
       "a": "generacion_electrica",
       "b": "personal_militar",
       "rotulo_a": "Generación eléctrica",
@@ -211,6 +198,19 @@
       "estados": 28,
       "tipo": "rangos (Spearman)",
       "p": 9.405686241679113e-19,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "copernicus:escenas",
+      "b": "superficie",
+      "rotulo_a": "copernicus · escenas",
+      "rotulo_b": "Superficie del territorio",
+      "coeficiente": 0.942,
+      "estados": 33,
+      "tipo": "rangos (Spearman)",
+      "p": 7.205545470384761e-22,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -444,7 +444,7 @@
       "coeficiente": 0.922,
       "estados": 31,
       "tipo": "rangos (Spearman)",
-      "p": 2.6429000927686768e-17,
+      "p": 2.2529646678939406e-17,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -483,7 +483,7 @@
       "coeficiente": 0.915,
       "estados": 31,
       "tipo": "rangos (Spearman)",
-      "p": 1.7377612398570848e-16,
+      "p": 1.5039381297526842e-16,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -554,6 +554,19 @@
       "misma_categoria": false
     },
     {
+      "a": "financiero_gfi:brecha_usd_millones",
+      "b": "ransomware:victimas",
+      "rotulo_a": "financiero_gfi · brecha_usd_millones",
+      "rotulo_b": "ransomware · victimas",
+      "coeficiente": 0.911,
+      "estados": 28,
+      "tipo": "rangos (Spearman)",
+      "p": 1.871243930485223e-14,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
       "a": "desplazamiento:recepcion",
       "b": "migrantes",
       "rotulo_a": "desplazamiento · recepcion",
@@ -562,6 +575,19 @@
       "estados": 33,
       "tipo": "rangos (Spearman)",
       "p": 1.1905778960493398e-16,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "financiero_gfi:brecha_usd_millones",
+      "b": "ransomware:grupos_distintos",
+      "rotulo_a": "financiero_gfi · brecha_usd_millones",
+      "rotulo_b": "ransomware · grupos_distintos",
+      "coeficiente": 0.906,
+      "estados": 28,
+      "tipo": "rangos (Spearman)",
+      "p": 5.294346410265541e-14,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -636,10 +662,23 @@
       "b": "ransomware:grupos_distintos",
       "rotulo_a": "Población migrante que el país aloja",
       "rotulo_b": "ransomware · grupos_distintos",
-      "coeficiente": 0.901,
+      "coeficiente": 0.902,
       "estados": 31,
       "tipo": "rangos (Spearman)",
-      "p": 5.887152140086138e-15,
+      "p": 4.69794899804735e-15,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "ransomware:grupos_distintos",
+      "b": "reservas_internacionales",
+      "rotulo_a": "ransomware · grupos_distintos",
+      "rotulo_b": "Reservas internacionales",
+      "coeficiente": 0.902,
+      "estados": 28,
+      "tipo": "rangos (Spearman)",
+      "p": 1.321433922382537e-13,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -658,19 +697,6 @@
       "misma_categoria": false
     },
     {
-      "a": "financiero_gfi:brecha_usd_millones",
-      "b": "ransomware:victimas",
-      "rotulo_a": "financiero_gfi · brecha_usd_millones",
-      "rotulo_b": "ransomware · victimas",
-      "coeficiente": 0.898,
-      "estados": 28,
-      "tipo": "rangos (Spearman)",
-      "p": 2.6290837658667414e-13,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
       "a": "poblacion",
       "b": "subnacional_acled:cuantas",
       "rotulo_a": "Población total",
@@ -679,19 +705,6 @@
       "estados": 30,
       "tipo": "rangos (Spearman)",
       "p": 4.051241903115462e-14,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "financiero_gfi:brecha_usd_millones",
-      "b": "ransomware:grupos_distintos",
-      "rotulo_a": "financiero_gfi · brecha_usd_millones",
-      "rotulo_b": "ransomware · grupos_distintos",
-      "coeficiente": 0.897,
-      "estados": 28,
-      "tipo": "rangos (Spearman)",
-      "p": 3.0846784632914957e-13,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -775,27 +788,14 @@
       "misma_categoria": false
     },
     {
-      "a": "ransomware:grupos_distintos",
+      "a": "ransomware:victimas",
       "b": "reservas_internacionales",
-      "rotulo_a": "ransomware · grupos_distintos",
+      "rotulo_a": "ransomware · victimas",
       "rotulo_b": "Reservas internacionales",
-      "coeficiente": 0.894,
+      "coeficiente": 0.893,
       "estados": 28,
       "tipo": "rangos (Spearman)",
-      "p": 5.756308949730554e-13,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "copernicus:escenas",
-      "b": "perdida_bosque",
-      "rotulo_a": "copernicus · escenas",
-      "rotulo_b": "Bosque perdido",
-      "coeficiente": 0.892,
-      "estados": 33,
-      "tipo": "rangos (Spearman)",
-      "p": 4.7273216711127145e-15,
+      "p": 6.318604676370164e-13,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
