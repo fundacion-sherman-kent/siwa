@@ -1,14 +1,14 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-12T07:42:36+00:00",
-  "medidas_con_suficientes_casos": 201,
-  "pares_probados": 20100,
+  "corrida": "2026-12-12T09:53:58+00:00",
+  "medidas_con_suficientes_casos": 200,
+  "pares_probados": 19900,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
-    "por_que": "Con 20.100 pares y el umbral de siempre, alrededor de 1.005 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3734,
-    "de_ellos_son_parentescos": 411
+    "por_que": "Con 19.900 pares y el umbral de siempre, alrededor de 995 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
+    "sobreviven": 3726,
+    "de_ellos_son_parentescos": 410
   },
   "minimos": {
     "casos_por_par": 15,
@@ -17,7 +17,7 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3323,
+  "pistas_totales": 3316,
   "anomalias_totales": 398,
   "pistas": [
     {
@@ -424,19 +424,6 @@
       "misma_categoria": false
     },
     {
-      "a": "inflacion_fmi",
-      "b": "inflacion_interanual",
-      "rotulo_a": "Inflación de doce meses, según el FMI",
-      "rotulo_b": "Inflación de los últimos doce meses",
-      "coeficiente": 0.922,
-      "estados": 31,
-      "tipo": "rangos (Spearman)",
-      "p": 2.1442715383002525e-17,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
       "a": "migrantes",
       "b": "ransomware:victimas_ultimos_dos_anios",
       "rotulo_a": "Población migrante que el país aloja",
@@ -458,6 +445,19 @@
       "estados": 21,
       "tipo": "rangos (Spearman)",
       "p": 1.1912948479436592e-11,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "inflacion_fmi",
+      "b": "inflacion_interanual",
+      "rotulo_a": "Inflación de doce meses, según el FMI",
+      "rotulo_b": "Inflación de los últimos doce meses",
+      "coeficiente": 0.919,
+      "estados": 31,
+      "tipo": "rangos (Spearman)",
+      "p": 4.81385608695535e-17,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
