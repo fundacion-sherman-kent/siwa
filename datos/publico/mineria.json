@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-16T05:52:34+00:00",
-  "medidas_con_suficientes_casos": 203,
-  "pares_probados": 20503,
+  "corrida": "2026-12-16T08:59:06+00:00",
+  "medidas_con_suficientes_casos": 202,
+  "pares_probados": 20301,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
-    "por_que": "Con 20.503 pares y el umbral de siempre, alrededor de 1.025 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3803,
+    "por_que": "Con 20.301 pares y el umbral de siempre, alrededor de 1.015 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
+    "sobreviven": 3774,
     "de_ellos_son_parentescos": 417
   },
   "minimos": {
@@ -17,8 +17,8 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3386,
-  "anomalias_totales": 398,
+  "pistas_totales": 3357,
+  "anomalias_totales": 399,
   "pistas": [
     {
       "a": "gasto_militar_dolares",
@@ -441,10 +441,10 @@
       "b": "inflacion_interanual",
       "rotulo_a": "Inflación de doce meses, según el FMI",
       "rotulo_b": "Inflación de los últimos doce meses",
-      "coeficiente": 0.919,
+      "coeficiente": 0.918,
       "estados": 31,
       "tipo": "rangos (Spearman)",
-      "p": 4.81385608695535e-17,
+      "p": 6.778465900466412e-17,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
