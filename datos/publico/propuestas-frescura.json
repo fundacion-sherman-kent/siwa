@@ -1,15 +1,15 @@
 {
   "que_es": "Clasifica cada indicador atrasado de SIWA (frescura.json) en cinco caminos posibles. PROPONE: ninguna fila de este archivo se aplicó sola. Incorporar una fuente, promover una sobre otra o tocar comparabilidad es juicio, y el juicio no se automatiza.",
-  "corrida": "2026-12-17T07:15:47+00:00",
+  "corrida": "2026-12-17T12:28:24+00:00",
   "reloj_disponible_esta_corrida": true,
   "orden_de_exhibicion_disponible_esta_corrida": true,
   "resumen": {
     "clasificados": 65,
     "promover_hermana_fresca": 0,
     "hermana_fresca_ya_exhibida": 1,
-    "re_pull_misma_fuente": 4,
+    "re_pull_misma_fuente": 5,
     "rezago_de_fuente_ya_investigado": 13,
-    "derivar_a_buscador_externo": 47
+    "derivar_a_buscador_externo": 46
   },
   "propuestas": [
     {
@@ -592,7 +592,7 @@
       "camino": "re_pull_misma_fuente",
       "anio_en_la_fuente": 2025,
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/IT.NET.BBND.P2?format=json&mrnev=1&per_page=200",
-      "comprobado_en": "2026-12-17T00:20:43+00:00",
+      "comprobado_en": "2026-12-17T12:22:33+00:00",
       "motivo": "El reloj de actualidad comprobó en vivo que Banco Mundial ya publica 2025 y SIWA tiene 2024.",
       "que_falta": "No se marca auto-aplicable: en este registro los colectores de API (Banco Mundial, OMS) ya piden la edición más reciente en cada corrida horaria, así que un atraso persistente es de investigar (filtro, ventana, código), no de republicar a ciegas. Las tres ediciones anuales (BTI, USGS, CPI) sí se resuelven actualizando a mano la constante de edición en el colector."
     },
@@ -766,9 +766,12 @@
       "anio_actual": 2024,
       "antiguedad_anios": 2,
       "aplicable_automaticamente": false,
-      "camino": "derivar_a_buscador_externo",
-      "motivo": "No hay hermana fresca en SIWA, el reloj no lo marcó esta corrida (o no corrió) y no hay investigación previa registrada.",
-      "que_falta": "Candidata para que el buscador de fuentes (Llama) o una investigación manual busquen un reemplazo o una segunda fuente. No se dispara ninguna búsqueda automáticamente desde acá."
+      "camino": "re_pull_misma_fuente",
+      "anio_en_la_fuente": 2025,
+      "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/GB.XPD.RSDV.GD.ZS?format=json&mrnev=1&per_page=200",
+      "comprobado_en": "2026-12-17T12:22:33+00:00",
+      "motivo": "El reloj de actualidad comprobó en vivo que Banco Mundial ya publica 2025 y SIWA tiene 2024.",
+      "que_falta": "No se marca auto-aplicable: en este registro los colectores de API (Banco Mundial, OMS) ya piden la edición más reciente en cada corrida horaria, así que un atraso persistente es de investigar (filtro, ventana, código), no de republicar a ciegas. Las tres ediciones anuales (BTI, USGS, CPI) sí se resuelven actualizando a mano la constante de edición en el colector."
     },
     {
       "clave": "internet",
@@ -781,7 +784,7 @@
       "camino": "re_pull_misma_fuente",
       "anio_en_la_fuente": 2025,
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/IT.NET.USER.ZS?format=json&mrnev=1&per_page=200",
-      "comprobado_en": "2026-12-17T00:20:43+00:00",
+      "comprobado_en": "2026-12-17T12:22:33+00:00",
       "motivo": "El reloj de actualidad comprobó en vivo que Banco Mundial ya publica 2025 y SIWA tiene 2024.",
       "que_falta": "No se marca auto-aplicable: en este registro los colectores de API (Banco Mundial, OMS) ya piden la edición más reciente en cada corrida horaria, así que un atraso persistente es de investigar (filtro, ventana, código), no de republicar a ciegas. Las tres ediciones anuales (BTI, USGS, CPI) sí se resuelven actualizando a mano la constante de edición en el colector."
     },
@@ -796,7 +799,7 @@
       "camino": "re_pull_misma_fuente",
       "anio_en_la_fuente": 2025,
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/SP.POP.SCIE.RD.P6?format=json&mrnev=1&per_page=200",
-      "comprobado_en": "2026-12-17T00:20:43+00:00",
+      "comprobado_en": "2026-12-17T12:22:33+00:00",
       "motivo": "El reloj de actualidad comprobó en vivo que Banco Mundial ya publica 2025 y SIWA tiene 2024.",
       "que_falta": "No se marca auto-aplicable: en este registro los colectores de API (Banco Mundial, OMS) ya piden la edición más reciente en cada corrida horaria, así que un atraso persistente es de investigar (filtro, ventana, código), no de republicar a ciegas. Las tres ediciones anuales (BTI, USGS, CPI) sí se resuelven actualizando a mano la constante de edición en el colector."
     },
@@ -911,7 +914,7 @@
       "camino": "re_pull_misma_fuente",
       "anio_en_la_fuente": 2025,
       "donde_se_comprobo": "https://api.worldbank.org/v2/country/VEN;URY;TTO;SUR;VCT;LCA;KNA;PER;PRY;PAN;NIC;MEX;JAM;HND;HTI;GUY;GTM;GRD;SLV;ECU;DOM;DMA;CUB;CRI;COL;CHL;BRA;BOL;BLZ;BRB;BHS;ARG;ATG/indicator/GC.TAX.TOTL.GD.ZS?format=json&mrnev=1&per_page=200",
-      "comprobado_en": "2026-12-17T00:20:43+00:00",
+      "comprobado_en": "2026-12-17T12:22:33+00:00",
       "motivo": "El reloj de actualidad comprobó en vivo que Banco Mundial ya publica 2025 y SIWA tiene 2024.",
       "que_falta": "No se marca auto-aplicable: en este registro los colectores de API (Banco Mundial, OMS) ya piden la edición más reciente en cada corrida horaria, así que un atraso persistente es de investigar (filtro, ventana, código), no de republicar a ciegas. Las tres ediciones anuales (BTI, USGS, CPI) sí se resuelven actualizando a mano la constante de edición en el colector."
     },
