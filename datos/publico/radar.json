@@ -2,7 +2,7 @@
   "procedencia": {
     "colector": "radar",
     "capa": "publico",
-    "obtenido_en": "2026-12-16T20:30:27+00:00",
+    "obtenido_en": "2026-12-17T00:00:11+00:00",
     "fuente": {
       "nombre": "Cloudflare Radar — mediciones sobre tráfico real de internet",
       "url": "https://radar.cloudflare.com/"
@@ -17,10 +17,12 @@
       "ES UNA FOTO DE LOS ÚLTIMOS 28 DÍAS, no una serie histórica. Cada corrida reemplaza la anterior: acá no se puede ver si un país mejora o empeora con el tiempo, solo cómo está ahora respecto de los demás.",
       "El tráfico automatizado INCLUYE LO LEGÍTIMO Y LO HOSTIL en el mismo número —buscadores y monitoreo conviven con ataques— y la fuente no los separa. Un valor alto NO prueba que ese Estado esté bajo ataque.",
       "Lo que mide esta fuente es el tráfico QUE PASA POR SU PROPIA RED, que es grande pero no es toda internet. Un Estado cuyo tráfico circule mayormente por otras redes queda descrito por una muestra parcial, y eso no se puede corregir desde afuera.",
-      "Este colector se escribió SIN PODER PROBARLO: la llave vive en el robot y no en la máquina donde se programó. Por eso, cuando no entiende una respuesta, deja al Estado sin dato y lo declara, en vez de publicar un número inventado."
+      "Este colector se escribió SIN PODER PROBARLO: la llave vive en el robot y no en la máquina donde se programó. Por eso, cuando no entiende una respuesta, deja al Estado sin dato y lo declara, en vez de publicar un número inventado.",
+      "19 Estados sin ninguna medida: Antigua y Barbuda, Argentina, Bahamas, Barbados, Belice, Bolivia, Chile, Colombia, Costa Rica, Cuba, Ecuador, El Salvador, Granada, Guatemala, Guyana, Haití, Honduras, Jamaica, Panamá.",
+      "44 consultas fallaron: San Cristóbal y Nieves · Tráfico de internet automatizado: HTTPError; Panamá · Tráfico de internet automatizado: HTTPError; Panamá · Tráfico por la internet moderna (IPv6): HTTPError; Nicaragua · Tráfico por la internet moderna (IPv6): HTTPError; México · Tráfico por la internet moderna (IPv6): HTTPError; Jamaica · Tráfico de internet automatizado: HTTPError…"
     ],
     "restriccion_de_uso": null,
-    "cantidad": 33,
+    "cantidad": 14,
     "atribucion": {
       "obra": "SIWA — Reporte de situación de América Latina y el Caribe",
       "autor": "Fundación Sherman Kent — Oficina de Generación de Inteligencia",
@@ -33,429 +35,23 @@
   },
   "registros": [
     {
-      "iso": "ATG",
-      "pais": "Antigua y Barbuda",
-      "bloque": "Caribe oriental",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 14.89,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 14.89,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 14.89
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 5.58,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 5.58,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 5.58
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "ARG",
-      "pais": "Argentina",
-      "bloque": "Cono Sur",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 20.38,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 20.38,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 20.38
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 27.68,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 27.68,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 27.68
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "BHS",
-      "pais": "Bahamas",
-      "bloque": "Caribe oriental",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 17.37,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 17.37,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 17.37
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 29.37,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 29.37,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 29.37
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "BRB",
-      "pais": "Barbados",
-      "bloque": "Caribe oriental",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 23.85,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 23.85,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 23.85
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 11.78,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 11.78,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 11.78
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "BLZ",
-      "pais": "Belice",
-      "bloque": "México y Centroamérica",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 19.48,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 19.48,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 19.48
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 30.49,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 30.49,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 30.49
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "BOL",
-      "pais": "Bolivia",
-      "bloque": "Andina",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 20.28,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 20.28,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 20.28
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 35.19,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 35.19,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 35.19
-            }
-          ]
-        }
-      }
-    },
-    {
       "iso": "BRA",
       "pais": "Brasil",
       "bloque": "Cono Sur",
       "indicadores": {
-        "trafico_automatizado": {
-          "valor": 23.18,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 23.18,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 23.18
-            }
-          ]
-        },
         "internet_moderno": {
-          "valor": 47.33,
+          "valor": 47.34,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 47.33,
+          "valor_inicial": 47.34,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 47.33
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "CHL",
-      "pais": "Chile",
-      "bloque": "Cono Sur",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 21.11,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 21.11,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 21.11
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 19.2,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 19.2,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 19.2
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "COL",
-      "pais": "Colombia",
-      "bloque": "Andina",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 18.45,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 18.45,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 18.45
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 19.99,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 19.99,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 19.99
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "CRI",
-      "pais": "Costa Rica",
-      "bloque": "México y Centroamérica",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 19.51,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 19.51,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 19.51
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 14.46,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 14.46,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 14.46
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "CUB",
-      "pais": "Cuba",
-      "bloque": "Caribe hispano y Haití",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 25.81,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 25.81,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 25.81
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 0.05,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 0.05,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 0.05
+              "valor": 47.34
             }
           ]
         }
@@ -467,346 +63,18 @@
       "bloque": "Caribe oriental",
       "indicadores": {
         "trafico_automatizado": {
-          "valor": 16.07,
+          "valor": 16.09,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 16.07,
+          "valor_inicial": 16.09,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 16.07
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 29.44,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 29.44,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 29.44
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "ECU",
-      "pais": "Ecuador",
-      "bloque": "Andina",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 24.11,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 24.11,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 24.11
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 31.37,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 31.37,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 31.37
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "SLV",
-      "pais": "El Salvador",
-      "bloque": "México y Centroamérica",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 14.13,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 14.13,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 14.13
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 14.43,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 14.43,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 14.43
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "GRD",
-      "pais": "Granada",
-      "bloque": "Caribe oriental",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 17.16,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 17.16,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 17.16
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 9.72,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 9.72,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 9.72
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "GTM",
-      "pais": "Guatemala",
-      "bloque": "México y Centroamérica",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 16.44,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 16.44,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 16.44
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 49.52,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 49.52,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 49.52
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "GUY",
-      "pais": "Guyana",
-      "bloque": "Guayanas",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 16.46,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 16.46,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 16.46
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 25.31,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 25.31,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 25.31
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "HTI",
-      "pais": "Haití",
-      "bloque": "Caribe hispano y Haití",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 11.15,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 11.15,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 11.15
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 11.84,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 11.84,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 11.84
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "HND",
-      "pais": "Honduras",
-      "bloque": "México y Centroamérica",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 19.47,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 19.47,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 19.47
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 23.39,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 23.39,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 23.39
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "JAM",
-      "pais": "Jamaica",
-      "bloque": "Caribe oriental",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 20.6,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 20.6,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 20.6
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 16.97,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 16.97,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 16.97
+              "valor": 16.09
             }
           ]
         }
@@ -832,22 +100,6 @@
               "valor": 15.21
             }
           ]
-        },
-        "internet_moderno": {
-          "valor": 44.95,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 44.95,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 44.95
-            }
-          ]
         }
       }
     },
@@ -857,73 +109,18 @@
       "bloque": "México y Centroamérica",
       "indicadores": {
         "trafico_automatizado": {
-          "valor": 13.82,
+          "valor": 13.81,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 13.82,
+          "valor_inicial": 13.81,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 13.82
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 37.87,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 37.87,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 37.87
-            }
-          ]
-        }
-      }
-    },
-    {
-      "iso": "PAN",
-      "pais": "Panamá",
-      "bloque": "México y Centroamérica",
-      "indicadores": {
-        "trafico_automatizado": {
-          "valor": 20.97,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 20.97,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 20.97
-            }
-          ]
-        },
-        "internet_moderno": {
-          "valor": 4.86,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 4.86,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 4.86
+              "valor": 13.81
             }
           ]
         }
@@ -935,18 +132,18 @@
       "bloque": "Cono Sur",
       "indicadores": {
         "trafico_automatizado": {
-          "valor": 25.2,
+          "valor": 25.21,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 25.2,
+          "valor_inicial": 25.21,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 25.2
+              "valor": 25.21
             }
           ]
         },
@@ -974,18 +171,18 @@
       "bloque": "Andina",
       "indicadores": {
         "trafico_automatizado": {
-          "valor": 15.79,
+          "valor": 15.8,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 15.79,
+          "valor_inicial": 15.8,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 15.79
+              "valor": 15.8
             }
           ]
         },
@@ -1027,22 +224,6 @@
               "valor": 18.2
             }
           ]
-        },
-        "internet_moderno": {
-          "valor": 34.41,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 34.41,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 34.41
-            }
-          ]
         }
       }
     },
@@ -1051,35 +232,19 @@
       "pais": "San Cristóbal y Nieves",
       "bloque": "Caribe oriental",
       "indicadores": {
-        "trafico_automatizado": {
-          "valor": 25.67,
-          "anio": 2026,
-          "anio_anterior": null,
-          "valor_anterior": null,
-          "variacion_pct": null,
-          "anio_inicial": 2026,
-          "valor_inicial": 25.67,
-          "tendencia_ventana_pct": null,
-          "serie": [
-            {
-              "anio": 2026,
-              "valor": 25.67
-            }
-          ]
-        },
         "internet_moderno": {
-          "valor": 2.58,
+          "valor": 2.59,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 2.58,
+          "valor_inicial": 2.59,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 2.58
+              "valor": 2.59
             }
           ]
         }
@@ -1107,18 +272,18 @@
           ]
         },
         "internet_moderno": {
-          "valor": 8.57,
+          "valor": 8.5,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 8.57,
+          "valor_inicial": 8.5,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 8.57
+              "valor": 8.5
             }
           ]
         }
@@ -1146,18 +311,18 @@
           ]
         },
         "internet_moderno": {
-          "valor": 18.32,
+          "valor": 18.35,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 18.32,
+          "valor_inicial": 18.35,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 18.32
+              "valor": 18.35
             }
           ]
         }
@@ -1185,18 +350,18 @@
           ]
         },
         "internet_moderno": {
-          "valor": 50.82,
+          "valor": 50.81,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 50.82,
+          "valor_inicial": 50.81,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 50.82
+              "valor": 50.81
             }
           ]
         }
@@ -1208,34 +373,34 @@
       "bloque": "Caribe oriental",
       "indicadores": {
         "trafico_automatizado": {
-          "valor": 23.5,
+          "valor": 23.51,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 23.5,
+          "valor_inicial": 23.51,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 23.5
+              "valor": 23.51
             }
           ]
         },
         "internet_moderno": {
-          "valor": 20.83,
+          "valor": 20.82,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 20.83,
+          "valor_inicial": 20.82,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 20.83
+              "valor": 20.82
             }
           ]
         }
@@ -1247,34 +412,34 @@
       "bloque": "Cono Sur",
       "indicadores": {
         "trafico_automatizado": {
-          "valor": 19.42,
+          "valor": 19.41,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 19.42,
+          "valor_inicial": 19.41,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 19.42
+              "valor": 19.41
             }
           ]
         },
         "internet_moderno": {
-          "valor": 51.28,
+          "valor": 51.29,
           "anio": 2026,
           "anio_anterior": null,
           "valor_anterior": null,
           "variacion_pct": null,
           "anio_inicial": 2026,
-          "valor_inicial": 51.28,
+          "valor_inicial": 51.29,
           "tendencia_ventana_pct": null,
           "serie": [
             {
               "anio": 2026,
-              "valor": 51.28
+              "valor": 51.29
             }
           ]
         }
@@ -1349,8 +514,8 @@
     }
   ],
   "cobertura": {
-    "trafico_automatizado": 33,
-    "internet_moderno": 33
+    "trafico_automatizado": 12,
+    "internet_moderno": 10
   },
   "ventana": "28d"
 }
