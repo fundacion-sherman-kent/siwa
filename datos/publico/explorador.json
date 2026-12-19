@@ -2,7 +2,7 @@
   "procedencia": {
     "colector": "explorador",
     "capa": "publico",
-    "obtenido_en": "2026-12-18T21:38:31+00:00",
+    "obtenido_en": "2026-12-19T11:22:15+00:00",
     "fuente": {
       "nombre": "Fundación Sherman Kent — exploración de puertas de datos oficiales",
       "url": "https://siwa.fundacionkent.org/sitio/index.html#explorador"
@@ -18,6 +18,7 @@
       "«cierra» no es «no está», y ninguno de los dos es «no publica». Un 403 o un 401 significan que el portal existe y rechaza a los programas —publica para personas y no para máquinas—. Un 404 significa que no hay nada en esa dirección, que puede ser porque el portal está en otra. Confundirlos fue lo que dejó a seis Estados mal descritos.",
       "Solo se prueban dominios oficiales ya comprobados, nunca direcciones deducidas por analogía. Suponer que «si Perú usa datos.gob.pe entonces Bolivia usará datos.gob.bo» es exactamente como se llega a una dirección inexistente y se la anota como Estado opaco.",
       "Que un Estado no abra ninguna puerta no significa que no publique datos. Significa que no se halló un catálogo legible por máquina en los dominios probados y en los dialectos conocidos. Puede publicar en PDF, en otra dirección o con un dialecto que este colector todavía no conoce.",
+      "«Sin puerta hallada» y «sin respuesta» no son lo mismo. La primera es que se tocó el servidor y contestó que no hay catálogo —un 404 firme o una página en HTML—. La segunda es que ninguna puerta llegó a responder: timeout, conexión caída, DNS. Lo segundo no es ausencia del Estado sino falla de transporte, se reintenta una vez y, si persiste, se declara aparte y NO alimenta el Índice de Opacidad: una caída de red no se publica como opacidad.",
       "ANTES DE CREER UN VACÍO SE PRUEBA EL EXPLORADOR contra ARG, que publica catálogo abierto. Si ese no abre, la corrida se detiene entera en lugar de publicar un mapa de puertas cerradas que en realidad son un error propio.",
       "La cantidad de conjuntos es la que declara el portal, no un recuento propio, y no dice nada sobre su calidad ni su actualidad: un portal con diez mil conjuntos viejos no publica más que uno con cien al día."
     ],
@@ -68,7 +69,7 @@
       "iso": "TTO",
       "pais": "Trinidad y Tobago",
       "bloque": "Caribe oriental",
-      "estado": "sin_puerta_hallada",
+      "estado": "sin_respuesta",
       "puertas_abiertas": [],
       "puertas_cerradas": [],
       "dominios_probados": [
@@ -374,8 +375,15 @@
       "iso": "COL",
       "pais": "Colombia",
       "bloque": "Andina",
-      "estado": "sin_puerta_hallada",
-      "puertas_abiertas": [],
+      "estado": "abre",
+      "puertas_abiertas": [
+        {
+          "dominio": "www.datos.gov.co",
+          "dialecto": "Socrata",
+          "conjuntos": null,
+          "url": "https://www.datos.gov.co/api/views.json?limit=1"
+        }
+      ],
       "puertas_cerradas": [],
       "dominios_probados": [
         "www.dane.gov.co",
@@ -434,7 +442,7 @@
       "iso": "BLZ",
       "pais": "Belice",
       "bloque": "México y Centroamérica",
-      "estado": "sin_puerta_hallada",
+      "estado": "sin_respuesta",
       "puertas_abiertas": [],
       "puertas_cerradas": [],
       "dominios_probados": [
@@ -502,15 +510,16 @@
     }
   ],
   "resumen": {
-    "estados_que_abren": 8,
+    "estados_que_abren": 9,
     "estados_que_cierran": 7,
-    "estados_sin_puerta_hallada": 18,
+    "estados_sin_puerta_hallada": 15,
+    "estados_sin_respuesta": 2,
     "estados_del_padron": 33,
     "dominios_probados": 50,
     "dialectos_probados": 6,
     "toques_realizados": 350,
     "explorador_probado": true,
-    "consultado": "2026-12-18T21:38:31+00:00"
+    "consultado": "2026-12-19T11:22:15+00:00"
   },
   "dialectos": [
     "ArcGIS Hub",
