@@ -32,14 +32,17 @@ contra el dominio oficial de cada Estado:
   · DCAT            el estándar abierto: `/data.json`
   · ArcGIS Hub      cuando el portal es de mapas
 
-Y distingue tres cosas que NO son lo mismo, porque confundirlas fue lo que dejó
+Y distingue cuatro cosas que NO son lo mismo, porque confundirlas fue lo que dejó
 a seis Estados mal descritos:
 
-  · **abre**      responde y entrega catálogo
-  · **cierra**    responde a personas y rechaza programas (403, 401)
-  · **no está**   no hay nada en esa dirección (404, sin resolver)
+  · **abre**          responde y entrega catálogo
+  · **cierra**        responde a personas y rechaza programas (403, 401)
+  · **no está**       no hay nada en esa dirección (404, 410)
+  · **no respondió**  la puerta no contestó: timeout, conexión caída, DNS, 5xx
 
-«Cierra» no es «no está», y ninguno de los dos es «no publica».
+«Cierra» no es «no está», «no respondió» no es ninguna de las dos, y ninguna es
+«no publica». «No respondió» es falla de transporte —se reintenta una vez— y no
+cuenta como opacidad: una caída de red no marca opaco a un Estado.
 """
 
 from __future__ import annotations
@@ -120,9 +123,8 @@ PUERTAS = {
 CONTROL = "ARG"
 
 
-def _probar(faena: tuple) -> dict:
-    iso, dominio, dialecto, ruta = faena
-    url = f"https://{dominio}{ruta}"
+def _un_intento(iso: str, dominio: str, dialecto: str, url: str) -> dict:
+    base = {"iso": iso, "dominio": dominio, "dialecto": dialecto}
     try:
         peticion = urllib.request.Request(
             url, headers={"User-Agent": NAVEGADOR, "Accept": "application/json"})
@@ -133,8 +135,7 @@ def _probar(faena: tuple) -> dict:
             # uno espera que mande.
             crudo = respuesta.read(4_000_000).decode("utf-8", "replace").lstrip()
         if not crudo.startswith(("{", "[")):
-            return {"iso": iso, "dominio": dominio, "dialecto": dialecto,
-                    "resultado": "no_es_catalogo", "detalle": "responde, pero en HTML"}
+            return {**base, "resultado": "no_es_catalogo", "detalle": "responde, pero en HTML"}
         try:
             d = json.loads(crudo)
         except Exception:  # noqa: BLE001 — respuesta cortada por el tope de lectura
@@ -150,16 +151,38 @@ def _probar(faena: tuple) -> dict:
                 cuantos = len(d["dataset"])
             elif isinstance(d.get("nhits"), int):
                 cuantos = d["nhits"]
-        return {"iso": iso, "dominio": dominio, "dialecto": dialecto,
-                "resultado": "abre", "conjuntos": cuantos, "url": url}
+        return {**base, "resultado": "abre", "conjuntos": cuantos, "url": url}
     except urllib.error.HTTPError as error:
-        # 403 y 401 NO son «no existe»: son «existe y no te deja».
-        cual = "cierra" if error.code in (401, 403, 429) else "no_esta"
-        return {"iso": iso, "dominio": dominio, "dialecto": dialecto,
-                "resultado": cual, "detalle": f"HTTP {error.code}"}
+        # Tres lecturas distintas de un código HTTP, y no se confunden:
+        #   · 401/403/429 → «cierra»: el portal EXISTE y le cierra la puerta a los programas.
+        #   · 404/410     → «no_esta»: en esa dirección no hay nada (puede estar en otra).
+        #   · el resto (500/502/503… y demás) → «no_respondio»: el servidor no contestó con
+        #     algo útil. NO es «no existe»; es una falla de la otra punta en este momento, y
+        #     anotarla como ausencia marcaría opaco a un Estado por un problema ajeno.
+        if error.code in (401, 403, 429):
+            cual = "cierra"
+        elif error.code in (404, 410):
+            cual = "no_esta"
+        else:
+            cual = "no_respondio"
+        return {**base, "resultado": cual, "detalle": f"HTTP {error.code}"}
     except Exception as error:  # noqa: BLE001
-        return {"iso": iso, "dominio": dominio, "dialecto": dialecto,
-                "resultado": "no_esta", "detalle": type(error).__name__}
+        # Timeout, conexión caída, DNS que no resuelve, TLS: la puerta no respondió.
+        # Tampoco es «no existe» — es transporte, y no se cuenta como opacidad.
+        return {**base, "resultado": "no_respondio", "detalle": type(error).__name__}
+
+
+def _probar(faena: tuple) -> dict:
+    iso, dominio, dialecto, ruta = faena
+    url = f"https://{dominio}{ruta}"
+    t = _un_intento(iso, dominio, dialecto, url)
+    # Una caída de transporte puede ser un bache de un instante. Se reintenta UNA vez
+    # antes de dar por no respondida la puerta, para no sacar a un Estado de la medición
+    # —ni acercarlo a opaco— por un timeout aislado. El 404 y el «cierra» no se reintentan:
+    # son respuestas firmes del servidor, no baches.
+    if t["resultado"] == "no_respondio":
+        t = _un_intento(iso, dominio, dialecto, url)
+    return t
 
 
 def recolectar():
@@ -183,17 +206,23 @@ def recolectar():
     for t in toques:
         porIso.setdefault(t["iso"], []).append(t)
 
-    registros, abren, cierran, sinNada = [], 0, 0, 0
+    registros, abren, cierran, sinNada, sinResp = [], 0, 0, 0, 0
     for pais in geo.padron():
         suyos = porIso.get(pais["iso"], [])
         buenas = [t for t in suyos if t["resultado"] == "abre"]
         cerradas = [t for t in suyos if t["resultado"] == "cierra"]
+        # «Se tocó el servidor y no había catálogo»: un 404 firme o una respuesta en HTML.
+        # Eso SÍ es puerta no hallada. Que ninguna puerta responda (solo «no_respondio») es
+        # otra cosa: no se pudo probar, y no se anota como ausencia.
+        tocadas = [t for t in suyos if t["resultado"] in ("no_esta", "no_es_catalogo")]
         if buenas:
             estado, abren = "abre", abren + 1
         elif cerradas:
             estado, cierran = "cierra", cierran + 1
-        else:
+        elif tocadas:
             estado, sinNada = "sin_puerta_hallada", sinNada + 1
+        else:
+            estado, sinResp = "sin_respuesta", sinResp + 1
         registros.append({
             "iso": pais["iso"], "pais": pais["pais"], "bloque": pais["bloque"],
             "estado": estado,
@@ -232,6 +261,12 @@ def recolectar():
         "Significa que no se halló un catálogo legible por máquina en los dominios "
         "probados y en los dialectos conocidos. Puede publicar en PDF, en otra dirección "
         "o con un dialecto que este colector todavía no conoce.",
+        "«Sin puerta hallada» y «sin respuesta» no son lo mismo. La primera es que se tocó "
+        "el servidor y contestó que no hay catálogo —un 404 firme o una página en HTML—. La "
+        "segunda es que ninguna puerta llegó a responder: timeout, conexión caída, DNS. Lo "
+        "segundo no es ausencia del Estado sino falla de transporte, se reintenta una vez y, "
+        "si persiste, se declara aparte y NO alimenta el Índice de Opacidad: una caída de red "
+        "no se publica como opacidad.",
         f"ANTES DE CREER UN VACÍO SE PRUEBA EL EXPLORADOR contra {CONTROL}, que publica "
         "catálogo abierto. Si ese no abre, la corrida se detiene entera en lugar de "
         "publicar un mapa de puertas cerradas que en realidad son un error propio.",
@@ -264,6 +299,7 @@ def recolectar():
                 "estados_que_abren": abren,
                 "estados_que_cierran": cierran,
                 "estados_sin_puerta_hallada": sinNada,
+                "estados_sin_respuesta": sinResp,
                 "estados_del_padron": len(registros),
                 "dominios_probados": len({d for l in PUERTAS.values() for d in l}),
                 "dialectos_probados": len({d for d, _ in DIALECTOS}),

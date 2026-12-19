@@ -14858,11 +14858,13 @@ ${cuadrante(malA(p), malB(p))}</title></circle>`;
     const tag = document.getElementById('tag-explorador');
     if(tag) tag.textContent = d.resumen.estados_que_abren + ' abren · '
       + d.resumen.estados_que_cierran + ' cierran · '
-      + d.resumen.estados_sin_puerta_hallada + ' sin puerta';
+      + d.resumen.estados_sin_puerta_hallada + ' sin puerta'
+      + (d.resumen.estados_sin_respuesta ? ' · ' + d.resumen.estados_sin_respuesta + ' sin respuesta' : '');
 
     const abre = lista.filter(x => x.estado === 'abre');
     const cierra = lista.filter(x => x.estado === 'cierra');
     const nada = lista.filter(x => x.estado === 'sin_puerta_hallada');
+    const muda = lista.filter(x => x.estado === 'sin_respuesta');
 
     let html = abre.map(x =>
       '<div class="asunto"><h4>' + esc(x.pais) + '</h4><div class="foot">'
@@ -14888,6 +14890,13 @@ ${cuadrante(malA(p), malB(p))}</title></circle>`;
         + '. <b>No significa que no publiquen datos</b>: significa que no se halló un '
         + 'catálogo legible por máquina en los dominios probados y en los dialectos '
         + 'conocidos.</span><span class="badge unica">sin puerta</span></div></div>';
+    }
+    if(muda.length){
+      html += '<div class="asunto"><h4>' + muda.length + ' sin respuesta</h4>'
+        + '<div class="foot"><span class="porque">' + esc(muda.map(x=>x.pais).join(', '))
+        + '. <b>No se pudo probar hoy</b>: ninguna puerta respondió —se reintentó—. Es una '
+        + 'falla de transporte, no una ausencia del Estado, y por eso no cuenta en el Índice '
+        + 'de Opacidad.</span><span class="badge unica">sin respuesta</span></div></div>';
     }
     caja.innerHTML = html;
   }

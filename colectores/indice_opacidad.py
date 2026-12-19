@@ -120,11 +120,17 @@ def _porIso(d: dict) -> dict:
 
 
 def _puertaDatos(r: dict):
-    """abre 0 · cierra 60 · sin puerta 100.
+    """abre 0 · cierra 60 · sin puerta 100 · sin respuesta NO puntúa.
 
     «Cierra» vale 60 y no 100 a propósito: el portal EXISTE y responde a una
     persona. Publica; lo que no hace es dejarse recolectar. Es peor que abrir y
     mejor que no tener puerta, y la cifra tiene que decir eso.
+
+    «Sin respuesta» —ninguna puerta del Estado contestó: timeout, conexión caída,
+    DNS— devuelve None y NO entra al promedio, igual que el sitio descarta el
+    archivo que no respondió. Una falla de transporte no es opacidad del Estado;
+    anotarla como 100 publicaría un dato que puede ser falso. El `.get` deja fuera
+    cualquier estado que no esté en la tabla, así que «sin_respuesta» no puntúa.
     """
     e = r.get("estado")
     return {"abre": 0, "cierra": 60, "sin_puerta_hallada": 100}.get(e)
