@@ -299,6 +299,26 @@ def main() -> None:
                         "cuantos": len(candidatas),
                         "porque": "esperan una disponibilidad medida antes de entrar al registro"})
 
+    # QUÉ HACER CON CADA FALLA — decidido por la dirección el 23/12/2026
+    # (propuesta del #10). Casi todas se REVIERTEN: el paso de guardado del
+    # robot restaura la versión publicada ayer del archivo nombrado, porque esa
+    # no mentía, y publica el resto del día igual. Dos tipos solo AVISAN y no se
+    # revierten, porque revertir a ciegas haría más daño que la falla:
+    #   · el agujero en una serie —revertir el archivo entero descartaría los
+    #     puntos nuevos buenos; que una persona mire primero—;
+    #   · el archivo que la pantalla pide y no existe —no hay versión anterior a
+    #     la que volver: el archivo falta, y hace falta mano humana—.
+    # Por defecto se revierte: una falla nueva que no figure acá entra como
+    # «revertir», que es el lado seguro (gana lo publicado). El dato futuro
+    # dentro de una serie SÍ se revierte: es un punto falso, no un hueco.
+    AVISAR = {
+        "archivo que la pantalla pide y no existe",
+        "punto de serie a medias",
+        "punto de serie sin ninguna medida",
+    }
+    for f in fallas:
+        f["accion"] = "avisar" if f["que"] in AVISAR else "revertir"
+
     salida = {
         "que_es": "Auditoría automática del registro. La corre el robot en cada recolección, "
                   "no una persona cuando se acuerda.",

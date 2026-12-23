@@ -826,6 +826,40 @@ jobs:
         continue-on-error: true
         run: python herramientas/auditoria.py
 
+      # Antes de guardar: si la auditoría marcó una falla «revertir», se restaura
+      # la versión publicada (la de ayer) de SOLO ese archivo. Así nunca se
+      # publica el dato que la auditoría dio por falso, pero el resto del día —y
+      # el propio informe de auditoría— sí sale, y la corrida igual queda en rojo
+      # en «Declarar las fallas». Las fallas «avisar» no se tocan. Un archivo que
+      # no existía ayer no se puede revertir: se deja, y el rojo avisa.
+      # Decidido por la dirección el 23/12/2026 (propuesta del #10).
+      - name: Poner a salvo lo que la auditoria marco
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, sys
+          ruta = pathlib.Path("datos/publico/auditoria.json")
+          if not ruta.exists():
+              print("[a salvo] no hay auditoria.json; nada que revisar."); sys.exit(0)
+          try:
+              fallas = json.loads(ruta.read_text(encoding="utf-8")).get("fallas", [])
+          except Exception as e:
+              print(f"[a salvo] auditoria.json ilegible: {e}; no se revierte nada."); sys.exit(0)
+          archivos = set()
+          for f in fallas:
+              if f.get("accion") != "revertir":
+                  continue
+              donde = (f.get("donde") or "").split(" \u00b7 ")[0].strip()
+              if donde.endswith(".json"):
+                  archivos.add("datos/publico/" + donde)
+          if not archivos:
+              print("[a salvo] la auditoria no marco ningun archivo para revertir."); sys.exit(0)
+          for a in sorted(archivos):
+              hecho = subprocess.run(["git", "checkout", "HEAD", "--", a]).returncode == 0
+              print(f"[a salvo] restaurada la version publicada de {a}" if hecho
+                    else f"[a salvo] NO se pudo restaurar {a} (no estaba publicado); queda y el rojo avisa")
+          PY
+
       - name: Guardar lo recolectado
         if: always()
         run: |
