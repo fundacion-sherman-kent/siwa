@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-25T19:49:54+00:00",
+  "corrida": "2026-12-25T22:50:34+00:00",
   "medidas_con_suficientes_casos": 202,
   "pares_probados": 20301,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
     "por_que": "Con 20.301 pares y el umbral de siempre, alrededor de 1.015 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3723,
+    "sobreviven": 3720,
     "de_ellos_son_parentescos": 401
   },
   "minimos": {
@@ -17,7 +17,7 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3322,
+  "pistas_totales": 3319,
   "anomalias_totales": 401,
   "pistas": [
     {
@@ -181,10 +181,10 @@
       "b": "superficie",
       "rotulo_a": "copernicus · escenas",
       "rotulo_b": "Superficie del territorio",
-      "coeficiente": 0.947,
+      "coeficiente": 0.949,
       "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 6.318749172068177e-23,
+      "p": 1.470089031973336e-23,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -437,6 +437,19 @@
       "misma_categoria": false
     },
     {
+      "a": "migrantes",
+      "b": "ransomware:victimas_ultimos_dos_anios",
+      "rotulo_a": "Población migrante que el país aloja",
+      "rotulo_b": "ransomware · victimas_ultimos_dos_anios",
+      "coeficiente": 0.918,
+      "estados": 31,
+      "tipo": "rangos (Spearman)",
+      "p": 6.671167661237913e-17,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
       "a": "democracia_liberal",
       "b": "voz_rendicion",
       "rotulo_a": "Democracia liberal — límites al poder",
@@ -445,19 +458,6 @@
       "estados": 25,
       "tipo": "rangos (Spearman)",
       "p": 1.612828881614103e-13,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "migrantes",
-      "b": "ransomware:victimas_ultimos_dos_anios",
-      "rotulo_a": "Población migrante que el país aloja",
-      "rotulo_b": "ransomware · victimas_ultimos_dos_anios",
-      "coeficiente": 0.915,
-      "estados": 31,
-      "tipo": "rangos (Spearman)",
-      "p": 1.7377612398570848e-16,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -788,14 +788,14 @@
       "misma_categoria": false
     },
     {
-      "a": "puertos_contenedores",
-      "b": "reservas_internacionales",
-      "rotulo_a": "Movimiento de contenedores en puertos",
-      "rotulo_b": "Reservas internacionales",
+      "a": "copernicus:escenas",
+      "b": "perdida_bosque",
+      "rotulo_a": "copernicus · escenas",
+      "rotulo_b": "Bosque perdido",
       "coeficiente": 0.891,
-      "estados": 29,
+      "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 3.3792290169223725e-13,
+      "p": 5.940635749371582e-15,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
