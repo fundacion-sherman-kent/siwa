@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-27T16:08:34+00:00",
+  "corrida": "2026-12-27T18:16:01+00:00",
   "medidas_con_suficientes_casos": 202,
   "pares_probados": 20301,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
     "por_que": "Con 20.301 pares y el umbral de siempre, alrededor de 1.015 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3741,
+    "sobreviven": 3735,
     "de_ellos_son_parentescos": 401
   },
   "minimos": {
@@ -17,7 +17,7 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3340,
+  "pistas_totales": 3334,
   "anomalias_totales": 401,
   "pistas": [
     {
@@ -194,10 +194,10 @@
       "b": "superficie",
       "rotulo_a": "copernicus · escenas",
       "rotulo_b": "Superficie del territorio",
-      "coeficiente": 0.943,
+      "coeficiente": 0.945,
       "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 3.799579176797691e-22,
+      "p": 1.2375395383798988e-22,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -775,19 +775,6 @@
       "misma_categoria": false
     },
     {
-      "a": "copernicus:escenas",
-      "b": "perdida_bosque",
-      "rotulo_a": "copernicus · escenas",
-      "rotulo_b": "Bosque perdido",
-      "coeficiente": 0.892,
-      "estados": 33,
-      "tipo": "rangos (Spearman)",
-      "p": 4.871545037413222e-15,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
       "a": "riesgo_inform_amenaza",
       "b": "unidades:homicidios_del_pais",
       "rotulo_a": "Exposición a amenazas (INFORM)",
@@ -796,6 +783,19 @@
       "estados": 31,
       "tipo": "rangos (Spearman)",
       "p": 3.387911113834888e-14,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
+      "a": "generacion_electrica",
+      "b": "ransomware:victimas_ultimos_dos_anios",
+      "rotulo_a": "Generación eléctrica",
+      "rotulo_b": "ransomware · victimas_ultimos_dos_anios",
+      "coeficiente": 0.891,
+      "estados": 31,
+      "tipo": "rangos (Spearman)",
+      "p": 4.20089901526956e-14,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
