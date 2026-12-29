@@ -2,6 +2,12 @@
 __pycache__/
 *.pyc
 
+# Playwright y su navegador: el robot los instala en cada corrida para hornear la
+# portada; no se versionan. (El commit usa una lista explicita, pero por si acaso.)
+node_modules/
+package.json
+package-lock.json
+
 # Sistema operativo
 Thumbs.db
 desktop.ini
