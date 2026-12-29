@@ -841,6 +841,24 @@ function Rotulos(caja, M) {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=D.paises,por=Object.fromEntries(P.map(p=>[p.i,p])),T=D.temas,tema=Object.fromEntries(T.map(t=>[t.k,t]));
 const F=D.fem,Y=D.ysy;
+/* Pais de apertura segun la zona horaria del navegador: client-side, sin pedir permiso de ubicacion
+   ni llamar a ningun servicio (token cero, sin fuga del IP). Un VPN no lo engana: usa el reloj del equipo. */
+function zonaAISO(){
+  let tz=''; try{ tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||''; }catch(e){}
+  if(!tz) return null;
+  /* Argentina: forma canonica America/Argentina/* y los alias viejos y planos que todavia reportan
+     muchos sistemas (Windows entre ellos, que es lo que paso al probar: devolvia America/Buenos_Aires). */
+  const ARG={'America/Buenos_Aires':1,'America/Cordoba':1,'America/Rosario':1,'America/Mendoza':1,'America/Catamarca':1,'America/Jujuy':1};
+  if(ARG[tz]||tz.indexOf('America/Argentina/')===0) return 'ARG';
+  const BRA={'America/Sao_Paulo':1,'America/Bahia':1,'America/Fortaleza':1,'America/Recife':1,'America/Manaus':1,'America/Belem':1,'America/Cuiaba':1,'America/Campo_Grande':1,'America/Boa_Vista':1,'America/Porto_Velho':1,'America/Rio_Branco':1,'America/Noronha':1,'America/Maceio':1,'America/Araguaina':1,'America/Santarem':1,'America/Eirunepe':1};
+  if(BRA[tz]) return 'BRA';
+  const MEX={'America/Mexico_City':1,'America/Cancun':1,'America/Merida':1,'America/Monterrey':1,'America/Matamoros':1,'America/Chihuahua':1,'America/Ciudad_Juarez':1,'America/Hermosillo':1,'America/Mazatlan':1,'America/Tijuana':1,'America/Ojinaga':1,'America/Bahia_Banderas':1,'America/Ensenada':1,'America/Santa_Isabel':1};
+  if(MEX[tz]) return 'MEX';
+  const M={'America/Bogota':'COL','America/Caracas':'VEN','America/Lima':'PER','America/Santiago':'CHL','America/Punta_Arenas':'CHL','America/La_Paz':'BOL','America/Asuncion':'PRY','America/Montevideo':'URY','America/Guayaquil':'ECU','Pacific/Galapagos':'ECU','America/Panama':'PAN','America/Costa_Rica':'CRI','America/Managua':'NIC','America/Tegucigalpa':'HND','America/El_Salvador':'SLV','America/Guatemala':'GTM','America/Belize':'BLZ','America/Havana':'CUB','America/Santo_Domingo':'DOM','America/Port-au-Prince':'HTI','America/Jamaica':'JAM','America/Port_of_Spain':'TTO','America/Nassau':'BHS','America/Barbados':'BRB','America/Guyana':'GUY','America/Paramaribo':'SUR','America/Puerto_Rico':'PRI','America/Grenada':'GRD','America/St_Lucia':'LCA','America/St_Vincent':'VCT','America/Dominica':'DMA','America/Antigua':'ATG','America/St_Kitts':'KNA','America/Aruba':'ABW','America/Curacao':'CUW','America/Kralendijk':'BES'};
+  return M[tz]||null;
+}
+/* Devuelve el ISO solo si ese pais esta en el padron de datos; si no, null y se usa el de siempre. */
+function paisAuto(){ try{ const i=zonaAISO(); return (i && typeof por!=='undefined' && por[i]) ? i : null; }catch(e){ return null; } }
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const llano=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const num=(v,d)=>v===undefined||v===null?'':new Intl.NumberFormat('es-AR',{maximumFractionDigits:d??(Math.abs(v)>=100?0:Math.abs(v)>=10?1:2),notation:Math.abs(v)>=1e6?'compact':'standard'}).format(v);
@@ -1492,7 +1510,7 @@ eco.innerHTML='<a href="https://fundacionkent.org/" target="_blank" rel="noopene
 document.body.prepend(eco);
 const pintarBase=pintar;
 pintar=function(){clearInterval(giro);const inicio=E.vista==='inicio';pintarBase();$('#seleccion').hidden=inicio;document.body.classList.toggle('enInicio',inicio);medirSel()};
-if(!location.hash)E.sel=[['ARG',0]];
+if(!location.hash){const _a=paisAuto();E.sel=[[_a||'ARG',0]];}
 deDireccion();
 /* El campo de SIWA: 33 países por 222 temas, un punto por casillero.
    Motor sin dependencias: cada "disposición" dice dónde va cada punto; el paso de una a otra es el relato.
@@ -1782,8 +1800,10 @@ const Campo = (() => {
 })();
 /* Portada viva, cara a cara y movimiento de las figuras. Va después de sitio.js, sobre las mismas vistas. */
 const CD = Campo.datos(D);
-const PORT = {paso: 0, pais: 'VEN', tema: 'homicidios', b: 'COL', auto: !quieto};
-const CARA = {a: 'VEN', b: 'COL', tocado: false};
+const INI = paisAuto() || 'VEN';
+const COMP = INI === 'COL' ? (por['VEN'] ? 'VEN' : 'BRA') : 'COL';
+const PORT = {paso: 0, pais: INI, tema: 'homicidios', b: COMP, auto: !quieto};
+const CARA = {a: INI, b: COMP, tocado: false};
 const NOMBRE = i => por[i].n;
 const oscuroT = () => document.documentElement.dataset.theme === 'dark';
 const lienzoTema = () => oscuroT() ? 'oscuro' : 'claro';
