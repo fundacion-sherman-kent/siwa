@@ -77,6 +77,16 @@ NOMBRE_EN_LA_FUENTE = {
 }
 
 
+class BloqueoTransporte(RuntimeError):
+    """El login no se pudo ni intentar de verdad: la fuente bloquea la IP del
+    runner (protección antirrobots), la estrangula o se cayó la red. No es un
+    problema de credencial ni de datos — es transporte, igual que con FIRMS. Se
+    declara como condición y NO enrojece la corrida: anotarlo como falla cada vez
+    que una IP de la nube queda bloqueada vuelve ruido el parte de fallas. Una
+    credencial rechazada (400/401) o un 200 sin testigo NO entran acá: esos sí son
+    falla dura y hay que verlos."""
+
+
 def _pedirTestigo(usuario: str, clave: str) -> str:
     """Pide el testigo. Prueba las dos formas y declara lo que la fuente contesta.
 
@@ -95,6 +105,7 @@ def _pedirTestigo(usuario: str, clave: str) -> str:
     ]
 
     dichos = []
+    solo_transporte = True   # ¿todas las caídas fueron de transporte (IP/red) y no de credencial?
     for comoSeLlama, cuerpo, tipo in intentos:
         peticion = urllib.request.Request(
             TESTIGO, data=cuerpo, method="POST",
@@ -110,21 +121,33 @@ def _pedirTestigo(usuario: str, clave: str) -> str:
             crudo = error.read(2_000).decode("utf-8", "replace")
             detalle = " ".join(crudo.split())[:300]
             dichos.append(f"{comoSeLlama}: HTTP {error.code} · {detalle}")
+            # 403 (antirrobots por IP), 408, 429 y 5xx son transporte: la puerta
+            # bloquea, estrangula o se cayó. 400/401 serían credencial, y esos SÍ
+            # son falla dura que hay que ver.
+            if error.code not in (403, 408, 429) and error.code < 500:
+                solo_transporte = False
             continue
-        except Exception as error:  # noqa: BLE001
+        except Exception as error:  # noqa: BLE001 — timeout, DNS, conexión caída: transporte
             dichos.append(f"{comoSeLlama}: {type(error).__name__}")
             continue
 
         t = d.get("access_token")
         if t:
             return t
+        # Respondió 200 pero no entregó testigo: no es transporte, es credencial o permiso.
+        solo_transporte = False
         dichos.append(f"{comoSeLlama}: respondió 200 sin entregar testigo")
 
+    detalle_fuente = " | ".join(dichos)
+    if solo_transporte:
+        # La IP del runner quedó bloqueada o la red falló: se declara como
+        # condición, no como falla (lo maneja recolectar, igual que FIRMS).
+        raise BloqueoTransporte(detalle_fuente)
     raise RuntimeError(
         "No se obtuvo testigo de la fuente. No se continúa a ciegas: seguir sin "
         "testigo daría cero en los 33 Estados, y eso se leería como «no pasa nada» "
         "cuando en realidad es «no pudimos mirar». Lo que contestó la fuente, "
-        "textual y sin credenciales: " + " | ".join(dichos))
+        "textual y sin credenciales: " + detalle_fuente)
 
 
 def _hayRegistro(testigo: str, pais: str, desde: str) -> bool | None:
@@ -261,7 +284,21 @@ def recolectar():
     testigo = None
     instrumentoSano = None
     if conCredencial:
-        testigo = _pedirTestigo(usuario, clave)
+        try:
+            testigo = _pedirTestigo(usuario, clave)
+        except BloqueoTransporte as bloqueo:
+            # Igual que FIRMS: la fuente bloqueó la IP del runner (antirrobots) o
+            # falló la red. No es falla del registro ni de la credencial, y hoy la
+            # cuenta está en embargo igual, así que aunque conectara no habría
+            # brecha nueva que calcular. Se declara la condición, se conserva el
+            # último dato publicado y NO se enrojece la corrida.
+            msg = ("No se pudo pedir el testigo a la fuente desde el runner "
+                   "—bloqueo antirrobots por IP o caída de red—; no cuenta como "
+                   "falla y se conserva el último dato. La fuente contestó: "
+                   + str(bloqueo)[:300])
+            print(f"[brecha] AVISO: {msg}", file=sys.stderr)
+            comun.escribir_estado("brecha", "correcto", msg)
+            sys.exit(0)
         # SE PRUEBA EL INSTRUMENTO CONTRA UN CASO QUE TIENE QUE DAR ALGO, antes
         # de creerle un cero a nadie. La primera version dio CERO EN LOS 33
         # ESTADOS —imposible— porque el filtro de fecha estaba mal escrito, y sin
