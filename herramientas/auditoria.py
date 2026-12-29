@@ -129,6 +129,13 @@ def main() -> None:
         # de donde la toma también el catálogo: dos copias divergen.
         if ruta.name in comun.TESTIGOS:
             continue
+        # portada.json tampoco es un dato: es el recalculado que la vitrina lee
+        # para abrir al instante (lo hornea herramientas/hornear-portada.mjs en
+        # cada corrida). Es una foto de cifras que salen de datasets ya auditados
+        # uno por uno acá abajo; exigirle procedencia y calificación de fuente es
+        # el mismo error de categoría que exigírsela a un testigo de control.
+        if ruta.name == "portada.json":
+            continue
         d = leer(ruta)
         if "__ilegible__" in d:
             fallas.append({"que": "archivo ilegible", "donde": ruta.name,
