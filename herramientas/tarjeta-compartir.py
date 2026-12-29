@@ -79,6 +79,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import pathlib
+import re
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -128,6 +129,57 @@ def _cifras() -> dict:
             "Corré antes herramientas/indice-datos.py."
         )
     return {"estados": c["estados"], "indicadores": c["indicadores"], "fuentes": c["fuentes"]}
+
+
+# Las descripciones que leen los buscadores y las vistas previas de enlace viven
+# en el HTML: el crawler lee el HTML crudo, no lo que arma el navegador, así que
+# el número hay que dejarlo ESCRITO ahí, no calcularlo al abrir. Estas cuatro
+# páginas comparten la misma descripción y tienen que decir la MISMA cifra que la
+# tarjeta —la del registro completo, cuantos_portada—, para que la vista previa de
+# un enlace no prometa un número distinto del de la imagen. Antes estaban a mano y
+# se desfasaban (una decía 269 y otra 267); ahora las sella esta herramienta, que
+# ya corre en el robot justo después de indice-datos y antes de guardar.
+PAGINAS_DESCRIPCION = (
+    RAIZ / "index.html",
+    RAIZ / "sitio" / "index.html",
+    RAIZ / "sitio" / "motor.html",
+    RAIZ / "sitio" / "motor-hook.html",
+)
+
+
+def rotular_descripciones(c: dict) -> None:
+    """Sella estados/indicadores/fuentes en las descripciones de las 4 páginas.
+
+    Cambia SOLO los números (y unifica la palabra en 'indicadores', que es la del
+    registro completo); no reescribe ninguna frase. Idempotente: si ya están al
+    día, no toca nada.
+    """
+    est, ind, fue = c["estados"], c["indicadores"], c["fuentes"]
+    reglas = [
+        (re.compile(r"(\d+)\s+(?:indicadores|temas)\s+sobre\s+(\d+)\s+Estados"),
+         f"{ind} indicadores sobre {est} Estados"),
+        (re.compile(r"(\d+)\s+Estados,\s*(\d+)\s+(?:indicadores|temas),\s*(\d+)\s+fuentes"),
+         f"{est} Estados, {ind} indicadores, {fue} fuentes"),
+        (re.compile(r"(siwa-compartir\.png\?v=)\d+-\d+-\d+"),
+         rf"\g<1>{est}-{ind}-{fue}"),
+        (re.compile(r"de\s+\d+\s+fuentes\s+públicas"),
+         f"de {fue} fuentes públicas"),
+        # En el bloque de datos estructurados (schema.org) solo cambia la cifra;
+        # la frase sellada ("indicadores de seguridad, defensa...") no se toca.
+        (re.compile(r"(\d+)(\s+indicadores\s+de\s+seguridad)"),
+         rf"{ind}\g<2>"),
+    ]
+    for p in PAGINAS_DESCRIPCION:
+        try:
+            html = p.read_text(encoding="utf-8")
+        except FileNotFoundError:
+            continue
+        antes = html
+        for patron, reemplazo in reglas:
+            html = patron.sub(reemplazo, html)
+        if html != antes:
+            p.write_text(html, encoding="utf-8")
+            print(f"[tarjeta] descripciones de {p.relative_to(RAIZ)}: {est}\u00b7{ind}\u00b7{fue}")
 
 
 def _letra(tamanio: int, peso: float = 400.0) -> ImageFont.FreeTypeFont:
@@ -384,3 +436,5 @@ if __name__ == "__main__":
     ruta = dibujar()
     print(f"[tarjeta] {ruta.relative_to(RAIZ)} · {ruta.stat().st_size / 1024:.0f} KB")
     print(f"[tarjeta] testigo: {TESTIGO.relative_to(RAIZ)}")
+    # Mismo número en la imagen y en las descripciones que leen buscadores y enlaces.
+    rotular_descripciones(_cifras())
