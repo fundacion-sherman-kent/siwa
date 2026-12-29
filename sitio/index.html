@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Empezar a bajar el calculo horneado YA, en paralelo con leer la pagina, en vez de esperar
+     al final del cuerpo: un solo pedido, lanzado temprano. La portada espera esta promesa y
+     abre casi sin el instante de "Cargando". -->
+<script>window.__portada=fetch('../datos/publico/portada.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
 <title>SIWA — Reporte de situación de América Latina y el Caribe</title>
 
 <!-- Lo que ven LinkedIn, X, WhatsApp, Telegram y los buscadores cuando alguien
@@ -602,6 +606,18 @@ main>h2{font-size:clamp(24px,3vw,38px);margin-top:54px}
 /* portada: primero el mapa, debajo el recorrido por los puntos */
 .campo{margin-top:40px}.c-h{margin:0}
 
+/* Placa de apertura mientras llega el dato: identidad de SIWA (ping de radar), sin la palabra "Cargando".
+   Se reemplaza sola cuando la portada se dibuja. */
+#vista .siwa-splash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;min-height:46vh;padding:3rem 1rem;text-align:center}
+#vista .siwa-splash-radar{position:relative;width:56px;height:56px}
+#vista .siwa-splash-radar b{position:absolute;inset:0;margin:auto;width:12px;height:12px;border-radius:50%;background:#FB6500}
+#vista .siwa-splash-radar i{position:absolute;inset:0;border:2.5px solid #FB6500;border-radius:50%;opacity:0;animation:siwaPing 1.7s cubic-bezier(.2,.6,.3,1) infinite}
+#vista .siwa-splash-radar i:nth-child(2){animation-delay:.55s}
+#vista .siwa-splash-txt{margin:0;font:500 .95rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#667B89}
+@keyframes siwaPing{0%{transform:scale(.28);opacity:.55}100%{transform:scale(1);opacity:0}}
+:root[data-theme=dark] #vista .siwa-splash-txt{color:#8fa3b0}
+@media (prefers-reduced-motion:reduce){#vista .siwa-splash-radar i{animation:none;opacity:.25;transform:scale(.8)}}
+
 </style>
 </head>
 <body>
@@ -610,7 +626,7 @@ main>h2{font-size:clamp(24px,3vw,38px);margin-top:54px}
 <div class="seleccion" id="seleccion"><span class="etq">Comparar</span><div id="chips" class="chips"></div><select id="agregar" aria-label="Agregar un país o una zona"></select><button id="copiar" class="suelto">Copiar enlace</button></div>
 <nav class="tareas" id="tareas" aria-label="Qué quiere saber"></nav>
 <p class="completo" id="completo"></p>
-<main id="vista" tabindex="-1"><p style="padding:2rem;font:16px Inter,system-ui;color:#667B89">Cargando el dato en vivo…</p></main>
+<main id="vista" tabindex="-1"><div class="siwa-splash" role="status" aria-label="SIWA, reuniendo el registro de la región"><div class="siwa-splash-radar"><i></i><i></i><b></b></div><p class="siwa-splash-txt">Reuniendo el registro de la región…</p></div></main>
 <div id="globo" role="tooltip" hidden></div>
 <footer id="pie"></footer>
 <script>window.__guiaSiwaCargada=true;</script>
@@ -2377,7 +2393,7 @@ async function construirD(){
   //    Es el mismo D que arma el motor; el robot lo regenera en cada pasada (sigue siendo dato en vivo).
   if(!forzarMotor){
     try{
-      const snap=await fetch(RUTA+'portada.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);
+      const snap=await (window.__portada||fetch(RUTA+'portada.json').then(r=>r.ok?r.json():null));
       if(snap&&Array.isArray(snap.temas)&&snap.temas.length){
         window.D=snap;
         console.log('[SIWA] portada desde el archivo horneado:',snap.temas.length,'temas ('+(snap._horneado||'sin sello')+')');
