@@ -1,13 +1,13 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-29T20:29:37+00:00",
-  "medidas_con_suficientes_casos": 203,
-  "pares_probados": 20503,
+  "corrida": "2026-12-29T23:21:37+00:00",
+  "medidas_con_suficientes_casos": 204,
+  "pares_probados": 20706,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
-    "por_que": "Con 20.503 pares y el umbral de siempre, alrededor de 1.025 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3726,
+    "por_que": "Con 20.706 pares y el umbral de siempre, alrededor de 1.035 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
+    "sobreviven": 3728,
     "de_ellos_son_parentescos": 401
   },
   "minimos": {
@@ -17,7 +17,7 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3325,
+  "pistas_totales": 3327,
   "anomalias_totales": 400,
   "pistas": [
     {
@@ -220,10 +220,10 @@
       "b": "superficie",
       "rotulo_a": "copernicus · escenas",
       "rotulo_b": "Superficie del territorio",
-      "coeficiente": 0.942,
+      "coeficiente": 0.94,
       "estados": 33,
       "tipo": "rangos (Spearman)",
-      "p": 6.858075481854507e-22,
+      "p": 1.7389016292141605e-21,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
@@ -684,6 +684,19 @@
       "misma_categoria": false
     },
     {
+      "a": "aeropuertos",
+      "b": "copernicus:escenas",
+      "rotulo_a": "Aeropuertos grandes y medianos",
+      "rotulo_b": "copernicus · escenas",
+      "coeficiente": 0.897,
+      "estados": 33,
+      "tipo": "rangos (Spearman)",
+      "p": 1.5777282851900327e-15,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
+    {
       "a": "poblacion",
       "b": "subnacional_acled:cuantas",
       "rotulo_a": "Población total",
@@ -783,19 +796,6 @@
       "estados": 31,
       "tipo": "rangos (Spearman)",
       "p": 2.413158697455027e-14,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
-    },
-    {
-      "a": "aeropuertos",
-      "b": "copernicus:escenas",
-      "rotulo_a": "Aeropuertos grandes y medianos",
-      "rotulo_b": "copernicus · escenas",
-      "coeficiente": 0.892,
-      "estados": 33,
-      "tipo": "rangos (Spearman)",
-      "p": 4.6125465096145265e-15,
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
