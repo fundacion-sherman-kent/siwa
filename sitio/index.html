@@ -1207,8 +1207,12 @@ const FUENTES_=[...new Set(T.map(t=>t.f).filter(Boolean))].sort((a,b)=>a.localeC
 // indicadores, 92 fuentes), el mismo numero que la tarjeta de compartir y la
 // web. NTEMAS y FUENTES_ siguen contando el PANEL comparativo (218 temas, 35
 // fuentes), un subconjunto, y se usan para describir el panel mas abajo. Si por
-// lo que sea no viajara el total (camino del motor en vivo), cae al panel.
-const TOT=(D.totales&&D.totales.indicadores)?D.totales:{estados:33,indicadores:NTEMAS,fuentes:FUENTES_.length};
+// lo que sea no viajara el total (camino del motor en vivo, o un despliegue
+// previo al primer horneado con este campo), cae al panel CON su rotulo propio
+// -"temas", no "indicadores"- para no mostrar nunca un numero mal rotulado.
+const HAYTOTAL=!!(D.totales&&D.totales.indicadores);
+const TOT=HAYTOTAL?D.totales:{estados:33,indicadores:NTEMAS,fuentes:FUENTES_.length};
+const ROT_IND=HAYTOTAL?'indicadores':'temas';
 let giro=null;
 
 function ir(vista,cambios={}){Object.assign(E,cambios,{vista});pintar();scrollTo({top:0})}
@@ -1241,7 +1245,7 @@ V.siwa.inicio=m=>{
    <h1>¿Cómo está <span style="color:#FB6500">su <span style="white-space:nowrap">país?${SIGNO}</span></span></h1>
    <p class="bajada">Comparamos ${NTEMAS} temas sobre los 33 países. La máquina recolecta y ordena. La máquina nunca concluye.</p>
    <div class="buscaH"><input type="search" id="hq" placeholder="Escriba un país o un tema" aria-label="Buscar un país o un tema" autocomplete="off"><div id="hr" class="resultados" hidden></div></div>
-   <div class="cifras"><span><b data-n="33">33</b>países</span><span><b data-n="${TOT.indicadores}">${TOT.indicadores}</b>indicadores</span><span><b data-n="${TOT.fuentes}">${TOT.fuentes}</b>fuentes</span><span><b data-n="${D.prov.length}">${D.prov.length}</b>tablas por provincia</span></div>
+   <div class="cifras"><span><b data-n="33">33</b>países</span><span><b data-n="${TOT.indicadores}">${TOT.indicadores}</b>${ROT_IND}</span><span><b data-n="${TOT.fuentes}">${TOT.fuentes}</b>fuentes</span><span><b data-n="${D.prov.length}">${D.prov.length}</b>tablas por provincia</span></div>
   </div>
   <figure class="mapaH"><figcaption><b id="hmT"></b><span id="hmQ">Toque un país para ver su ficha</span></figcaption><svg id="hm" role="img" aria-label="Mapa de América Latina y el Caribe que recorre varios temas"></svg>
    <div class="pieH"><span id="hmR"></span><button id="hmP" class="suelto">Pausar</button></div></figure>
