@@ -1,14 +1,14 @@
 {
   "que_es": "Minería sobre el propio registro: cruza todos los pares de medidas y busca Estados que se salieron de su propia historia. Deja PISTAS para que las mire una persona; no emite juicios ni afirma causas.",
-  "corrida": "2026-12-29T16:36:55+00:00",
-  "medidas_con_suficientes_casos": 202,
-  "pares_probados": 20301,
+  "corrida": "2026-12-29T17:42:22+00:00",
+  "medidas_con_suficientes_casos": 203,
+  "pares_probados": 20503,
   "correccion": {
     "metodo": "Benjamini-Hochberg",
     "alfa": 0.05,
-    "por_que": "Con 20.301 pares y el umbral de siempre, alrededor de 1.015 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
-    "sobreviven": 3714,
-    "de_ellos_son_parentescos": 402
+    "por_que": "Con 20.503 pares y el umbral de siempre, alrededor de 1.025 darían «significativo» por puro azar aunque los datos fueran ruido. Publicar esa lista sería fabricar hallazgos a escala industrial.",
+    "sobreviven": 3722,
+    "de_ellos_son_parentescos": 401
   },
   "minimos": {
     "casos_por_par": 15,
@@ -17,9 +17,22 @@
     "cambio_minimo_para_anomalia": 0.1,
     "maxima_repeticion_de_un_valor": 0.6
   },
-  "pistas_totales": 3312,
-  "anomalias_totales": 401,
+  "pistas_totales": 3321,
+  "anomalias_totales": 400,
   "pistas": [
+    {
+      "a": "secundaria_cepal",
+      "b": "termina_secundaria",
+      "rotulo_a": "Jóvenes de 20 a 24 con secundaria completa · segunda fuente",
+      "rotulo_b": "Terminan la secundaria",
+      "coeficiente": 0.995,
+      "estados": 17,
+      "tipo": "rangos (Spearman)",
+      "p": 2.5512726152200984e-29,
+      "casi_la_misma": false,
+      "misma_fuente": false,
+      "misma_categoria": false
+    },
     {
       "a": "gasto_militar_dolares",
       "b": "gasto_militar_usd_const",
@@ -786,19 +799,6 @@
       "casi_la_misma": false,
       "misma_fuente": false,
       "misma_categoria": false
-    },
-    {
-      "a": "riesgo_inform_amenaza",
-      "b": "unidades:homicidios_del_pais",
-      "rotulo_a": "Exposición a amenazas (INFORM)",
-      "rotulo_b": "unidades · homicidios_del_pais",
-      "coeficiente": 0.892,
-      "estados": 31,
-      "tipo": "rangos (Spearman)",
-      "p": 3.387911113834888e-14,
-      "casi_la_misma": false,
-      "misma_fuente": false,
-      "misma_categoria": false
     }
   ],
   "anomalias": [
@@ -983,20 +983,6 @@
       "cambio_en_unidades": -975.795,
       "puntos_previos": 4,
       "de": "banco-mundial"
-    },
-    {
-      "iso": "GUY",
-      "pais": "Guyana",
-      "clave": "fuera_escuela",
-      "rotulo": "Chicos fuera de la escuela primaria",
-      "anio": 2023,
-      "valor": 17.98,
-      "mediana_previa": 0.531,
-      "desvios": 56.86,
-      "cambio_pct": 3286.1,
-      "cambio_en_unidades": 17.449,
-      "puntos_previos": 5,
-      "de": "unesco"
     },
     {
       "iso": "PER",
@@ -1251,6 +1237,20 @@
       "de": "banco-mundial"
     },
     {
+      "iso": "ECU",
+      "pais": "Ecuador",
+      "clave": "fuera_escuela",
+      "rotulo": "Chicos fuera de la escuela primaria",
+      "anio": 2025,
+      "valor": 10.452,
+      "mediana_previa": 1.308,
+      "desvios": 21.76,
+      "cambio_pct": 699.4,
+      "cambio_en_unidades": 9.145,
+      "puntos_previos": 14,
+      "de": "unesco"
+    },
+    {
       "iso": "TTO",
       "pais": "Trinidad y Tobago",
       "clave": "efectivos_por_habitante",
@@ -1279,20 +1279,6 @@
       "de": "owd"
     },
     {
-      "iso": "BLZ",
-      "pais": "Belice",
-      "clave": "fuera_escuela",
-      "rotulo": "Chicos fuera de la escuela primaria",
-      "anio": 2024,
-      "valor": 10.677,
-      "mediana_previa": 0.548,
-      "desvios": 19.69,
-      "cambio_pct": 1848.4,
-      "cambio_en_unidades": 10.129,
-      "puntos_previos": 14,
-      "de": "unesco"
-    },
-    {
       "iso": "VCT",
       "pais": "San Vicente y las Granadinas",
       "clave": "estabilidad",
@@ -1305,6 +1291,20 @@
       "cambio_en_unidades": 0.19,
       "puntos_previos": 9,
       "de": "banco-mundial"
+    },
+    {
+      "iso": "BLZ",
+      "pais": "Belice",
+      "clave": "fuera_escuela",
+      "rotulo": "Chicos fuera de la escuela primaria",
+      "anio": 2025,
+      "valor": 10.561,
+      "mediana_previa": 0.577,
+      "desvios": 17.91,
+      "cambio_pct": 1730.3,
+      "cambio_en_unidades": 9.984,
+      "puntos_previos": 15,
+      "de": "unesco"
     },
     {
       "iso": "GUY",
