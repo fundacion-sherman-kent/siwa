@@ -73,6 +73,14 @@ on:
       - "herramientas/lista-de-fuentes.py"
       - "herramientas/avisos-frescura.py"
       - "sitio/index.html"
+      # Tras la unificación (dirección, 28/12/2026) sitio/index.html pasó a ser el
+      # rediseño y la LISTA DE FUENTES del registro se mudó al motor. El control
+      # «¿Se ven todas las fuentes?» lee ahora el motor, así que el vigía también
+      # tiene que dispararse cuando el motor cambia; si no, un cambio en la lista
+      # de fuentes pasaría sin revisión —exactamente el punto ciego que este
+      # flujo existe para no tener—.
+      - "sitio/motor-hook.html"
+      - "sitio/motor.html"
   workflow_dispatch:
 
 permissions:

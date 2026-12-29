@@ -375,8 +375,11 @@ def construir():
             cuerpo += "<h2>Cifra por eje</h2>\n<div class=\"rejilla\">" + "".join(cifras) + "</div>\n"
         if hechos:
             cuerpo += "<h2>Qué publica y qué no</h2>\n<div class=\"filas\">" + "".join(hechos) + "</div>\n"
-        cuerpo += (f'<a class="ir" href="{BASE}/sitio/index.html?pais={iso}">'
-                   f'Ver el registro completo de {esc(nombre)} →</a>\n')
+        # Unificación (dirección, 28/12/2026): el registro completo es la vista nueva
+        # del país, por deep-link con hash. La puerta SIGUE siendo indexable (contenido
+        # real, canonical propia, sin noindex): solo cambia a dónde lleva la entrada.
+        cuerpo += (f'<a class="ir" href="{BASE}/sitio/index.html#p=siwa&v=ficha&s={iso}">'
+                   f'Ver {esc(nombre)} en el registro →</a>\n')
         cuerpo += (f'<h2>Su zona</h2>\n<p><a href="{BASE}/sitio/zona/{sello(zona)}.html">'
                    f'{esc(zona)}</a> — los otros Estados con los que se lo compara:</p>'
                    f'<div class="vecinos">{vecinos}</div>\n')

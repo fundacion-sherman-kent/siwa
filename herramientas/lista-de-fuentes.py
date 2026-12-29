@@ -54,7 +54,9 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
-SITIO = RAIZ / "sitio" / "index.html"
+# Unificación (28/12/2026): el motor (la lista de fuentes de la página) vive ahora en
+# sitio/motor-hook.html; sitio/index.html pasó a ser el rediseño. Este control lee el motor.
+SITIO = RAIZ / "sitio" / "motor-hook.html"
 DATOS = RAIZ / "datos" / "publico"
 
 # LO QUE NO ES UNA FUENTE, y por qué. Cada exclusión se declara acá con su
@@ -158,6 +160,71 @@ NO_SON_FUENTES = {
                               "Fuente: Ministerio de Seguridad — SNIC (Argentina) — CC BY 4.0, "
                               "https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos "
                               "— Almirantazgo A2 (primaria oficial, fuente unica: rotulada)",
+    # POLICIAS (UNODC UN-CTS): es un INSUMO DE INDICADORES, no un renglon del
+    # registro. Encabeza la clave «policias» en fuentesInd() —va antes que Our
+    # World in Data por mas fresca y mas cobertura— y su procedencia UNODC UN-CTS
+    # llega al lector en la ficha del indicador via metaInd(), no en la lista
+    # FUENTES_DEL_REGISTRO. Ademas su JSON no trae la forma de fuente del registro
+    # (no declara vacios_declarados), asi que sumarlo como renglon rompia el
+    # armado de la lista. Se declara excluido (29/12/2026): este control solo
+    # cruza esa lista.
+    "policias_unodc.json": "insumo de indicadores (encabeza la clave «policias» en "
+                           "fuentesInd); su procedencia UNODC UN-CTS se ve en la ficha "
+                           "del indicador via metaInd, no en FUENTES_DEL_REGISTRO, y su "
+                           "JSON no trae la forma de fuente del registro (sin "
+                           "vacios_declarados)",
+    # GDACS: se consulta en su propia pagina, sitio/gdacs.html (sistema de alerta
+    # de desastres), no en el motor del registro, que es lo unico que este control
+    # lee. Mismo criterio que las capas de sitio/subnacional.html (29/12/2026).
+    "gdacs.json": "se consulta en su propia pagina sitio/gdacs.html (GDACS, "
+                  "alerta de desastres), no en el motor del registro que es lo "
+                  "unico que este control lee; mismo criterio que las capas de "
+                  "sitio/subnacional.html",
+    # LOS NUEVE INSUMOS DEL PRODUCTO «CORREDORES DE FLUJOS» (flujos.html). El robot
+    # recolecta y publica el crudo de cada uno, pero NINGUNA pagina lo carga como
+    # fuente directa: flujos.html arma su mapa con los flujos-*.json ya
+    # precomputados, no con estos crudos (verificado 29/12/2026: cero referencias
+    # en sitio/). No son renglones del registro ni fuentes consultables por si
+    # mismas; cuando el producto cierre su curaduria, su anexo
+    # (flujos-anexo-fuentes.html) nombra cada procedencia. Declararlos aca evita
+    # que el crudo de un producto todavia no abierto cuente como fuente publica
+    # —el mismo sobreconteo que ya corrigio este control en su dia—.
+    "cicad_decomisos.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                            "pagina lo carga como fuente directa (flujos.html usa los "
+                            "flujos-*.json precomputados); su procedencia se nombra en "
+                            "flujos-anexo-fuentes.html al abrirse el producto",
+    "coca_ondcp.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                       "pagina lo carga como fuente directa (flujos.html usa los "
+                       "flujos-*.json precomputados); su procedencia se nombra en "
+                       "flujos-anexo-fuentes.html al abrirse el producto",
+    "especies_cites.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                           "pagina lo carga como fuente directa (flujos.html usa los "
+                           "flujos-*.json precomputados); su procedencia se nombra en "
+                           "flujos-anexo-fuentes.html al abrirse el producto",
+    "financiero_gfi.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                           "pagina lo carga como fuente directa (flujos.html usa los "
+                           "flujos-*.json precomputados); su procedencia se nombra en "
+                           "flujos-anexo-fuentes.html al abrirse el producto",
+    "migrantes_r4v.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                          "pagina lo carga como fuente directa (flujos.html usa los "
+                          "flujos-*.json precomputados); su procedencia se nombra en "
+                          "flujos-anexo-fuentes.html al abrirse el producto",
+    "migrantes_undesa.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                             "pagina lo carga como fuente directa (flujos.html usa los "
+                             "flujos-*.json precomputados); su procedencia se nombra en "
+                             "flujos-anexo-fuentes.html al abrirse el producto",
+    "minerales_comercio.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                               "pagina lo carga como fuente directa (flujos.html usa los "
+                               "flujos-*.json precomputados); su procedencia se nombra en "
+                               "flujos-anexo-fuentes.html al abrirse el producto",
+    "secop_colombia.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                           "pagina lo carga como fuente directa (flujos.html usa los "
+                           "flujos-*.json precomputados); su procedencia se nombra en "
+                           "flujos-anexo-fuentes.html al abrirse el producto",
+    "trata_unodc.json": "insumo crudo del producto Corredores de Flujos: ninguna "
+                        "pagina lo carga como fuente directa (flujos.html usa los "
+                        "flujos-*.json precomputados); su procedencia se nombra en "
+                        "flujos-anexo-fuentes.html al abrirse el producto",
 }
 
 

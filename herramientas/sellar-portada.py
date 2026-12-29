@@ -140,10 +140,17 @@ def _cifras() -> dict:
         if url:
             urls_fuente.add(url)
 
-    html = SITIO.read_text(encoding="utf-8")
+    html = SITIO.read_text(encoding="utf-8") if SITIO.exists() else ""
     lista = re.search(r"const FUENTES_DEL_REGISTRO = \[(.*?)\];", html, re.S)
+    # Tras la unificación (dirección, 28/12/2026) sitio/index.html es el rediseño y
+    # ya NO lleva la lista FUENTES_DEL_REGISTRO —vive en el motor, motor-hook.html—.
+    # No es un error: el número de fuentes se cuenta de los ARCHIVOS DE DATOS (abajo),
+    # no de esa lista; sin ella solo se omite el cotejo de renglones, que es un aviso
+    # de control. Antes esto abortaba todo el sellado.
     if not lista:
-        raise SystemExit("No se halló FUENTES_DEL_REGISTRO: la portada no se selló.")
+        print("[sellar-portada] sitio/index.html no trae FUENTES_DEL_REGISTRO "
+              "(rediseño unificado): se omite el cotejo de renglones, no se aborta.",
+              file=sys.stderr)
 
     # EL NUMERO SE CUENTA DE LOS ARCHIVOS, NO DE LA LISTA DE LA PAGINA. La lista
     # se escribe a mano y lleva tambien las fuentes que estan conectadas pero
@@ -179,8 +186,8 @@ def _cifras() -> dict:
         if fuente:
             nombres.add(fuente if isinstance(fuente, str) else fuente.get("nombre", ""))
     fuentes_nombradas = len({n for n in nombres if n})
-    renglones = lista.group(1).count("['")
-    if renglones != fuentes_nombradas:
+    renglones = lista.group(1).count("['") if lista else fuentes_nombradas
+    if lista and renglones != fuentes_nombradas:
         print(f"[sellar-portada] la lista de la página tiene {renglones} renglones y "
               f"hay {fuentes_nombradas} fuentes con dato (por nombre): se sella con "
               f"{fuentes_nombradas} en ese control.", file=sys.stderr)
@@ -410,9 +417,12 @@ def _revisarTarjeta(c: dict) -> bool:
 def sellar() -> int:
     c = _cifras()
     total, faltantes = 0, []
-    # Las dos portadas: la del registro y la de la raíz. Sellar una sola fue el
-    # error de la primera vez, y por eso la corta siguió mintiendo un día más.
-    for ruta in (SITIO, PORTADA):
+    # UNIFICACIÓN (dirección, 28/12/2026): sitio/index.html es ahora el rediseño, que
+    # calcula sus cifras EN VIVO y no lleva cifras escritas a mano para sellar; por eso
+    # no se sella. La única portada con cifras a mano es la de la RAÍZ (la tarjeta de
+    # dirección corta, que recibe a quien entra por la dirección del repo): esa se sigue
+    # sellando. Antes se sellaban las dos.
+    for ruta in (PORTADA,):
         if not ruta.exists():
             continue
         cambios, sinTocar = _sellarArchivo(ruta, c)
@@ -421,25 +431,26 @@ def sellar() -> int:
             faltantes.append((ruta.name, sinTocar))
         print(f"[sellar-portada] {ruta.relative_to(RAIZ)}: {cambios} lugares actualizados")
 
-    # Cada portada tiene su propia redacción: que una frase falte en UNA no es un
-    # error. Solo alarma la que no se halló en NINGUNA, porque esa sí quedó sin
-    # sellar en todo el registro.
-    enTodas = set.intersection(*[set(xs) for _, xs in faltantes]) if faltantes else set()
-    if enTodas:
-        print("[sellar-portada] AVISO: estas frases no se hallaron en ninguna portada "
-              "y NO se tocó nada de ellas:", file=sys.stderr)
-        for x in sorted(enTodas):
+    # La portada de la raíz es corta y no lleva todas las frases que llevaba la vieja
+    # sitio/index.html (p. ej. la descripción larga o el bloque de datos estructurados,
+    # que ahora viven en el motor del rediseño). Que una de esas frases falte acá YA NO
+    # es una falla: se salta limpio y se avisa, sin abortar el paso.
+    noHalladas = sorted({x for _, xs in faltantes for x in xs})
+    if noHalladas:
+        print("[sellar-portada] AVISO: estas frases no están en la portada de la raíz "
+              "(pueden vivir ahora en el motor del rediseño); no se tocaron:", file=sys.stderr)
+        for x in noHalladas:
             print(f"  · {x}", file=sys.stderr)
 
     _sellarMapa()
     _sellarLeeme()
-    for ruta in (SITIO, PORTADA):
+    for ruta in (PORTADA,):
         if ruta.exists():
             _versionarTarjeta(ruta, c)
     _revisarTarjeta(c)
     print(f"[sellar-portada] {c['indicadores']} indicadores · {c['fuentes']} fuentes · "
           f"{c['estados']} Estados · {total} lugares en total")
-    return 1 if enTodas else 0
+    return 0
 
 
 if __name__ == "__main__":

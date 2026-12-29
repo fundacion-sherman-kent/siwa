@@ -71,7 +71,9 @@ PUBLICO = RAIZ / "datos" / "publico"
 FRESCURA = PUBLICO / "frescura.json"
 RELOJ = PUBLICO / "reloj-actualidad.json"
 MEMORIA = RAIZ / "fuentes" / "fuentes-intentadas.json"
-SITIO = RAIZ / "sitio" / "index.html"
+# Unificación (28/12/2026): el `tarjetasBanco([...])` que esta herramienta lee vive ahora
+# en sitio/motor-hook.html (el motor); sitio/index.html pasó a ser el rediseño.
+SITIO = RAIZ / "sitio" / "motor-hook.html"
 SALIDA = PUBLICO / "propuestas-frescura.json"
 
 # Sólo se clasifican los que ya salieron de "al día" en el propio termómetro:

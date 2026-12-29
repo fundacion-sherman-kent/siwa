@@ -867,7 +867,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           # La regla de .gitattributes necesita que el controlador exista.
           git config merge.ours.driver true
-          git add datos/ sitio/index.html sitio/pais sitio/zona sitio/marca/siwa-compartir.png sitio/marca/siwa-compartir.json sitio/marca/tarjetas/ index.html sitemap.xml novedades.xml novedades/ README.md
+          git add datos/ sitio/index.html sitio/motor.html sitio/motor-hook.html sitio/pais sitio/zona sitio/marca/siwa-compartir.png sitio/marca/siwa-compartir.json sitio/marca/tarjetas/ index.html sitemap.xml novedades.xml novedades/ README.md
           git diff --staged --quiet || git commit -m "Recolección $(date -u +'%Y-%m-%d %H:%M UTC')"
           # Si alguien subio algo mientras corria la recoleccion, se trae y se
           # reintenta en lugar de fallar. Los datos se resuelven solos por la

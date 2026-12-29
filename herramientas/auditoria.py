@@ -55,7 +55,9 @@ from datetime import datetime, timezone
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PUBLICO = RAIZ / "datos" / "publico"
 SALIDA = PUBLICO / "auditoria.json"
-PAGINA = RAIZ / "sitio" / "index.html"
+# Tras la unificación (28/12/2026) sitio/index.html es el rediseño; el motor (lo que
+# la pantalla pide, calcula y lista) vive en sitio/motor-hook.html. Este control lee ahí.
+PAGINA = RAIZ / "sitio" / "motor-hook.html"
 
 sys.path.insert(0, str(RAIZ / "colectores"))
 import comun  # noqa: E402

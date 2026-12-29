@@ -269,7 +269,9 @@ A_MEDIDA = re.compile(r"\{clave:'([a-z_0-9]+)'[^}]*?archivo:'([a-z_0-9/-]+)'")
 
 def materias_a_medida() -> dict:
     """{clave: nombre de archivo} de las materias que no salen de un catálogo."""
-    pagina = RAIZ / "sitio" / "index.html"
+    # Unificación (28/12/2026): el motor vive en sitio/motor-hook.html; sitio/index.html
+    # pasó a ser el rediseño. Este control lee el motor.
+    pagina = RAIZ / "sitio" / "motor-hook.html"
     if not pagina.exists():
         return {}
     return {c: a + ".json" for c, a in A_MEDIDA.findall(pagina.read_text(encoding="utf-8"))}
