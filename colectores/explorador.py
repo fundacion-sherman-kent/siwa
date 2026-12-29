@@ -118,9 +118,13 @@ PUERTAS = {
     "TTO": ["cso.gov.tt"],
 }
 
-# Argentina abre y responde CKAN. Si el explorador no lo encuentra, el que fallo
-# es el explorador, no el mundo.
-CONTROL = "ARG"
+# Varios portales oficiales grandes que abren y responden catálogo por máquina.
+# El explorador se da por sano si abre AL MENOS UNO: así una sola puerta que
+# bloquee la IP del runner —muchos sitios de gobierno bloquean las IP de la
+# nube— no hace concluir que el roto es el explorador. Solo si NINGUNO de varios
+# portales independientes abre, el que falló es el explorador (o su red), no el
+# mundo. Elegidos por abrir de forma estable, en cuatro países distintos.
+CONTROLES = ("ARG", "MEX", "COL", "CHL")
 
 
 def _un_intento(iso: str, dominio: str, dialecto: str, url: str) -> dict:
@@ -194,13 +198,14 @@ def recolectar():
         toques = list(ejecutor.map(_probar, faenas))
 
     # SE PRUEBA EL EXPLORADOR ANTES DE CREERLE UN VACIO A NADIE.
-    abreControl = any(t["resultado"] == "abre" for t in toques if t["iso"] == CONTROL)
+    abreControl = any(t["resultado"] == "abre" for t in toques if t["iso"] in CONTROLES)
     if not abreControl:
         raise RuntimeError(
-            f"La prueba del explorador falló: {CONTROL} —que publica un catálogo abierto y "
-            "responde— no abrió en ninguna de las puertas probadas. El que falló es el "
-            "explorador, no el mundo. No se publica un mapa de puertas cerradas que en "
-            "realidad son un error propio.")
+            "La prueba del explorador falló: ninguno de los portales testigo ("
+            + ", ".join(CONTROLES) + ") —que publican catálogo abierto y responden— abrió "
+            "en esta corrida. Con varios portales independientes caídos a la vez, el que "
+            "falló es el explorador o su red, no el mundo. No se publica un mapa de puertas "
+            "cerradas que en realidad son un error propio.")
 
     porIso: dict = {}
     for t in toques:
@@ -267,9 +272,10 @@ def recolectar():
         "segundo no es ausencia del Estado sino falla de transporte, se reintenta una vez y, "
         "si persiste, se declara aparte y NO alimenta el Índice de Opacidad: una caída de red "
         "no se publica como opacidad.",
-        f"ANTES DE CREER UN VACÍO SE PRUEBA EL EXPLORADOR contra {CONTROL}, que publica "
-        "catálogo abierto. Si ese no abre, la corrida se detiene entera en lugar de "
-        "publicar un mapa de puertas cerradas que en realidad son un error propio.",
+        "ANTES DE CREER UN VACÍO SE PRUEBA EL EXPLORADOR contra varios portales testigo ("
+        + ", ".join(CONTROLES) + "), que publican catálogo abierto. Si no abre ninguno, el "
+        "colector se detiene en lugar de publicar un mapa de puertas cerradas que en "
+        "realidad son un error propio.",
         "La cantidad de conjuntos es la que declara el portal, no un recuento propio, y "
         "no dice nada sobre su calidad ni su actualidad: un portal con diez mil conjuntos "
         "viejos no publica más que uno con cien al día.",
