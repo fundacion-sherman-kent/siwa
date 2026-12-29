@@ -85,6 +85,18 @@ async function main() {
   }
   // sello de cuando se horneo, para poder auditarlo
   D._horneado = new Date().toISOString();
+
+  // El titular publico de SIWA es el total del REGISTRO completo (los 103
+  // conjuntos): indice.json -> cuantos_portada = 33 Estados, 269 indicadores, 92
+  // fuentes. Es distinto del panel que arma esta portada (218 temas, 35 fuentes,
+  // los que se comparan pais por pais). Se incrusta aca para que el contador de
+  // la home muestre el mismo numero que la tarjeta de compartir y la web, sin un
+  // fetch extra al abrir. indice-datos.py ya escribio indice.json antes en el robot.
+  try {
+    const idx = JSON.parse(await readFile(path.join(RAIZ, 'datos', 'publico', 'indice.json'), 'utf-8'));
+    if (idx && idx.cuantos_portada) D.totales = idx.cuantos_portada;
+  } catch { /* sin indice.json: el contador cae solo al conteo del panel */ }
+
   await writeFile(SALIDA, JSON.stringify(D), 'utf-8');
   const kb = Math.round(Buffer.byteLength(JSON.stringify(D)) / 1024);
   console.log(`[hornear] portada.json listo: ${D.temas.length} temas, ${(D.prov||[]).length} tablas, ${(D.paises||[]).length} paises, ${kb} KB, en ${((Date.now()-t0)/1000).toFixed(1)} s`);

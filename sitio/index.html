@@ -1202,6 +1202,13 @@ const faltan=i=>T222.filter(t=>t.v[i]===undefined).length;
 const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SIGNO='<svg class="signo" viewBox="0 0 100 100" aria-hidden="true"><path d="M9 91 L58 42" stroke="#FB6500" stroke-width="22" fill="none"/><path d="M26 9 L93 7 L91 74 Z" fill="#FB6500"/></svg>';
 const FUENTES_=[...new Set(T.map(t=>t.f).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+// El contador titular muestra el total del REGISTRO completo (lo hornea
+// hornear-portada.mjs desde indice.json -> cuantos_portada: 33 Estados, 269
+// indicadores, 92 fuentes), el mismo numero que la tarjeta de compartir y la
+// web. NTEMAS y FUENTES_ siguen contando el PANEL comparativo (218 temas, 35
+// fuentes), un subconjunto, y se usan para describir el panel mas abajo. Si por
+// lo que sea no viajara el total (camino del motor en vivo), cae al panel.
+const TOT=(D.totales&&D.totales.indicadores)?D.totales:{estados:33,indicadores:NTEMAS,fuentes:FUENTES_.length};
 let giro=null;
 
 function ir(vista,cambios={}){Object.assign(E,cambios,{vista});pintar();scrollTo({top:0})}
@@ -1232,9 +1239,9 @@ V.siwa.inicio=m=>{
   <div>
    <p class="sobre">SIWA · Registro de situación de América Latina y el Caribe</p>
    <h1>¿Cómo está <span style="color:#FB6500">su <span style="white-space:nowrap">país?${SIGNO}</span></span></h1>
-   <p class="bajada">Reunimos ${NTEMAS} temas sobre los 33 países. La máquina recolecta y ordena. La máquina nunca concluye.</p>
+   <p class="bajada">Comparamos ${NTEMAS} temas sobre los 33 países. La máquina recolecta y ordena. La máquina nunca concluye.</p>
    <div class="buscaH"><input type="search" id="hq" placeholder="Escriba un país o un tema" aria-label="Buscar un país o un tema" autocomplete="off"><div id="hr" class="resultados" hidden></div></div>
-   <div class="cifras"><span><b data-n="33">33</b>países</span><span><b data-n="${NTEMAS}">${NTEMAS}</b>temas</span><span><b data-n="${FUENTES_.length}">${FUENTES_.length}</b>fuentes</span><span><b data-n="${D.prov.length}">${D.prov.length}</b>tablas por provincia</span></div>
+   <div class="cifras"><span><b data-n="33">33</b>países</span><span><b data-n="${TOT.indicadores}">${TOT.indicadores}</b>indicadores</span><span><b data-n="${TOT.fuentes}">${TOT.fuentes}</b>fuentes</span><span><b data-n="${D.prov.length}">${D.prov.length}</b>tablas por provincia</span></div>
   </div>
   <figure class="mapaH"><figcaption><b id="hmT"></b><span id="hmQ">Toque un país para ver su ficha</span></figcaption><svg id="hm" role="img" aria-label="Mapa de América Latina y el Caribe que recorre varios temas"></svg>
    <div class="pieH"><span id="hmR"></span><button id="hmP" class="suelto">Pausar</button></div></figure>
@@ -1248,7 +1255,7 @@ V.siwa.inicio=m=>{
  <p class="nota">Temas sin dato, de los ${T222.length} de los cinco ejes. Incluye temas que en algún país no corresponden, como los militares donde no hay fuerzas armadas. Toque un país.</p>
  <div class="caja huecos">${orden.map(p=>`<button data-p="${p.i}" data-g="${esc(p.n+': '+faltan(p.i)+' temas sin dato')}"><i style="height:${faltan(p.i)/mx*150}px;--w:${faltan(p.i)/mx*100}%"></i><span>${p.i}</span><em>${faltan(p.i)}</em></button>`).join('')}</div>
  <h2>De dónde sale cada dato</h2>
- <div class="caja"><p>${FUENTES_.length} fuentes públicas. Cada tema muestra la suya, con su calificación y la fecha en que la leímos.</p><details><summary>Ver las fuentes</summary><ul class="fuentesL">${FUENTES_.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details></div>`;
+ <div class="caja"><p>Las ${FUENTES_.length} fuentes de estos temas. Cada tema muestra la suya, con su calificación y la fecha en que la leímos.</p><details><summary>Ver las fuentes</summary><ul class="fuentesL">${FUENTES_.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></details></div>`;
  m.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
  m.querySelectorAll('[data-ejeh]').forEach(b=>b.onclick=()=>ir('ficha',{eje:b.dataset.ejeh}));
  m.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>verPais(b.dataset.p));

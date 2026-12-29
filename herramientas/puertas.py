@@ -443,13 +443,18 @@ def construir():
         direcciones.append(ruta)
 
     # ── El mapa del sitio, con las cuarenta ──────────────────────────────────
-    urls = ["sitio/index.html", "index.html", "datos/"] + direcciones
+    # Una sola dirección canónica para la entrada: /sitio/ (la forma limpia, la
+    # misma que declara el canonical de sitio/index.html). NO se lista la raíz
+    # (index.html): es solo una redirección a /sitio/, y listarla —junto con
+    # /sitio/index.html— hacía que Google viera dos URLs que compiten por la misma
+    # página y se quedara con la raíz. Tampoco /sitio/index.html: duplica /sitio/.
+    urls = ["sitio/", "datos/"] + direcciones
     mapa = ['<?xml version="1.0" encoding="UTF-8"?>',
             "<!--", "  Mapa del sitio de SIWA. Se GENERA con herramientas/puertas.py:",
             "  escribirlo a mano lo deja viejo, y ya pasó una vez.", "-->",
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        pri = "1.0" if u.startswith("sitio/index") else ("0.8" if "/zona/" in u else "0.7")
+        pri = "1.0" if u == "sitio/" else ("0.8" if "/zona/" in u else "0.7")
         mapa += ["  <url>", f"    <loc>{BASE}/{u}</loc>",
                  f"    <lastmod>{cuando}</lastmod>",
                  "    <changefreq>daily</changefreq>",
