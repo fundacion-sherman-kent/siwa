@@ -81,8 +81,13 @@ MEDIDAS = [
 ]
 
 
-def pedir(codigo: str, isos: str) -> list:
-    url = (f"{BASE}?indicator={codigo}&geoUnit={isos}&start={DESDE}&format=json")
+def pedir(codigo: str) -> list:
+    # La API nueva del UIS ya NO acepta en geoUnit una lista de países separada
+    # por comas: a «geoUnit=ARG,BRA,…» responde 200 con cero registros, y así
+    # estuvo 48 días en blanco. A un solo país (geoUnit=ARG) contesta bien, y sin
+    # geoUnit contesta TODOS. Se pide el indicador para todos y se filtra al
+    # padrón en series(): una consulta por medida, no una lista que ya no entiende.
+    url = f"{BASE}?indicator={codigo}&start={DESDE}&format=json"
     peticion = urllib.request.Request(
         url, headers={"User-Agent": comun.AGENTE, "Accept": "application/json"})
     with urllib.request.urlopen(peticion, timeout=180) as respuesta:
@@ -139,14 +144,12 @@ def _dias_del_ultimo() -> int | None:
 
 def construir() -> Path:
     padron = geo.padron()
-    isos = sorted(p["iso"] for p in padron)
-    del_padron = set(isos)
-    pedido = ",".join(isos)
+    del_padron = {p["iso"] for p in padron}
 
     datos, caidos = {}, []
     for m in MEDIDAS:
         try:
-            datos[m["clave"]] = series(pedir(m["codigo"], pedido), del_padron)
+            datos[m["clave"]] = series(pedir(m["codigo"]), del_padron)
         except Exception as error:  # noqa: BLE001 — la medida caída se declara
             caidos.append(f"{m['rotulo']}: {type(error).__name__}")
             datos[m["clave"]] = {}
