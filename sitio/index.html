@@ -605,7 +605,8 @@ main>h2{font-size:clamp(24px,3vw,38px);margin-top:54px}
 </style>
 </head>
 <body>
-<iframe id="motor" src="motor-hook.html" title="motor de datos" aria-hidden="true" style="position:absolute;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0"></iframe>
+<!-- El motor NO se carga de entrada: solo si hace falta (respaldo o al hornear). data-src en vez de src. -->
+<iframe id="motor" data-src="motor-hook.html" title="motor de datos" aria-hidden="true" style="position:absolute;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0"></iframe>
 <div class="seleccion" id="seleccion"><span class="etq">Comparar</span><div id="chips" class="chips"></div><select id="agregar" aria-label="Agregar un país o una zona"></select><button id="copiar" class="suelto">Copiar enlace</button></div>
 <nav class="tareas" id="tareas" aria-label="Qué quiere saber"></nav>
 <p class="completo" id="completo"></p>
@@ -2251,9 +2252,11 @@ function extraer(S){
 }
 async function extraerDelMotor(){
   const ifr=document.getElementById('motor');
+  // El motor se carga recien aca (solo en respaldo o al hornear): se enciende su src diferido.
+  if(ifr && !ifr.getAttribute('src') && ifr.dataset && ifr.dataset.src){ ifr.src=ifr.dataset.src; }
   // No se espera el evento 'load' (puede haber disparado antes de escuchar): se sondea __S directo.
   const t0=Date.now(); let last=-1, estable=0, datos=null;
-  while(Date.now()-t0<35000){
+  while(Date.now()-t0<60000){
     await sleep(900);
     const S=ifr.contentWindow&&ifr.contentWindow.__S; if(!S) continue;
     try{ datos=extraer(S); }catch(e){ continue; }
@@ -2348,14 +2351,27 @@ async function construirD(){
 }
 
 (async function(){
+  const inyectar=()=>{const s=document.createElement('script');s.textContent=document.getElementById('bundle').textContent;document.body.appendChild(s);const ifr=document.getElementById('motor');if(ifr)ifr.style.display='none';};
+  const forzarMotor=new URLSearchParams(location.search).has('hornear');
+  // 1) Camino rapido: lee el calculo ya horneado por el robot. Un solo archivo, aparece al instante.
+  //    Es el mismo D que arma el motor; el robot lo regenera en cada pasada (sigue siendo dato en vivo).
+  if(!forzarMotor){
+    try{
+      const snap=await fetch(RUTA+'portada.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null);
+      if(snap&&Array.isArray(snap.temas)&&snap.temas.length){
+        window.D=snap;
+        console.log('[SIWA] portada desde el archivo horneado:',snap.temas.length,'temas ('+(snap._horneado||'sin sello')+')');
+        inyectar();
+        return;
+      }
+    }catch(e){ console.warn('[SIWA] no se pudo leer portada.json; se usa el motor en vivo:', e&&e.message||e); }
+  }
+  // 2) Respaldo: si no hay archivo horneado (o se fuerza al hornear), calcula en vivo con el motor.
   try{
     console.log('[SIWA-vivo] armando D desde el dato en vivo…');
     window.D = await construirD();
     console.log('[SIWA-vivo] D listo:', window.D.temas.length, 'temas,', window.D.prov.length, 'tablas');
-    const s=document.createElement('script');
-    s.textContent=document.getElementById('bundle').textContent;
-    document.body.appendChild(s);
-    const ifr=document.getElementById('motor'); if(ifr) ifr.style.display='none';
+    inyectar();
   }catch(e){
     console.error(e);
     const v=document.getElementById('vista');

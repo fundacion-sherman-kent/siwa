@@ -860,6 +860,26 @@ jobs:
                     else f"[a salvo] NO se pudo restaurar {a} (no estaba publicado); queda y el rojo avisa")
           PY
 
+      # El calculo que hoy hace el navegador de CADA visitante (bajar y procesar
+      # ~153 archivos, ~30 s) se hace aca UNA vez y se deja listo en un archivo.
+      # Asi la portada abre en ~1 s en vez de esperar al motor. Si esto falla,
+      # no se rompe nada: la portada cae al motor en vivo (lo de antes) y la
+      # corrida siguiente lo reintenta.
+      - name: Cache del navegador de Playwright
+        if: always()
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-1.49.1
+
+      - name: Hornear la portada (dejar el calculo listo para abrir al instante)
+        if: always()
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node herramientas/hornear-portada.mjs
+
       - name: Guardar lo recolectado
         if: always()
         run: |
