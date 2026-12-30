@@ -2,7 +2,7 @@
   "procedencia": {
     "colector": "sismos",
     "capa": "publico",
-    "obtenido_en": "2026-12-30T22:04:42+00:00",
+    "obtenido_en": "2026-12-30T23:19:56+00:00",
     "fuente": {
       "nombre": "Servicio Geológico de los Estados Unidos (USGS) — catálogo de sismos, servicio FDSN",
       "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
@@ -15,7 +15,7 @@
     },
     "vacios_declarados": [
       "**Esto no mide riesgo ni daño: mide energía liberada.** Un sismo de magnitud 6 a diez kilómetros bajo una ciudad hace más daño que uno de 7 a doscientos kilómetros mar adentro. **Contar sismos no ordena Estados por peligro**, y esta capa no entra a ningún índice compuesto.",
-      "**157 de los 340 sismos de la ventana ocurrieron en el mar** y no se asignan a ningún Estado. No se descartan: en esta región la fosa está mar adentro y **ahí ocurren los más grandes**, que son además los que pueden generar tsunami. Descartarlos habría borrado lo más importante.",
+      "**157 de los 341 sismos de la ventana ocurrieron en el mar** y no se asignan a ningún Estado. No se descartan: en esta región la fosa está mar adentro y **ahí ocurren los más grandes**, que son además los que pueden generar tsunami. Descartarlos habría borrado lo más importante.",
       "La ventana es de 90 días y el umbral, magnitud 4.5. Por debajo de ese umbral hay muchísimos más sismos, casi todos sin consecuencia; por encima, el catálogo es prácticamente completo. **Cambiar el umbral cambia todos los recuentos**, de modo que no se los compare con los de otra fuente sin verificar qué umbral usa.",
       "**La asignación a un Estado es por el epicentro**, no por dónde se sintió. Un sismo con epicentro en un país se siente en los vecinos y aparece solo en la ficha del primero.",
       "**El catálogo se revisa.** Las magnitudes de las primeras horas se corrigen después: lo que se publica es la lectura del momento de la consulta, con su fecha, y no la versión definitiva del catálogo.",
@@ -103,7 +103,7 @@
       "iso": "MEX",
       "pais": "México",
       "bloque": "México y Centroamérica",
-      "sismos": 5,
+      "sismos": 6,
       "mayor_magnitud": 6.8,
       "mayor": {
         "magnitud": 6.8,
@@ -114,14 +114,22 @@
         "tsunami": true
       },
       "ultimo": {
-        "magnitud": 5.1,
-        "lugar": "5 km NE of San Andrés Paxtlán, Mexico",
-        "cuando": "2026-12-13T22:09:50+00:00",
-        "profundidad_km": 10.0,
-        "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u61z",
+        "magnitud": 4.5,
+        "lugar": "5 km N of Ahuehuepan, Mexico",
+        "cuando": "2026-12-30T20:41:46+00:00",
+        "profundidad_km": 72.831,
+        "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9fb",
         "tsunami": false
       },
       "recientes": [
+        {
+          "magnitud": 4.5,
+          "lugar": "5 km N of Ahuehuepan, Mexico",
+          "cuando": "2026-12-30T20:41:46+00:00",
+          "profundidad_km": 72.831,
+          "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9fb",
+          "tsunami": false
+        },
         {
           "magnitud": 5.1,
           "lugar": "5 km NE of San Andrés Paxtlán, Mexico",
@@ -152,14 +160,6 @@
           "cuando": "2026-10-27T12:01:10+00:00",
           "profundidad_km": 122.278,
           "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ttfx",
-          "tsunami": false
-        },
-        {
-          "magnitud": 4.8,
-          "lugar": "2 km NW of Acacoyagua, Mexico",
-          "cuando": "2026-10-16T11:39:46+00:00",
-          "profundidad_km": 116.937,
-          "enlace": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u2ph",
           "tsunami": false
         }
       ]
@@ -894,17 +894,17 @@
     "ventana_dias": 90,
     "desde": "2026-10-01",
     "magnitud_minima": 4.5,
-    "sismos": 340,
-    "en_tierra": 183,
+    "sismos": 341,
+    "en_tierra": 184,
     "mar_adentro": 157,
     "estados_con_sismo": 11,
     "estados_del_padron": 33,
     "por_magnitud": {
-      "6 o mayor": 8,
-      "4,5 a 4,9": 261,
-      "5 a 5,9": 71
+      "4,5 a 4,9": 262,
+      "5 a 5,9": 71,
+      "6 o mayor": 8
     },
-    "consultado": "2026-12-30T22:04:42+00:00"
+    "consultado": "2026-12-30T23:19:56+00:00"
   },
   "mar": {
     "cantidad": 157,
@@ -977,8 +977,8 @@
     "dice": "Sismos cuyo epicentro cae fuera de tierra firme. No se descartan: en esta región la fosa está mar adentro y ahí ocurren los más grandes."
   },
   "recuadro_comprobado": {
-    "mundo": 1956,
-    "recuadro": 340,
+    "mundo": 1957,
+    "recuadro": 341,
     "dice": "El recuadro se comprueba en cada corrida contra el recuento mundial: tiene que recortar y tiene que dar más que cero."
   }
 }
