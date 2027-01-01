@@ -2,7 +2,7 @@
   "procedencia": {
     "colector": "oficiales",
     "capa": "publico",
-    "obtenido_en": "2026-12-31T23:18:23+00:00",
+    "obtenido_en": "2027-01-01T14:41:03+00:00",
     "fuente": {
       "nombre": "Catálogos oficiales de datos abiertos de los Estados del padrón",
       "url": "https://siwa.fundacionkent.org/colectores/oficiales.json"
@@ -24,7 +24,7 @@
       "Que un Estado no figure no prueba que carezca de portal. De los que no figuran: Brasil exige clave gratuita con registro; Guatemala, Costa Rica, Bolivia y Ecuador interponen protección contra acceso automatizado, que no se esquiva por decisión de doctrina (límites.md) y se gestiona por vía oficial; Perú y Jamaica tienen portal cuya plataforma no se identificó. El resto no expuso dirección alguna.",
       "La búsqueda es por palabra en el título y la descripción del conjunto. Un conjunto rotulado con otro vocabulario no aparece, y uno que menciona la palabra al pasar aparece sin corresponder.",
       "El recuento es de conjuntos publicados, no de calidad ni de vigencia: un catálogo puede listar un conjunto abandonado hace años.",
-      "12 consultas fallaron en esta corrida: ARG/Violencia organizada: HTTPError; ARG/Delito registrado: HTTPError; ARG/Contratación pública: HTTPError; ARG/Integridad: HTTPError; ARG/Presupuesto: HTTPError; ARG/Migración y desplazamiento: HTTPError; PRY/Violencia organizada: no se pudo leer la lista de conjuntos; PRY/Delito registrado: no se pudo leer la lista de conjuntos; PRY/Contratación pública: no se pudo leer la lista de conjuntos; PRY/Integridad: no se pudo leer la lista de conjuntos; PRY/Presupuesto: no se pudo leer la lista de conjuntos; PRY/Migración y desplazamiento: no se pudo leer la lista de conjuntos."
+      "13 consultas fallaron en esta corrida: ARG/Violencia organizada: HTTPError; ARG/Delito registrado: HTTPError; ARG/Contratación pública: HTTPError; ARG/Integridad: HTTPError; ARG/Presupuesto: HTTPError; ARG/Migración y desplazamiento: HTTPError; COL/Delito registrado: TimeoutError; PRY/Violencia organizada: no se pudo leer la lista de conjuntos; PRY/Delito registrado: no se pudo leer la lista de conjuntos; PRY/Contratación pública: no se pudo leer la lista de conjuntos; PRY/Integridad: no se pudo leer la lista de conjuntos; PRY/Presupuesto: no se pudo leer la lista de conjuntos; PRY/Migración y desplazamiento: no se pudo leer la lista de conjuntos."
     ],
     "restriccion_de_uso": null,
     "cantidad": 9,
@@ -54,24 +54,24 @@
           "cantidad": 1080,
           "ejemplos": [
             {
-              "titulo": "PROCESOS CONTRATACION TAURAMENA",
-              "organismo": "TAURAMENA",
-              "enlace": "https://www.datos.gov.co/d/tp96-8dnw"
-            },
-            {
               "titulo": "Contratacion Emserchia E.S.P.",
               "organismo": "Emserchia",
               "enlace": "https://www.datos.gov.co/d/37hf-6yc2"
             },
             {
+              "titulo": "PROCESOS CONTRATACION TAURAMENA",
+              "organismo": "TAURAMENA",
+              "enlace": "https://www.datos.gov.co/d/tp96-8dnw"
+            },
+            {
+              "titulo": "SECOP II CONTRATACION ABIERTA",
+              "organismo": "Alcaldía Mayor de Cartagena",
+              "enlace": "https://www.datos.gov.co/d/432e-zwh4"
+            },
+            {
               "titulo": "Contratacion Alcaldía Chitaraque",
               "organismo": "Alcaldía de Chitaraque",
               "enlace": "https://www.datos.gov.co/d/sdd6-imf2"
-            },
-            {
-              "titulo": "CONTRATACION CEPITA",
-              "organismo": "ALCALDIA MUNICIPAL DE CEPITA",
-              "enlace": "https://www.datos.gov.co/d/pxqi-b2jh"
             }
           ]
         },
@@ -100,34 +100,6 @@
               "titulo": "PRESUPUESTO AIM-2020",
               "organismo": "AEROPUERTO INTERNACIONAL MATECAÑA",
               "enlace": "https://www.datos.gov.co/d/efrw-bijb"
-            }
-          ]
-        },
-        {
-          "materia": "Delito registrado",
-          "eje": "Seguridad",
-          "consulta": "delito",
-          "cantidad": 141,
-          "ejemplos": [
-            {
-              "titulo": "DELITOS SEXUALES",
-              "organismo": "Observatorio MDN",
-              "enlace": "https://www.datos.gov.co/d/bz43-8ahq"
-            },
-            {
-              "titulo": "DELITOS INFORMÁTICOS",
-              "organismo": "Observatorio MDN",
-              "enlace": "https://www.datos.gov.co/d/4v6r-wu98"
-            },
-            {
-              "titulo": "Reporte  Delitos sexuales Policía Nacional",
-              "organismo": "DIJIN",
-              "enlace": "https://www.datos.gov.co/d/fpe5-yrmw"
-            },
-            {
-              "titulo": "Delitos Informaticos V1",
-              "organismo": "Damicruz",
-              "enlace": "https://www.datos.gov.co/d/wxd8-ucns"
             }
           ]
         },
@@ -216,7 +188,7 @@
           ]
         }
       ],
-      "conjuntos_hallados": 1997
+      "conjuntos_hallados": 1856
     },
     {
       "iso": "PAN",
@@ -1141,7 +1113,7 @@
   "resumen": {
     "estados_con_portal": 9,
     "estados_del_padron": 33,
-    "conjuntos_hallados": 4552,
+    "conjuntos_hallados": 4411,
     "materias_consultadas": 6,
     "oficinas_que_responden": 24,
     "estados_con_alguna_fuente_oficial": 26
@@ -1252,8 +1224,8 @@
       "sigla": "INE",
       "organismo": "Instituto Nacional de Estadística",
       "url": "https://www.ine.gob.hn/",
-      "estado": "responde",
-      "codigo": 200
+      "estado": "cierra_a_maquinas",
+      "codigo": 403
     },
     {
       "iso": "MEX",
@@ -1391,8 +1363,8 @@
       "sigla": "DoS",
       "organismo": "Department of Statistics",
       "url": "https://www.stats.gov.kn/",
-      "estado": "sin_respuesta",
-      "detalle": "TimeoutError: The read operation timed out"
+      "estado": "responde",
+      "codigo": 200
     },
     {
       "iso": "LCA",
@@ -1417,15 +1389,15 @@
       "organismo": "Central Statistical Office",
       "url": "https://cso.gov.tt/",
       "estado": "responde",
-      "codigo": 202
+      "codigo": 200
     }
   ],
   "oficinas_por_estado": {
     "responde": 24,
-    "cierra_a_maquinas": 3,
+    "cierra_a_maquinas": 4,
     "certificado_invalido": 2,
     "verificacion_anti_robot": 1,
-    "sin_respuesta": 3
+    "sin_respuesta": 2
   },
   "sectoriales_verificados": [
     {
@@ -1607,14 +1579,14 @@
           "cantidad": 6,
           "ejemplos": [
             {
-              "titulo": "Índice de ataques violentos a población venezolana en Colombia",
-              "organismo": "iMMAP Inc.",
-              "enlace": "https://data.humdata.org/dataset/indice-de-ataques-violentos-a-poblacion-venezolana-en-colombia"
-            },
-            {
               "titulo": "Fichas Territoriales",
               "organismo": "iMMAP Inc.",
               "enlace": "https://data.humdata.org/dataset/fichas-territoriales"
+            },
+            {
+              "titulo": "Índice de ataques violentos a población venezolana en Colombia",
+              "organismo": "iMMAP Inc.",
+              "enlace": "https://data.humdata.org/dataset/indice-de-ataques-violentos-a-poblacion-venezolana-en-colombia"
             },
             {
               "titulo": "Resumen GEIH por rangos de edad 2019-2020",
