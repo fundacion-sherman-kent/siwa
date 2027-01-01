@@ -48,6 +48,12 @@
   ".gs-tope .gs-g{margin-left:auto;font-size:10.5px;color:#9fb2be;}" +
   ".gs-tope .gs-x{background:transparent;border:0;color:#9fb2be;font-size:20px;cursor:pointer;line-height:1;margin-left:6px;font-family:inherit;}" +
   ".gs-tope .gs-x:hover{color:#fff;}" +
+  ".gs-ia{display:flex;align-items:center;gap:8px;padding:8px 13px;border-bottom:1px solid #dfdbcf;" +
+    "background:#f6f4ee;font-size:11.5px;color:#40525d;}" +
+  ".gs-ia[hidden]{display:none;}.gs-ia span{flex:1;line-height:1.35;}" +
+  ".gs-ia button{background:#8C00E0;color:#fff;border:0;border-radius:999px;padding:5px 11px;font-size:11px;" +
+    "font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}" +
+  ".gs-ia button:hover{background:#7a00c4;}" +
   ".gs-hilo{flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;}" +
   ".gs-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.48;white-space:pre-wrap;}" +
   ".gs-msg.gs-bot{align-self:flex-start;background:#eef1ee;border:1px solid #dfdbcf;border-bottom-left-radius:5px;}" +
@@ -87,6 +93,8 @@
       '<div class="gs-tope"><span class="gs-p"></span><span class="gs-t">Guía SIWA</span>' +
         '<span class="gs-g">sin costo · sin IA paga</span>' +
         '<button class="gs-x" id="gs-x" aria-label="Cerrar">×</button></div>' +
+      '<div class="gs-ia" id="gs-ia" role="status" hidden><span id="gs-ia-txt"></span>' +
+        '<button id="gs-ia-btn" type="button"></button></div>' +
       '<div class="gs-hilo" id="gs-hilo"></div>' +
       '<div class="gs-barra"><input id="gs-entrada" autocomplete="off" placeholder="Escribí: corrupción en México">' +
         '<button id="gs-ir">Ir</button></div>' +
@@ -95,6 +103,40 @@
 
   /* ---------- motor ---------- */
   var DATOS = null, hilo, entrada, ctxPais = null, arrancado = false;
+
+  // Reconocedor común (guia-fusk.js → window.GuiaFUSKAprender): respaldo tolerante
+  // a errores de tipeo y a frases dichas de otra forma. SOLO se usa cuando el
+  // emparejador literal de arriba no encontró nada; elige el tema/país/herramienta
+  // /FAQ más parecido ENTRE lo que ya existe —nunca inventa— y se ofrece como
+  // sugerencia ("¿Quisiste decir…?") para que el usuario confirme. Si la pieza
+  // común no cargó, no pasa nada: la guía sigue andando con su buscador literal.
+  var reconocer = null, iaMotor = null;
+  // Ejemplos compartidos: el mapa {clave:[textos]} con el catálogo real, que usan
+  // por igual el reconocedor de reglas (GuiaFUSKAprender) y la IA propia
+  // (GuiaFUSKIA). Las claves —tema:/pais:/herr:/faq:— son las que después se
+  // resuelven contra DATOS para armar la tarjeta. Nunca hay nada inventado.
+  function construirEjemplos() {
+    var ej = {};
+    (DATOS.temas || []).forEach(function (t) {
+      ej["tema:" + t.slug] = [t.rotulo, (t.eje ? t.eje + " " + t.rotulo : t.rotulo)];
+    });
+    (DATOS.paises || []).forEach(function (p) { ej["pais:" + p.slug] = [p.rotulo]; });
+    (DATOS.herramientas || []).forEach(function (h) { ej["herr:" + h.archivo] = [h.rotulo]; });
+    (DATOS.faq || []).forEach(function (f, i) { ej["faq:" + i] = [f.q]; });
+    return ej;
+  }
+  function armarReconocedor() {
+    if (reconocer || !DATOS || typeof window.GuiaFUSKAprender !== "function") return;
+    try { reconocer = window.GuiaFUSKAprender(construirEjemplos()); } catch (e) { reconocer = null; }
+  }
+  // IA propia (GuiaFUSKIA, de guia-fusk.js): un modelo chico y libre que corre en
+  // el equipo del visitante. Entiende el pedido mejor que el reconocedor de reglas
+  // y ELIGE entre lo que ya existe —no redacta, no inventa—. Es opcional: baja
+  // ~165 MB la primera vez; si el equipo no puede, o la apagan, sigue el reconocedor.
+  function armarIA() {
+    if (iaMotor || !DATOS || typeof window.GuiaFUSKIA !== "function") return;
+    try { iaMotor = window.GuiaFUSKIA({ ejemplos: construirEjemplos() }); } catch (e) { iaMotor = null; }
+  }
 
   // Palabras de relleno del español: se descartan del cómputo de cobertura para
   // que la fracción se mida sobre las palabras que de verdad dicen algo. Si la
@@ -242,6 +284,97 @@
       { t: "Volver al inicio", fn: saludar }
     ]);
   }
+  /* ---------- franja de la IA propia (encender / apagar / aviso del peso) ---------- */
+  var franjaIA, franjaTxt, franjaBtn, bajandoIA = false;
+  function pintarIA(texto, boton) {
+    if (!franjaIA) return;
+    franjaIA.hidden = false; franjaTxt.textContent = texto;
+    franjaBtn.hidden = !boton; franjaBtn.textContent = boton || "";
+  }
+  function estadoIA() {
+    if (!iaMotor || !iaMotor.puede()) { if (franjaIA) franjaIA.hidden = true; return; }
+    if (iaMotor.lista()) return pintarIA("IA propia encendida: corre en tu equipo, sin costo.", "Apagar");
+    var a = iaMotor.antes();
+    if (a === "cargando" || a === "cargando2" || a === "fallo")
+      return pintarIA("La IA no terminó de cargar en este equipo. Sigue el buscador de siempre.", "Probar de nuevo");
+    pintarIA("IA propia: entiende mejor lo que escribís. Descarga única de unos 165 MB; conviene wifi.", "Encender");
+  }
+  function encenderIA() {
+    if (!iaMotor) return;
+    var primera = iaMotor.antes() !== "si";
+    var aviso = function (p) {
+      if (!bajandoIA) return;
+      pintarIA((primera
+        ? "Encendiendo la IA propia: descarga única de unos 165 MB. Con datos del teléfono, tocá Apagar."
+        : "Encendiendo la IA propia…") + (p ? " " + p + " %" : ""), "Apagar");
+    };
+    bajandoIA = true; aviso();
+    iaMotor.encender(aviso).then(
+      function () { bajandoIA = false; estadoIA(); },
+      function () { bajandoIA = false; pintarIA("No se pudo encender en este equipo. Sigue el buscador de siempre.", "Probar de nuevo"); });
+  }
+
+  /* ---------- respaldo cuando el buscador literal no encontró nada ---------- */
+  // Ofrece una sugerencia "¿Quisiste decir…?" para una clave del catálogo
+  // (tema:/pais:/herr:/faq:). Devuelve true si pudo armarla. La usan por igual la
+  // IA y el reconocedor de reglas: nunca inventan, solo eligen lo que ya existe.
+  function ofrecerSugerencia(k) {
+    if (!k) return false;
+    var corte = k.indexOf(":"), tipo = k.slice(0, corte), id = k.slice(corte + 1), it;
+    if (tipo === "tema" && (it = (DATOS.temas || []).filter(function (x) { return x.slug === id; })[0])) {
+      var dt = burbuja("gs-bot", "No lo encontré tal cual, pero ¿buscabas <b>" + it.rotulo + "</b>?");
+      dt.innerHTML += card("Tema · región", it.rotulo, uT(it.slug)); seguir(); return true;
+    }
+    if (tipo === "pais" && (it = (DATOS.paises || []).filter(function (x) { return x.slug === id; })[0])) {
+      burbuja("gs-bot", "No lo encontré tal cual, pero ¿buscabas <b>" + it.rotulo + "</b>?");
+      llevarPais(it); return true;
+    }
+    if (tipo === "herr" && (it = (DATOS.herramientas || []).filter(function (x) { return x.archivo === id; })[0])) {
+      var dh = burbuja("gs-bot", "No lo encontré tal cual, pero ¿buscabas esta herramienta?");
+      dh.innerHTML += card("Herramienta", it.rotulo, uH(it.archivo)); seguir(); return true;
+    }
+    if (tipo === "faq") { var f = (DATOS.faq || [])[+id]; if (f) { burbuja("gs-bot", f.r); seguir(); return true; } }
+    return false;
+  }
+  function noEncontre() {
+    burbuja("gs-bot", "No lo tengo con ese nombre —y prefiero no adivinar. Probá con un tema (homicidios, corrupción, agua potable…), un país, una provincia/departamento/estado, o una herramienta.");
+    chips([{ t: "Ver los temas", fn: saludar }, { t: "Herramientas", fn: mostrarHerr }]);
+  }
+  // Reconocedor de reglas (sin descarga). Umbral 0.25: calibrado sobre el catálogo
+  // real. Un error de tipeo de una sola palabra ("corupcion", "homicidos") puntúa
+  // ~0.29–0.30 y entra; la basura queda por debajo de ~0.19 y no se ofrece.
+  // Devuelve true si ofreció una sugerencia. No cae a "no encontré": eso lo decide
+  // respaldoFinal, para poder probar la IA después.
+  function respaldoReglas(texto) {
+    if (!reconocer) armarReconocedor();
+    if (reconocer) {
+      var sug = reconocer(texto);
+      if (sug && sug.k && sug.puntos >= 0.25 && ofrecerSugerencia(sug.k)) return true;
+    }
+    return false;
+  }
+  // Umbral de la IA, calibrado en vivo sobre el catálogo real (coseno del modelo
+  // e5-small). El modelo da puntajes altos incluso a pedidos FUERA de tema (p. ej.
+  // "receta de empanadas" ~0.88), así que el corte es alto: solo se ofrece lo muy
+  // parecido, y siempre como sugerencia "¿quisiste decir?", nunca como respuesta.
+  var UMBRAL_IA = 0.90;
+  // Respaldo cuando el buscador literal no encontró nada. 1) Reconocedor de reglas:
+  // confiable para errores de tipeo y pedidos que comparten palabras con el
+  // catálogo. 2) IA propia, si está encendida: entiende reformulaciones sin
+  // palabras en común ("cuánto gastan en el ejército" → gasto militar). 3) Si
+  // ninguno acierta con confianza, se admite que no está (nunca se adivina).
+  function respaldoFinal(texto) {
+    if (respaldoReglas(texto)) return;
+    if (iaMotor && iaMotor.lista()) {
+      iaMotor.ordenar(texto).then(function (orden) {
+        if (orden && orden.length && orden[0].puntos >= UMBRAL_IA && ofrecerSugerencia(orden[0].k)) return;
+        noEncontre();
+      }, function () { noEncontre(); });
+      return;
+    }
+    noEncontre();
+  }
+
   function responder(texto) {
     var q = norm(texto), qt = palabrasSignificativas(q);
     burbuja("gs-yo", texto);
@@ -285,14 +418,20 @@
     if (tP) { llevarPais(tP.it); return; }
     if (tH) { var d = burbuja("gs-bot", "Creo que buscás esta herramienta:");
       d.innerHTML += card("Herramienta", tH.it.rotulo, uH(tH.it.archivo)); seguir(); return; }
-    burbuja("gs-bot", "No lo tengo con ese nombre —y prefiero no adivinar. Probá con un tema (homicidios, corrupción, agua potable…), un país, una provincia/departamento/estado, o una herramienta.");
-    chips([{ t: "Ver los temas", fn: saludar }, { t: "Herramientas", fn: mostrarHerr }]);
+    // El buscador literal no encontró nada: pasa al respaldo (IA propia si está
+    // encendida; si no, reconocedor de reglas; y si tampoco, se admite que no está).
+    respaldoFinal(texto);
   }
 
   /* ---------- arranque ---------- */
   function abrir() {
     document.body.classList.add("gs-on");
     if (!arrancado && DATOS) { saludar(); arrancado = true; }
+    // La IA NO se enciende sola (decisión de la dirección): la franja muestra el
+    // ofrecimiento con el aviso del peso y el botón Encender, y solo baja el
+    // modelo cuando la persona lo toca. Si ya estaba encendida en esta sesión, la
+    // franja lo refleja; si la bajada está en curso, no se pisa.
+    if (!bajandoIA) estadoIA();
     if (entrada) entrada.focus();
   }
   function cerrar() { document.body.classList.remove("gs-on"); }
@@ -306,6 +445,13 @@
     };
     document.getElementById("gs-x").onclick = cerrar;
     document.getElementById("gs-globo").onclick = abrir;
+    franjaIA = document.getElementById("gs-ia");
+    franjaTxt = document.getElementById("gs-ia-txt");
+    franjaBtn = document.getElementById("gs-ia-btn");
+    franjaBtn.onclick = function () {
+      if (iaMotor && (iaMotor.lista() || bajandoIA)) { bajandoIA = false; iaMotor.apagar(); estadoIA(); }
+      else encenderIA();
+    };
     document.getElementById("gs-ir").onclick = function () {
       var v = entrada.value.trim(); if (v) { responder(v); entrada.value = ""; }
     };
@@ -313,6 +459,9 @@
     // Traer el catálogo. Si falla, la burbuja no aparece: mejor nada que algo roto.
     fetch(datosUrl, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
       DATOS = d;
+      armarReconocedor();
+      armarIA();
+      estadoIA();            // deja lista la franja de la IA si el equipo puede
     }).catch(function () {
       var l = document.getElementById("gs-lanzador"), g = document.getElementById("gs-globo");
       if (l) l.style.display = "none"; if (g) g.style.display = "none";

@@ -129,21 +129,37 @@
     });
   }
 
-  // Cargar la Guía SIWA (asistente de navegación) junto con la franja oficial:
-  // una burbuja abajo a la derecha, en toda página que lleve esta cabecera.
-  if (!window.__guiaSiwaCargada) {
-    window.__guiaSiwaCargada = true;
-    // Se carga con la versión del manifiesto (sin caché) para no servir una vieja.
-    var cargarGuia = function (v) {
-      var gs = document.createElement("script");
-      gs.src = base + "_comun/guia-siwa.js" + (v ? ("?v=" + v) : "");
-      gs.defer = true;
-      document.head.appendChild(gs);
+  // Piezas comunes, junto con la franja oficial, en toda página que lleve esta
+  // cabecera: el reconocedor común (guia-fusk.js), la Guía SIWA (guia-siwa.js, una
+  // burbuja abajo a la derecha que lo usa de respaldo) y los Avisos por correo
+  // (avisos-fusk.js, el botón "Recibir avisos" abajo a la izquierda y el "Seguir"
+  // de cada ficha). Se cargan con la versión del manifiesto (sin caché) para no
+  // servir una copia vieja. async=false conserva el ORDEN de los <script>
+  // inyectados, así GuiaFUSKAprender queda definido antes de que corra guia-siwa.js.
+  if (!window.__comunSiwaCargado) {
+    window.__comunSiwaCargado = true;
+    var cargarComun = function (m) {
+      m = m || {};
+      var pon = function (nombre, onload) {
+        var sc = document.createElement("script");
+        sc.src = base + "_comun/" + nombre + (m[nombre] ? ("?v=" + m[nombre]) : "");
+        sc.async = false;                 // conserva el orden entre los inyectados
+        if (onload) sc.onload = onload;
+        document.head.appendChild(sc);
+      };
+      pon("guia-fusk.js");                 // reconocedor común (antes que la guía)
+      pon("guia-siwa.js");                 // la guía de SIWA, que lo usa de respaldo
+      pon("avisos-fusk.js", function () {  // avisos por correo, en toda la plataforma
+        if (window.AvisosFUSK && !window.__avisosSiwa) {
+          window.__avisosSiwa = true;
+          window.AvisosFUSK({ plataforma: "siwa", nombre: "SIWA" });
+        }
+      });
     };
     fetch(base + "_comun/assets.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
-      .then(function (m) { cargarGuia(m && m["guia-siwa.js"]); })
-      .catch(function () { cargarGuia(); });
+      .then(cargarComun)
+      .catch(function () { cargarComun(null); });
   }
 
   if (document.body) montar();

@@ -25,7 +25,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 COMUN = RAIZ / "sitio" / "_comun"
 
 # Los archivos compartidos que conviene versionar (los que se iteran y se cachean).
-ARCHIVOS = ["guia-siwa.js", "guia-siwa.json", "cabecera-siwa.js"]
+# guia-fusk.js (reconocedor común) y avisos-fusk.js (avisos por correo) son piezas
+# comunes de las plataformas de la Fundación; se versionan igual que el resto.
+ARCHIVOS = ["guia-siwa.js", "guia-siwa.json", "cabecera-siwa.js",
+            "guia-fusk.js", "avisos-fusk.js"]
 
 
 def hash_corto(ruta: Path) -> str:

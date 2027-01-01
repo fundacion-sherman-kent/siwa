@@ -154,6 +154,10 @@ h2{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercas
 .ir{display:inline-block;margin:22px 0 0;background:var(--naranja);color:#fff;
   text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px}
 .ir:hover{background:#d95900}
+.seguir{display:inline-flex;align-items:center;gap:6px;margin:22px 10px 0 0;background:transparent;
+  color:var(--tinta-2);border:1px solid var(--filete);border-radius:999px;padding:11px 18px;
+  font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.seguir:hover{border-color:var(--naranja);color:var(--tinta)}
 .vecinos{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
 .vecinos a{font-size:13px;text-decoration:none;color:var(--tinta-2);
   border:1px solid var(--filete);padding:5px 11px;border-radius:999px}
@@ -371,6 +375,12 @@ def construir():
         cuerpo += ('<p class="bajada">Lo que este Estado publica de sí mismo, lo que no '
                    'publica, y las cifras comparables con las que entra al registro '
                    'regional. Cada una con su fuente y su fecha.</p>\n')
+        # Avisos por correo (pieza común avisos-fusk.js, que carga la cabecera): el
+        # visitante sigue este país y recibe un correo cuando algo cambia. El texto y
+        # el estado los pone la pieza; el botón no guarda nada hasta que esté instalado
+        # el complemento del sitio (no se publica antes, por orden de la dirección).
+        cuerpo += (f'<p><button type="button" class="seguir" data-seguir="pais:{s}" '
+                   f'data-rotulo="{esc(nombre)}">Seguir {esc(nombre)}</button></p>\n')
         if cifras:
             cuerpo += "<h2>Cifra por eje</h2>\n<div class=\"rejilla\">" + "".join(cifras) + "</div>\n"
         if hechos:
