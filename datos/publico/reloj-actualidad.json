@@ -1,33 +1,33 @@
 {
   "que_es": "Compara el período más nuevo que tiene SIWA con el que publica cada fuente hoy.",
   "controlado": {
-    "utc": "2026-12-31T23:19:54+00:00",
-    "buenos_aires": "31/12/2026 20:19:54"
+    "utc": "2027-01-01T14:43:35+00:00",
+    "buenos_aires": "01/01/2027 11:43:35"
   },
   "reloj": {
     "estado": "sincronizado",
-    "desfase_mediano_segundos": 0.7,
+    "desfase_mediano_segundos": 0.9,
     "tolerancia_segundos": 120,
     "lecturas": [
       {
         "servidor": "https://api.worldbank.org",
-        "desfase_segundos": 0.2
+        "desfase_segundos": 0.9
       },
       {
         "servidor": "https://ghoapi.azureedge.net",
-        "desfase_segundos": 0.4
+        "desfase_segundos": -2.6
       },
       {
         "servidor": "https://www.google.com",
-        "desfase_segundos": 0.7
+        "desfase_segundos": 0.9
       },
       {
         "servidor": "https://github.com",
-        "desfase_segundos": 7.7
+        "desfase_segundos": 1.0
       },
       {
         "servidor": "https://www.cloudflare.com",
-        "desfase_segundos": 0.7
+        "desfase_segundos": 0.2
       }
     ]
   },
@@ -182,7 +182,7 @@
       "estado": "al_dia",
       "anio_siwa": 2025,
       "anio_fuente": 2025,
-      "paises_al_dia": 17,
+      "paises_al_dia": 16,
       "paises_atrasados": [],
       "paises_con_dato_en_fuente_y_no_en_siwa": [
         {
@@ -204,6 +204,10 @@
         {
           "iso": "VCT",
           "fuente": 2002
+        },
+        {
+          "iso": "VEN",
+          "fuente": 2016
         }
       ]
     },
@@ -494,9 +498,14 @@
       "estado": "al_dia",
       "anio_siwa": 2024,
       "anio_fuente": 2024,
-      "paises_al_dia": 32,
+      "paises_al_dia": 31,
       "paises_atrasados": [],
-      "paises_con_dato_en_fuente_y_no_en_siwa": []
+      "paises_con_dato_en_fuente_y_no_en_siwa": [
+        {
+          "iso": "ARG",
+          "fuente": 2016
+        }
+      ]
     },
     {
       "clave": "personal_militar",
@@ -542,12 +551,16 @@
       "estado": "al_dia",
       "anio_siwa": 2025,
       "anio_fuente": 2025,
-      "paises_al_dia": 24,
+      "paises_al_dia": 23,
       "paises_atrasados": [],
       "paises_con_dato_en_fuente_y_no_en_siwa": [
         {
           "iso": "BOL",
           "fuente": 2007
+        },
+        {
+          "iso": "BRB",
+          "fuente": 2016
         }
       ]
     },
@@ -571,9 +584,13 @@
       "estado": "al_dia",
       "anio_siwa": 2025,
       "anio_fuente": 2025,
-      "paises_al_dia": 21,
+      "paises_al_dia": 20,
       "paises_atrasados": [],
       "paises_con_dato_en_fuente_y_no_en_siwa": [
+        {
+          "iso": "BRB",
+          "fuente": 2016
+        },
         {
           "iso": "GUY",
           "fuente": 1998
@@ -608,9 +625,13 @@
       "estado": "al_dia",
       "anio_siwa": 2025,
       "anio_fuente": 2025,
-      "paises_al_dia": 21,
+      "paises_al_dia": 19,
       "paises_atrasados": [],
       "paises_con_dato_en_fuente_y_no_en_siwa": [
+        {
+          "iso": "BRB",
+          "fuente": 2016
+        },
         {
           "iso": "HTI",
           "fuente": 2012
@@ -618,6 +639,10 @@
         {
           "iso": "LCA",
           "fuente": 2015
+        },
+        {
+          "iso": "NIC",
+          "fuente": 2016
         },
         {
           "iso": "VEN",
@@ -657,7 +682,7 @@
       "estado": "al_dia",
       "anio_siwa": 2025,
       "anio_fuente": 2025,
-      "paises_al_dia": 26,
+      "paises_al_dia": 24,
       "paises_atrasados": [],
       "paises_con_dato_en_fuente_y_no_en_siwa": [
         {
@@ -673,8 +698,16 @@
           "fuente": 2010
         },
         {
+          "iso": "HND",
+          "fuente": 2016
+        },
+        {
           "iso": "KNA",
           "fuente": 2010
+        },
+        {
+          "iso": "NIC",
+          "fuente": 2016
         },
         {
           "iso": "VEN",
@@ -1105,12 +1138,12 @@
     {
       "colector": "archivo",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "armas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "banco-mundial",
@@ -1120,167 +1153,167 @@
     {
       "colector": "bce_ecuador",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 2550.2
+      "horas_desde_la_ultima_corrida": 2565.6
     },
     {
       "colector": "bienes_culturales",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "brecha",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "bti",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "censo_subnacional",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "cepal",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "chile_ine_seguridad",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 2550.5
+      "horas_desde_la_ultima_corrida": 2565.9
     },
     {
       "colector": "ciber",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "cites",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "cobertura",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "comercio",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "conflictos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "consulta",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "contratacion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "contrataciones_abiertas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "copernicus",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "crimen_organizado",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "desastres",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "designados",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "desplazamiento",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "drogas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "eia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.6
     },
     {
       "colector": "especies_cites",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "estado_reciente",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.6
     },
     {
       "colector": "explorador",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "financiero_gfi",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "fmi_mensual",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.6
     },
     {
       "colector": "focos",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "fundacion",
-      "estado": "bloqueado",
-      "horas_desde_la_ultima_corrida": 0.5
+      "estado": "correcto",
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "gasto_publico",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "gti",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "ia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.4
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "ia_apps",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.6
     },
     {
       "colector": "indice_opacidad",
@@ -1290,22 +1323,22 @@
     {
       "colector": "inflacion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.6
     },
     {
       "colector": "influencia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.6
     },
     {
       "colector": "inform",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.5
     },
     {
       "colector": "infraestructura",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.5
     },
     {
       "colector": "memoria",
@@ -1315,17 +1348,17 @@
     {
       "colector": "migrantes_r4v",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "migrantes_undesa",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "minerales_comercio",
-      "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "estado": "error",
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "oficiales",
@@ -1335,17 +1368,17 @@
     {
       "colector": "oit",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "oms",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "oms_homicidios",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "onu-ods",
@@ -1355,102 +1388,102 @@
     {
       "colector": "opacidad",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "owd",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "pdh_guatemala_subnacional",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "percepcion_corrupcion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "pesca_gfw",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "pobreza",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "prensa_libre",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "radar",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.4
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "ransomware",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "reciente_oficial",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "recursos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.5
     },
     {
       "colector": "redes",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "regimen_politico",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "reliefweb",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.5
     },
     {
       "colector": "sanciones",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "sanciones_primarias",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.3
+      "horas_desde_la_ultima_corrida": 0.6
     },
     {
       "colector": "secop_colombia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.0
+      "horas_desde_la_ultima_corrida": 0.1
     },
     {
       "colector": "sipri",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 77.8
+      "horas_desde_la_ultima_corrida": 93.2
     },
     {
       "colector": "sipri_transferencias",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 32.3
+      "horas_desde_la_ultima_corrida": 47.6
     },
     {
       "colector": "sismos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.3
     },
     {
       "colector": "sondeo",
@@ -1460,129 +1493,129 @@
     {
       "colector": "subnacional",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "subnacional_acled",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_extorsion",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_incautacion_base_coca",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_incautacion_basuco",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_incautacion_cocaina",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_incautacion_insumos_liquidos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_incautacion_marihuana",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_secuestro",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_colombia_terrorismo",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_datos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.4
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "subnacional_focos",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_homicidios",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.5
+      "horas_desde_la_ultima_corrida": 23.9
     },
     {
       "colector": "subnacional_robos",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.3
+      "horas_desde_la_ultima_corrida": 23.7
     },
     {
       "colector": "subnacional_santafe",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_viales",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.1
+      "horas_desde_la_ultima_corrida": 23.5
     },
     {
       "colector": "subnacional_vigia",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 8.0
+      "horas_desde_la_ultima_corrida": 23.4
     },
     {
       "colector": "telegram",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.5
+      "horas_desde_la_ultima_corrida": 0.8
     },
     {
       "colector": "trata_personas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "trata_unodc",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.1
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "ucdp",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "unesco",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.2
+      "horas_desde_la_ultima_corrida": 0.4
     },
     {
       "colector": "unidades",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 0.4
+      "horas_desde_la_ultima_corrida": 0.7
     },
     {
       "colector": "unodc_armas",
       "estado": "correcto",
-      "horas_desde_la_ultima_corrida": 224.2
+      "horas_desde_la_ultima_corrida": 239.6
     },
     {
       "colector": "wjp",
       "estado": "error",
-      "horas_desde_la_ultima_corrida": 8.0
+      "horas_desde_la_ultima_corrida": 23.4
     }
   ],
   "errores": [],
-  "duracion_segundos": 13
+  "duracion_segundos": 196
 }
