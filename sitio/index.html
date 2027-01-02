@@ -8,11 +8,24 @@
      abre casi sin el instante de "Cargando". -->
 <script>window.__portada=fetch('../datos/publico/portada.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
 <title>SIWA — Reporte de situación de América Latina y el Caribe</title>
+<!-- Medición de visitas (Google Analytics 4), decidida por la dirección el 22/10/2026. El rediseño de diciembre la
+     había dejado afuera. Sólo cuenta en la dirección pública: una prueba local o un robot de la casa no es una visita. -->
+<script>
+(function(){
+  if(!/(^|\.)fundacionkent\.org$/.test(location.hostname)) return;
+  window.SIWA_GA = "G-L9ZDDH81GB"; window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', window.SIWA_GA, { anonymize_ip: true, linker: { domains: ['fundacionkent.org',
+    'siwa.fundacionkent.org', 'femonoe.fundacionkent.org', 'ysyry.fundacionkent.org'] } });
+  var s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-L9ZDDH81GB'; document.head.appendChild(s);
+})();
+</script>
 
 <!-- Lo que ven LinkedIn, X, WhatsApp, Telegram y los buscadores cuando alguien
      comparte el enlace. Direcciones ABSOLUTAS a propósito: las redes no
-     resuelven rutas relativas al leer la etiqueta. La medición de tráfico (GA4)
-     la dispara el motor que esta página carga, así que no se repite acá. -->
+     resuelven rutas relativas al leer la etiqueta. -->
 <meta name="description" content="Registro público y gratuito de América Latina y el Caribe: 269 indicadores sobre 33 Estados. Cada cifra con su fuente, su fecha y sus vacíos declarados.">
 <link rel="alternate" type="application/rss+xml" title="SIWA — lo que cambió" href="https://siwa.fundacionkent.org/novedades.xml">
 <link rel="canonical" href="https://siwa.fundacionkent.org/sitio/">
@@ -629,6 +642,40 @@ main>h2{font-size:clamp(24px,3vw,38px);margin-top:54px}
 <main id="vista" tabindex="-1"><div class="siwa-splash" role="status" aria-label="SIWA, reuniendo el registro de la región"><div class="siwa-splash-radar"><i></i><i></i><b></b></div><p class="siwa-splash-txt">Reuniendo el registro de la región…</p></div></main>
 <div id="globo" role="tooltip" hidden></div>
 <footer id="pie"></footer>
+<!-- CARTEL DE COOKIES, SOBRIO Y CON MEMORIA. La medición ya está activa (modelo de
+     consentimiento por uso, habitual en la región); este cartel INFORMA y enlaza al aviso.
+     Se recuerda la aceptación en el propio navegador —try/catch: si el almacenamiento está
+     bloqueado, no rompe, solo vuelve a mostrarse—. Sin colores nuevos: usa la paleta de la casa. -->
+<div id="aviso-cookies" role="dialog" aria-label="Aviso de cookies" style="display:none;
+     position:fixed; left:12px; right:12px; bottom:12px; z-index:9999; max-width:560px; margin:0 auto;
+     background:#00121E; color:#F4F2EC; border:1px solid #1d3346; border-radius:12px;
+     box-shadow:0 10px 30px rgba(0,0,0,.35); padding:14px 16px; font-size:13.5px; line-height:1.5;">
+  <div style="display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap;">
+    <div style="flex:1; min-width:220px;">
+      Medimos el tráfico con cookies de Google Analytics —con la IP anonimizada— para
+      entender cuánta gente usa el registro y mejorarlo. No guardamos datos que te identifiquen.
+      <a href="privacidad.html" style="color:#FB6500;">Cómo se mide y cómo desactivarlo</a>.
+    </div>
+    <button id="aviso-cookies-ok" type="button" style="align-self:center; background:#FB6500;
+       color:#fff; border:0; border-radius:8px; font-weight:700; font-size:13.5px;
+       padding:9px 18px; cursor:pointer;">Entendido</button>
+  </div>
+</div>
+<script>
+(function(){
+  var LLAVE = "siwa_cookies_ok";
+  var caja = document.getElementById("aviso-cookies");
+  if(!caja) return;
+  var aceptado = false;
+  try { aceptado = localStorage.getItem(LLAVE) === "1"; } catch(e) {}
+  if(!aceptado) caja.style.display = "block";
+  var b = document.getElementById("aviso-cookies-ok");
+  if(b) b.addEventListener("click", function(){
+    try { localStorage.setItem(LLAVE, "1"); } catch(e) {}
+    caja.style.display = "none";
+  });
+})();
+</script>
 <script>window.__guiaSiwaCargada=true;</script>
 <script src="_comun/cabecera-siwa.js"></script>
 <script type="text/plain" id="bundle">/* Motor de puntos en tres dimensiones, propio y sin dependencias (WebGL).
