@@ -10,7 +10,7 @@ registro pasó tres veces —una línea que desbordaba el teléfono, una barra d
 costado— y las tres se descubrieron porque la Dirección mandó una captura.
 
 Eso no escala. Este archivo abre la página en varios anchos, con los dos fondos
-y los tres niveles de lectura, y **falla si algo se sale**. Lo corre GitHub en
+y en todas sus vistas, y **falla si algo se sale**. Lo corre GitHub en
 cada cambio: el aviso llega antes de publicar, no después de que alguien lo vea
 en su teléfono.
 
@@ -50,7 +50,6 @@ DIRECCION = BASE.rstrip("/") + "/sitio/index.html"
 # portátil chico, 1440 el monitor. Entre medio no hay saltos que probar porque
 # la maqueta no tiene medidas mágicas: se acomoda sola.
 ANCHOS = [(360, 780), (390, 844), (768, 1024), (1024, 768), (1440, 900)]
-NIVELES = [1, 2, 3]
 
 MEDIDA = """
 () => {
@@ -118,16 +117,20 @@ MEDIDA = """
                      ? '.' + p.className.trim().split(' ').filter(Boolean).slice(0,2).join('.') : '')
                 : 'li')});
   });
-  // La ayuda tiene que verse en cualquier tamanio.
-  const ayuda = document.getElementById('abrir-ayuda');
+  // La Guia tiene que verse en cualquier tamanio.
+  const ayuda = document.getElementById('gs-lanzador');
   if(!ayuda || ayuda.getBoundingClientRect().height === 0)
-    malos.push({que:'el boton de ayuda no se ve', quien:'#abrir-ayuda'});
-  // La barra de arriba es fija: en telefono no puede comerse la pantalla.
-  const barra = document.querySelector('.topbar');
-  const alto = barra ? Math.round(barra.getBoundingClientRect().height) : 0;
+    malos.push({que:'el boton de la Guia no se ve', quien:'#gs-lanzador'});
+  // Lo que queda pegado arriba no puede comerse la pantalla del telefono.
+  const alto = Math.round([...document.querySelectorAll('body *')].reduce((m, e) => {
+    const c = getComputedStyle(e), r = e.getBoundingClientRect();
+    return ['fixed', 'sticky'].includes(c.position) && r.height && r.top <= 0 && r.width > V*.8 && r.height < innerHeight*.9
+      ? Math.max(m, r.bottom) : m; }, 0));
   if(V < 500 && alto > 140)
-    malos.push({que:'la barra fija ocupa demasiado en telefono', quien:'.topbar',
-                alto_de_la_barra: alto});
+    malos.push({que:'lo fijo de arriba ocupa demasiado en telefono', quien:'cabecera', alto_de_la_barra: alto});
+  // Un "undefined" a la vista es un dato que no llego.
+  const roto = (document.body.innerText.match(/.{0,30}\\b(undefined|NaN|Invalid Date)\\b.{0,20}/) || [])[0];
+  if(roto) malos.push({que:'un dato roto a la vista', quien: roto});
   return {malos, alto_barra: alto, doc: document.documentElement.scrollWidth, ventana: V};
 }
 """
@@ -135,16 +138,6 @@ MEDIDA = """
 
 # Se elige la Argentina porque su ficha del Indice de Opacidad tiene rastro de
 # busquedas: ejercita el camino que se rompio, con viñetas de verdad.
-PAIS_ELEGIDO = """
-() => { const s = document.getElementById('ambito');
-        if(s){ s.value = 'p:ARG'; s.dispatchEvent(new Event('change', {bubbles:true})); } }
-"""
-SIN_PAIS = """
-() => { const s = document.getElementById('ambito');
-        if(s){ s.value = ''; s.dispatchEvent(new Event('change', {bubbles:true})); } }
-"""
-
-
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     try:
@@ -170,49 +163,33 @@ def main() -> None:
             # Se espera a que el registro TERMINE de cargarse: medir una página a
             # medio pintar da un resultado que no le corresponde a nadie.
             try:
-                pagina.wait_for_function(
-                    "() => document.querySelectorAll('.sel-slot select').length > 0", timeout=45000)
+                pagina.wait_for_selector("#tareas [data-v]", timeout=45000)
             except Exception:  # noqa: BLE001
-                fallas.append({"ancho": ancho, "tema": "—", "nivel": "—",
+                fallas.append({"ancho": ancho, "tema": "—", "vista": "—",
                                "que": "la página no terminó de cargar", "quien": DIRECCION})
                 pagina.close()
                 continue
             pagina.wait_for_timeout(2500)
-            for claro in (False, True):
-                pagina.evaluate("c => document.body.classList.toggle('claro', c)", claro)
-                for nivel in NIVELES:
-                    pagina.evaluate(
-                        """n => { const b=[...document.querySelectorAll('.nivel')][n-1];
-                                  if(b) b.click(); }""", nivel)
+            # LAS VISTAS SE LE PREGUNTAN A LA PÁGINA: la que se agregue mañana se mide sola.
+            vistas = pagina.evaluate(
+                "() => [...document.querySelectorAll('#tareas [data-v]')].map(b => b.dataset.v)")
+            for tema in ("claro", "oscuro"):
+                for vista in vistas:
+                    pagina.evaluate("v => document.querySelector(`#tareas [data-v=\"${v}\"]`).click()", vista)
                     pagina.wait_for_timeout(700)
                     r = pagina.evaluate(MEDIDA)
-                    probadas.append({"ancho": ancho, "tema": "claro" if claro else "oscuro",
-                                     "nivel": nivel, "barra": r["alto_barra"]})
+                    probadas.append({"ancho": ancho, "tema": tema, "vista": vista,
+                                     "barra": r["alto_barra"]})
                     for m in r["malos"]:
-                        fallas.append({**m, "ancho": ancho,
-                                       "tema": "claro" if claro else "oscuro", "nivel": nivel})
-
-                # Y AHORA CON UN PAIS ELEGIDO, que es media aplicacion que antes
-                # no se miraba: la ficha del Estado, sus ejes y el Indice de
-                # Opacidad solo se dibujan cuando hay uno seleccionado.
-                pagina.evaluate(PAIS_ELEGIDO)
-                pagina.wait_for_timeout(1800)
-                r = pagina.evaluate(MEDIDA)
-                probadas.append({"ancho": ancho, "tema": "claro" if claro else "oscuro",
-                                 "nivel": "3 · con país", "barra": r["alto_barra"]})
-                for m in r["malos"]:
-                    fallas.append({**m, "ancho": ancho,
-                                   "tema": "claro" if claro else "oscuro",
-                                   "nivel": "3 · con país"})
-                pagina.evaluate(SIN_PAIS)
-                pagina.wait_for_timeout(900)
+                        fallas.append({**m, "ancho": ancho, "tema": tema, "vista": vista})
+                pagina.evaluate("() => document.getElementById('siwa-tema').click()")
+                pagina.wait_for_timeout(700)
             pagina.close()
         navegador.close()
 
     salida = {
         "que_es": "Control de diseño adaptable. La página se abre en varios anchos, con los dos "
-                  "fondos, los tres niveles de lectura y también con un país elegido —que es "
-                  "media aplicación que de otro modo no se mira—, y se mide que nada se salga.",
+                  "fondos y en todas sus vistas, y se mide que nada se salga.",
         "corrida": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "anchos": [a for a, _ in ANCHOS],
         "combinaciones": len(probadas),
@@ -227,7 +204,7 @@ def main() -> None:
 
     print(f"[pantallas] {len(probadas)} combinaciones · {salida['veredicto']}")
     for f in fallas[:15]:
-        print(f"  PROBLEMA · {f['ancho']} px · tema {f['tema']} · nivel {f['nivel']} · "
+        print(f"  PROBLEMA · {f['ancho']} px · tema {f['tema']} · vista {f['vista']} · "
               f"{f['que']} · {f.get('quien', '')}")
     sys.exit(1 if fallas else 0)
 

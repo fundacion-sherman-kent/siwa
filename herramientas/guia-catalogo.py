@@ -215,34 +215,14 @@ def paises() -> list:
 
 
 def temas_del_registro() -> list:
-    """Le pregunta los temas al propio índice, con el navegador de prueba."""
-    try:
-        from playwright.sync_api import sync_playwright
-    except Exception:  # noqa: BLE001
-        print("[guia] falta playwright: pip install playwright && playwright install chromium",
-              file=sys.stderr)
-        sys.exit(2)
+    """Los temas del cálculo ya horneado, que es de donde los lee la portada.
 
-    with sync_playwright() as pw:
-        navegador = pw.chromium.launch()
-        pagina = navegador.new_page()
-        try:
-            pagina.goto(f"{BASE}/sitio/index.html?nivel=3", wait_until="load")
-            pagina.wait_for_function(
-                "() => document.querySelectorAll('#tema-principal option').length > 3",
-                timeout=45000)
-        except Exception as e:  # noqa: BLE001
-            print(f"[guia] no se pudo abrir el registro: {type(e).__name__}. "
-                  "¿Está corriendo el servidor?", file=sys.stderr)
-            navegador.close()
-            sys.exit(2)
-        temas = pagina.evaluate(
-            """() => [...document.querySelectorAll('#tema-principal option')]
-                     .map(o => ({slug: o.value, rotulo: o.text.trim(),
-                                 eje: (o.parentElement.label || '').trim()}))
-                     .filter(x => x.slug)""")
-        navegador.close()
-    return temas
+    Antes se los preguntaba con un navegador al desplegable #tema-principal. El rediseño del 29/12/2026
+    sacó ese desplegable y el catálogo dejó de refrescarse sin que nadie se enterara.
+    """
+    datos = json.loads((RAIZ / "datos" / "publico" / "portada.json").read_text(encoding="utf-8"))
+    return [{"slug": t["k"], "rotulo": t["r"].strip(), "eje": t["e"]}
+            for t in datos.get("temas", []) if t.get("v")]
 
 
 def main() -> int:
@@ -261,7 +241,7 @@ def main() -> int:
 
     catalogo = {
         "generado_nota": "Catálogo del asistente Guía SIWA. Temas tomados del selector "
-                         "del índice (#tema-principal), como las tarjetas por tema; unidades "
+                         "del cálculo que lee la portada, como las tarjetas por tema; unidades "
                          "subnacionales tomadas de los mismos archivos que lee subnacional.html.",
         "ejes_orden": EJES_ORDEN,
         "temas": temas,

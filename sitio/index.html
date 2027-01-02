@@ -825,8 +825,8 @@ function tramar(paises, paso, minimo = 12) {
 
 /* ---------- guion de escenas: pestañas, recorrido solo y barra de avance ---------- */
 function Guion(barra, escenas, ir, {quieto = false} = {}) {
-  barra.classList.add('e-tabs'); barra.setAttribute('role', 'tablist');
-  barra.innerHTML = escenas.map(([k, n]) => `<button type="button" role="tab" data-e="${k}">${n}<i></i></button>`).join('') + '<button type="button" class="e-solo"></button>';
+  barra.classList.add('e-tabs');
+  barra.innerHTML = '<span role="tablist" aria-label="Escenas" style="display:contents">' + escenas.map(([k, n]) => `<button type="button" role="tab" data-e="${k}">${n}<i></i></button>`).join('') + '</span><button type="button" class="e-solo"></button>';
   const boton = barra.querySelector('.e-solo');
   const G = {actual: '', solo: !quieto, desde: null};
   const rotulo = () => { boton.textContent = G.solo ? '❚❚ Pausar' : '▶ Recorrer'; barra.classList.toggle('solo', G.solo); };
@@ -1169,18 +1169,27 @@ function direccion(){const q=new URLSearchParams({p:E.pl,v:E.vista,s:E.sel.map(s
 function deDireccion(){const q=new URLSearchParams(location.hash.slice(1));
  if(TAREAS[q.get('p')])E.pl=q.get('p');E.vista=TAREAS[E.pl].some(t=>t[0]===q.get('v'))?q.get('v'):TAREAS[E.pl][0][0];
  const s=(q.get('s')||'').split(',').filter(i=>ENT[i]).slice(0,6);if(s.length)E.sel=s.map((i,k)=>[i,k]);
- ['t','x','y'].forEach(k=>{if(tema[q.get(k)])E[k]=q.get(k)})}
+ ['t','x','y'].forEach(k=>{if(tema[q.get(k)])E[k]=q.get(k)});
+ if(!q.get('p'))deConsulta()}
+/* Los enlaces de afuera traen ?tema=, ?pais= o ?zona=: las tarjetas por tema, la Guía, las fichas de zona y Ysyry. La portada
+   nueva solo leía lo que va después del # y todos caían en la portada con Argentina (auditoría del 2/1/2027). */
+function deConsulta(){const q=new URLSearchParams(location.search),t=q.get('tema'),i=(q.get('pais')||'').toUpperCase(),z=q.get('zona');
+ const zona=z&&Object.values(ENT).find(e=>e.tipo==='subregión'&&e.n===z),quien=ENT[i]?i:zona?zona.id:null;
+ if(quien){E.sel=[[quien,0]];E.vista=zona?'ranking':'ficha'}
+ /* Un tema que no se compara entre Estados abre la ficha del Estado que lo mide. */
+ if(tema[t]){const de=Object.keys(tema[t].v);if(!tema[t].nc&&de.length>1){E.t=t;E.vista='ranking'}else if(por[de[0]]){E.sel=[[de[0],0]];E.vista='ficha'}}}
+const ULTIMA=new Date(D._horneado||Date.now()).toLocaleDateString('es-AR',{timeZone:'America/Argentina/Buenos_Aires'});
 function pintar(){
  const y=scrollY;
  $$('[data-pl]').forEach(b=>{const s=b.dataset.pl===E.pl;b.classList.toggle('si',s);b.setAttribute('aria-pressed',s)});
  $('#seleccion').hidden=E.pl==='ysy';
- $('#chips').innerHTML=sel().map(e=>`<span class="chip"><i style="background:${e.c}"></i>${esc(e.n)}<button data-q="${e.id}" aria-label="Quitar ${esc(e.n)}">×</button></span>`).join('');
+ $('#chips').innerHTML=sel().map(e=>`<span class="chip"><i style="background:${e.c}"></i><span>${esc(e.n)}</span><button data-q="${e.id}" aria-label="Quitar ${esc(e.n)}">×</button></span>`).join('');
  $$('[data-q]').forEach(b=>b.onclick=()=>alternar(b.dataset.q));
  $('#tareas').innerHTML=TAREAS[E.pl].map(([k,n,d])=>`<button data-v="${k}" class="${k===E.vista?'si':''}"><b>${n}</b><small>${d}</small></button>`).join('');
  $$('[data-v]').forEach(b=>b.onclick=()=>{E.vista=b.dataset.v;pintar()});
  V[E.pl][E.vista]($('#vista'));
  $('#completo').innerHTML=E.pl==='fem'?'<a href="../femonoe-sitio/sitio.html" target="_blank">Abrir el sitio completo de FEMÓNOE</a>':E.pl==='ysy'?'<a href="../ysyry-sitio/sitio.html" target="_blank">Abrir el mapa completo de Ysyry</a>':'';
- $('#pie').textContent=E.pl==='siwa'?'SIWA, Fundación Sherman Kent. Datos recolectados el 28/12/2026 y calculados como los muestra la plataforma. Cada tema declara su fuente.':E.pl==='fem'?`FEMÓNOE, Fundación Sherman Kent. Series al ${fecha(F.hasta)}. Las alertas se muestran como están publicadas.`:'Ysyry, Fundación Sherman Kent. Lectura del 24/12/2026. Las posiciones las transmiten los propios buques.';
+ $('#pie').textContent=E.pl==='siwa'?`SIWA, Fundación Sherman Kent. Última recolección: ${ULTIMA}. Cada tema declara su fuente.`:E.pl==='fem'?`FEMÓNOE, Fundación Sherman Kent. Series al ${fecha(F.hasta)}. Las alertas se muestran como están publicadas.`:'Ysyry, Fundación Sherman Kent. Lectura del 24/12/2026. Las posiciones las transmiten los propios buques.';
  direccion();scrollTo(0,y)}
 function medirSel(){const s=$('#seleccion');document.body.style.setProperty('--sel',(getComputedStyle(s).position==='sticky'&&!s.hidden?s.offsetHeight:0)+'px')}
 (function(){const g=(n,l)=>`<optgroup label="${n}">${l.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('')}</optgroup>`;
@@ -1970,10 +1979,10 @@ function armarCampo(sec) {
     c.dataset.v = typeof valor === 'number' ? valor : 0;
     q('.c-que').textContent = p.que();
     document.querySelectorAll('.faltaP .huecos button').forEach(b => b.classList.toggle('clave', b.textContent.includes(PORT.pais)));
-    q('.c-ley').innerHTML = p.k === 'tema' ? '<i class="n"></i>El país elegido <i class="a"></i>Los demás <i class="o"></i>Sin dato · Datos recolectados el 28/12/2026'
+    q('.c-ley').innerHTML = p.k === 'tema' ? '<i class="n"></i>El país elegido <i class="a"></i>Los demás <i class="o"></i>Sin dato · Última recolección: ' + ULTIMA
       : p.k === 'cara' ? `<i class="n"></i>Más alto en ${esc(NOMBRE(PORT.pais))} <i class="a"></i>Más alto en ${esc(NOMBRE(PORT.b))} <i class="g"></i>Igual <i class="o"></i>Falta en alguno`
-      : p.k === 'registro' ? '<i class="a"></i>Un casillero: un país y un tema · Datos recolectados el 28/12/2026'
-      : '<i class="n"></i>Sin dato <i class="a"></i>Con dato · Datos recolectados el 28/12/2026';
+      : p.k === 'registro' ? '<i class="a"></i>Un casillero: un país y un tema · Última recolección: ' + ULTIMA
+      : '<i class="n"></i>Sin dato <i class="a"></i>Con dato · Última recolección: ' + ULTIMA;
     cv.setAttribute('aria-label', q('.c-h').textContent + ' ' + q('.c-cifra').textContent + ' ' + q('.c-que').textContent);
     sec.querySelectorAll('[data-paso]').forEach(b => { const si = +b.dataset.paso === PORT.paso; b.setAttribute('aria-current', si ? 'step' : 'false'); b.style.setProperty('--u', 0); });
     const nav = q('.pasos'), act = nav.children[PORT.paso];

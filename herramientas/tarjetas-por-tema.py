@@ -92,38 +92,12 @@ PLANTILLA = """<!DOCTYPE html>
 
 PREPARAR_FOTO = """
 (rotulo) => {
-  // La ayuda se abre sola en la primera visita, y un navegador recien abierto
-  // siempre es una primera visita: sin esto la tarjeta sale tapada.
-  document.querySelectorAll('dialog[open]').forEach(d => { try{ d.close(); }catch(e){} });
-  try{ localStorage.setItem('siwa-ayuda-vista', '1'); }catch(e){}
-
-  // La barra de arriba es fija y se monta encima de lo que se fotografia,
-  // tapando el rotulo. No es parte de la tarjeta: se apaga.
-  document.querySelectorAll('.topbar').forEach(e => { e.style.display = 'none'; });
-
-  const mapa = document.getElementById('mapa');
-  const caja = mapa && mapa.closest('.tablero-mapa');
+  const mapa = document.querySelector('#vista #mp');
+  const caja = mapa && mapa.parentElement;      // el mapa con su rampa de colores
   if(!caja) return null;
-
-  // NO SE TOCA LA MAQUETA, solo se apaga lo que invita a tocar la pantalla: en
-  // una imagen compartida, un boton no lleva a ningun lado y una casilla de
-  // tildar es ruido. Reacomodar columnas para que el mapa quede mas ancho se
-  // probo y salio peor: la maqueta se defiende sola y termina rompiendose.
-  const fuera = ['.leaflet-control-container', '.llevar-mapa', '.tocar-comparar',
-                 '#seleccion', '.modos', '#cuando', '.leaflet-popup'];
-  fuera.forEach(q => caja.querySelectorAll(q).forEach(e => { e.style.display = 'none'; }));
-  caja.querySelectorAll('.mapa-caja > *').forEach(e => {
-    if(e.id !== 'mapa') e.style.display = 'none';
-  });
-
-  // El rotulo va ADENTRO de lo que se fotografia: un mapa sin titulo no dice
-  // de que es, y una franja fija de la ventana no entra en la foto del elemento.
+  // El rotulo va ADENTRO de lo que se fotografia: un mapa sin titulo no dice de que es.
   let r = caja.querySelector('#rotulo-tarjeta');
-  if(!r){
-    r = document.createElement('div');
-    r.id = 'rotulo-tarjeta';
-    caja.insertBefore(r, caja.firstChild);
-  }
+  if(!r){ r = document.createElement('div'); r.id = 'rotulo-tarjeta'; caja.insertBefore(r, caja.firstChild); }
   r.style.cssText = 'display:flex;align-items:baseline;justify-content:space-between;'
     + 'gap:14px;background:#00121E;color:#fff;padding:12px 16px;margin:0 0 10px;'
     + 'border-radius:10px;font:700 21px/1.25 Inter,system-ui,sans-serif;';
@@ -131,7 +105,11 @@ PREPARAR_FOTO = """
     + 'letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap">'
     + 'SIWA · 33 Estados</span>';
   r.firstChild.textContent = rotulo;
-  caja.scrollIntoView({block: 'center'});
+  caja.id = 'caja-tarjeta';
+  // Lo que flota por encima —la Guia, la cabecera fija— no es parte de la tarjeta.
+  document.querySelectorAll('body *').forEach(e => {
+    if(!e.contains(caja) && ['fixed', 'sticky'].includes(getComputedStyle(e).position)) e.style.visibility = 'hidden';
+  });
   return true;
 }
 """
@@ -168,9 +146,7 @@ def main() -> None:
                                     device_scale_factor=1)
         try:
             pagina.goto(f"{BASE}/sitio/index.html?nivel=3", wait_until="load")
-            pagina.wait_for_function(
-                "() => document.querySelectorAll('#tema-principal option').length > 3",
-                timeout=45000)
+            pagina.wait_for_selector("#tareas [data-v=mapa]", timeout=45000)
         except Exception as e:  # noqa: BLE001
             print(f"[tarjetas] no se pudo abrir el registro: {type(e).__name__}. "
                   "¿Está corriendo el servidor? Desde la raíz: python -m http.server 8000",
@@ -178,21 +154,20 @@ def main() -> None:
             navegador.close()
             sys.exit(2)
 
-        # LA LISTA DE TEMAS SE LE PREGUNTA AL PROPIO REGISTRO. Copiarla acá la
+        # LA LISTA DE TEMAS SALE DEL CÁLCULO QUE LEE LA PORTADA. Copiarla acá la
         # dejaría vieja el día que se agregue un tema, y nadie se enteraría.
         temas = pagina.evaluate(
-            """() => [...document.querySelectorAll('#tema-principal option')]
-                     .map(o => ({clave: o.value, rotulo: o.text.trim(),
-                                 eje: (o.parentElement.label || '').trim()}))
-                     .filter(x => x.clave)""")
+            """() => window.D.temas.filter(t => !t.nc && Object.keys(t.v).length >= 2)
+                     .map(t => ({clave: t.k, rotulo: t.r.trim(), eje: t.e}))""")
 
-        # Se vacía el contenido, no se borra la carpeta: un tema que ya no
-        # existe no debe quedar publicado, pero borrar el directorio entero
-        # falla cuando está sincronizado con la nube, y esa falla tiraba la
-        # corrida completa por una carpeta que igual se iba a volver a llenar.
+        # Un tema que ya no existe no debe quedar publicado: se borra lo suyo y
+        # nada más. Los que miden un solo Estado no tienen mapa de la región, así
+        # que conservan la tarjeta que ya tenían: su enlace puede estar compartido.
         SALIDA.mkdir(parents=True, exist_ok=True)
+        todos = pagina.evaluate("() => window.D.temas.map(t => ({clave: t.k, rotulo: t.r.trim(), eje: t.e}))")
+        vivos = {nombre_de_archivo(t["clave"]) for t in todos} | {"indice"}
         for viejo in SALIDA.iterdir():
-            if viejo.is_file():
+            if viejo.is_file() and viejo.stem not in vivos:
                 try:
                     viejo.unlink()
                 except OSError:
@@ -201,10 +176,9 @@ def main() -> None:
         for t in temas:
             archivo = nombre_de_archivo(t["clave"])
             try:
-                pagina.goto(f"{BASE}/sitio/index.html?tema={t['clave']}&nivel=3",
-                            wait_until="load")
-                pagina.wait_for_timeout(2600)   # que el mapa termine de pintarse
-                if not pagina.query_selector("#mapa"):
+                pagina.evaluate("k => { location.hash = 'p=siwa&v=mapa&s=ALC&t=' + k }", t["clave"])
+                pagina.wait_for_timeout(1700)   # que el mapa termine de pintarse
+                if not pagina.query_selector("#vista #mp"):
                     fallas.append(f"{t['rotulo']}: no se encontró el mapa")
                     continue
                 # Se prepara la foto: fuera los controles y las ayudas de uso,
@@ -213,9 +187,8 @@ def main() -> None:
                 if not pagina.evaluate(PREPARAR_FOTO, t["rotulo"]):
                     fallas.append(f"{t['rotulo']}: no se encontró la caja del mapa")
                     continue
-                pagina.wait_for_timeout(600)
                 destino_png = SALIDA / f"{archivo}.png"
-                pagina.query_selector(".tablero-mapa").screenshot(path=str(destino_png))
+                pagina.query_selector("#caja-tarjeta").screenshot(path=str(destino_png))
                 ancho_real, alto_real = medida_del_png(destino_png)
                 if not ancho_real:
                     fallas.append(f"{t['rotulo']}: la imagen salió ilegible")
@@ -239,6 +212,12 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001 — un tema caído no tumba la corrida
                 fallas.append(f"{t['rotulo']}: {type(e).__name__}")
         navegador.close()
+
+    con_tarjeta = {t["clave"] for t in hechas}
+    for t in todos if hechas else []:
+        archivo = nombre_de_archivo(t["clave"])
+        if t["clave"] not in con_tarjeta and (SALIDA / f"{archivo}.html").exists():
+            hechas.append({**t, "pagina": f"sitio/t/{archivo}.html"})
 
     if not hechas:
         print("[tarjetas] no se pudo armar una sola tarjeta. No se escribe el índice.",

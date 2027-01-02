@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Escaneo baseline del sitio publicado
-        uses: zaproxy/action-baseline@v0.12.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           target: "https://siwa.fundacionkent.org"
           allow_issue_writing: false
